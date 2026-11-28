@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>AI Fluency Learning · AI Literacy Foundation</title>
+<link rel="canonical" href="https://ailiteracyfoundation.eu/da/learn.html">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=/da/learn.html">
+<script>window.location.replace('/da/learn.html' + window.location.search + window.location.hash);</script>
+<!-- Consent Mode v2: all denied until the visitor chooses; a stored choice is applied here -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+  (function () {
+    try {
+      var c = JSON.parse(localStorage.getItem('ailf-consent'));
+      var age = c && typeof c.ts === 'number' ? Date.now() - c.ts : -1;
+      if (c && c.v === 1 && c.choice === 'granted' && age >= 0 && age < 31536e6) {
+        gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+      }
+    } catch (e) {}
+  })();
+</script>
+<!-- Google tag (GA4 + Google Ads) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELL147GRCZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ELL147GRCZ', { anonymize_ip: true });
+  gtag('config', 'AW-18567335891');
+  window.ailfConv = function (k) {
+    var L = {"contact": "AW-18567335891/wttyCMKbx78dENOfzJVF", "email": "AW-18567335891/syjKCMubx78dENOfzJVF", "course_started": "AW-18567335891/gcdZCMWbx78dENOfzJVF", "course_completed": "AW-18567335891/QfYuCMibx78dENOfzJVF"};
+    if (L[k]) gtag('event', 'conversion', { send_to: L[k] });
+  };
+  if (/\/thanks\.html$/.test(location.pathname)) window.ailfConv('contact');
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+    if (a) window.ailfConv('email');
+  });
+</script>
+<script src="/consent.js?v=1" defer></script>
+</head>
+<body>
+<p>Viderestiller til <a href="/da/learn.html">AI Fluency Learning</a>.</p>
+</body>
+</html>

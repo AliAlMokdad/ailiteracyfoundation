@@ -152,11 +152,42 @@
   function store(id) {
     try {
       var raw = localStorage.getItem('ailf_learn_' + id);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+      }
     } catch (e) { /* blocked or corrupt */ }
     return memStore[id] || {};
   }
+  /* The same course open in a second tab holds an older copy of the progress. Before a
+     course writes, fold in whatever is stored now, so an older tab never erases newer
+     progress: sections read are joined, a check keeps its first answer, the quiz keeps
+     its best result and the certificate code already issued. */
+  function fold(data, cur) {
+    if (!cur || typeof cur !== 'object' || !Array.isArray(data.read)) return;
+    (Array.isArray(cur.read) ? cur.read : []).forEach(function (r) { if (data.read.indexOf(r) < 0) data.read.push(r); });
+    if (cur.checks && typeof cur.checks === 'object') {
+      data.checks = data.checks || {};
+      /* the stored answer is the first one given, so it wins over this tab's copy */
+      Object.keys(cur.checks).forEach(function (k) { data.checks[k] = cur.checks[k]; });
+    }
+    if (cur.convDone && !data.convDone) data.convDone = cur.convDone;
+    var q = cur.quiz;
+    if (q && typeof q === 'object') {
+      if (!data.quiz) data.quiz = q;
+      else {
+        var mine = data.quiz;
+        if (q.passed && !mine.passed) { mine.passed = true; mine.when = q.when || mine.when; }
+        mine.best = Math.max(mine.best || mine.score || 0, q.best || q.score || 0);
+        /* a certificate code already stored was issued first: it always wins, with its seed and date */
+        if (q.code) { mine.code = q.code; mine.seed = q.seed; if (q.when) mine.when = q.when; }
+      }
+    }
+  }
   function save(id, data) {
+    if (id !== 'profile') {
+      try { fold(data, JSON.parse(localStorage.getItem('ailf_learn_' + id))); } catch (e) { /* blocked or corrupt */ }
+    }
     memStore[id] = data;
     try { localStorage.setItem('ailf_learn_' + id, JSON.stringify(data)); } catch (e) { /* private mode */ }
   }
@@ -345,6 +376,10 @@
   var state = store(courseId);
   state.read = state.read || [];
   state.checks = state.checks || {};
+  /* bring this tab's copy up to date before it decides anything (another tab may have moved on) */
+  function refresh() {
+    try { fold(state, JSON.parse(localStorage.getItem('ailf_learn_' + courseId))); } catch (e) { /* blocked or corrupt */ }
+  }
 
   if (!persists) {
     var progTop = document.querySelector('.course-rail__progress--top');
@@ -475,11 +510,19 @@
         passedEl.setAttribute('role', 'button');
         passedEl.setAttribute('tabindex', '0');
       } else {
-        passedEl.removeAttribute('role');
+        passedEl.setAttribute('role', 'status'); /* stays a live region, so the progress note is announced */
         passedEl.removeAttribute('tabindex');
       }
     }
     updateCompletion(done, total);
+    /* the certificate shows the same points as the sidebar, also after the last sections are read */
+    var certPts = document.querySelector('[data-cert-points]');
+    if (certPts) certPts.textContent = courseXP(state);
+    /* a pass that arrived from another tab opens the certificate here too */
+    if (typeof completion !== 'undefined' && completion && state.quiz && state.quiz.passed && !completion.classList.contains('is-open')) {
+      completion.classList.add('is-open');
+      renderCert();
+    }
     lessons.forEach(function (s) {
       var li = railFor(s.id);
       if (li) li.classList.toggle('is-read', state.read.indexOf(s.id) >= 0);
@@ -627,6 +670,14 @@
       if (firstUnread > 0) start = firstUnread;
     }
     show(start, false, true);
+
+    /* A lesson address typed or pasted into an open course (#l5) opens that lesson. */
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.slice(1);
+      var idx = -1;
+      lessons.forEach(function (s, k) { if (s.id === id) idx = k; });
+      if (idx >= 0 && idx !== current) show(idx);
+    });
   }
 
   var railToggle = document.querySelector('.course-rail__toggle');
@@ -673,6 +724,9 @@
     opts.forEach(function (opt) {
       opt.addEventListener('click', function () {
         if (check.classList.contains('is-done')) return;
+        refresh();
+        /* already answered in another tab: show that first answer, it is the one that counts */
+        if (key in state.checks) { settle(null, false); paint(); return; }
         var right = opt.hasAttribute('data-correct');
         state.checks[key] = right;
         save(courseId, state);
@@ -716,6 +770,7 @@
       });
       var score = correct / sets.length;
       var passed = score >= PASS;
+      refresh();
       var alreadyPassed = !!(state.quiz && state.quiz.passed);
       var prevBest = (state.quiz && state.quiz.best) || 0;
       state.quiz = {
@@ -782,6 +837,7 @@
        and a per-issue random seed, in a base32 alphabet without lookalikes. */
     function certCode(name, when) {
       if (!state.quiz) return '';
+      refresh();
       /* already issued: return it unchanged, whatever the name says now */
       if (state.quiz.code) return state.quiz.code;
       var seed = state.quiz.seed;
@@ -864,6 +920,26 @@
       renderCert();
     }
   }
+
+  /* Two tabs acting at the very same moment can still write past each other. When another
+     tab writes, fold its progress in here; if this tab holds something that write lacked,
+     write the joined progress back. Each write only ever adds, so the tabs settle on the
+     same record after one exchange. */
+  function essence(s) {
+    var q = (s && s.quiz) || {};
+    var ch = (s && s.checks) || {};
+    return JSON.stringify([((s && s.read) || []).slice().sort(), Object.keys(ch).sort().map(function (k) { return [k, !!ch[k]]; }), !!q.passed, q.best || q.score || 0, q.code || '']);
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'ailf_learn_' + courseId || !e.newValue) return;
+    var theirs;
+    try { theirs = JSON.parse(e.newValue); } catch (err) { return; }
+    if (!theirs || typeof theirs !== 'object' || Array.isArray(theirs)) return;
+    fold(state, theirs);
+    if (essence(state) !== essence(theirs)) save(courseId, state);
+    paint();
+    if (state.quiz && state.quiz.passed) renderCert();
+  });
 
   greet();
   paint();

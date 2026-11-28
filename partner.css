@@ -238,3 +238,8 @@ body:has(.pt-hero) .edge-field { display: none !important; }
   .pt-btn, .pt-btn .arrow, .pt-work a, .pt-work .arrow, .pt-choice span { transition: none; }
 }
 @media print { .pt-plate__field { display: none; } .pt-plate { min-height: 0; padding-top: 2rem; } }
+/* Windows High Contrast replaces the page colours, which made the chosen offer look the same
+   as the others. There it takes the system selection colours instead. */
+@media (forced-colors: active) {
+  .pt-choice input:checked + span { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+}

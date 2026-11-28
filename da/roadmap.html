@@ -30,7 +30,7 @@
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=polish16">
+<link rel="stylesheet" href="../styles.css?v=polish17">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <link rel="apple-touch-icon" href="/favicon.svg?v=2">
 <link rel="mask-icon" href="/favicon.svg?v=2" color="#B05433">
@@ -690,7 +690,7 @@
     </div>
   </section>
 
-  <section class="section" data-reveal data-chapter="02" data-chapter-label="Vores køreplan">
+  <section class="section" data-chapter="02" data-chapter-label="Vores køreplan">
     <div class="rm-wrap">
       <div class="rm-index">
         <div class="rm-rail">
@@ -751,7 +751,7 @@
     </div>
   </section>
 
-  <section class="section" data-reveal data-chapter="03" data-chapter-label="Rammeværker">
+  <section class="section" data-chapter="03" data-chapter-label="Rammeværker">
     <div class="rm-wrap">
       <div class="rm-frame-band">
         <div class="rm-frame-band__head">
@@ -863,7 +863,7 @@
     });
   }
 </script>
-<script src="../motion.js?v=polish6" defer></script>
+<script src="../motion.js?v=polish7" defer></script>
 
 <!-- Roadmap hero globe: embedded geometry (no CDN) + scoped, self-contained renderer -->
 <script src="../roadmap-globe-geo.js?v=2" defer></script>
@@ -1170,11 +1170,14 @@ document.addEventListener('DOMContentLoaded', function () {
       var dt = now - last; last = now; if (dt > 250) dt = 16;
       acc += dt; if (acc >= FRAME) { acc %= FRAME; tick(now); }
     }
-    function start() { if (!rafId) { last = (performance.now ? performance.now() : 0); rafId = requestAnimationFrame(loop); } }
-    function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
-    if ('IntersectionObserver' in window && stage) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.04 }).observe(stage);
+    // The phase clock stops while the globe is off-screen or the tab is hidden, so it resumes where it left off.
+    var pausedAt = bootNow, inView = !('IntersectionObserver' in window && stage);
+    function start() { if (!rafId) { var n = (performance.now ? performance.now() : 0); if (pausedAt !== null) { phaseStart += n - pausedAt; pausedAt = null; } last = n; rafId = requestAnimationFrame(loop); } }
+    function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; pausedAt = (performance.now ? performance.now() : 0); } }
+    if (!inView) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; (inView && !document.hidden) ? start() : stop(); }); }, { threshold: 0.04 }).observe(stage);
     } else { start(); }
+    document.addEventListener('visibilitychange', function () { (inView && !document.hidden) ? start() : stop(); });
   }
   window.addEventListener('resize', function () { mobile = (window.innerWidth < 900) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches); resize(); if (reduce) draw(); }, { passive: true });
   if ('ResizeObserver' in window && stage) { try { new ResizeObserver(function () { resize(); if (reduce) draw(); }).observe(stage); } catch (e) {} }

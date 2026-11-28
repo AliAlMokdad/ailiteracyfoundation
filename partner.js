@@ -116,7 +116,7 @@
     }
     function frame(now) {
       raf = 0;
-      if (!visible || document.hidden) return;
+      if (still || !visible || document.hidden) return; /* reduced motion switched on mid-visit stops it too */
       raf = requestAnimationFrame(frame);
       if (last && now - last < 40) return; /* 25 frames a second is plenty for ink */
       t += last ? Math.min((now - last) / 1000, 0.1) : 0;

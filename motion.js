@@ -48,6 +48,15 @@
       langWrap.innerHTML = isDa
         ? '<a href="' + partnerHref + '">EN</a><span aria-hidden="true">·</span><span class="active" aria-current="page">DA</span>'
         : '<span class="active" aria-current="page">EN</span><span aria-hidden="true">·</span><a href="' + partnerHref + '">DA</a>';
+      // Keep the visitor's place across the switch: ?view=full and #section survive it.
+      var langLink = langWrap.querySelector('a');
+      var syncLang = function () {
+        if (langLink) langLink.setAttribute('href', partnerHref + window.location.search + window.location.hash);
+      };
+      syncLang();
+      /* the section can change after load (an in-page link), so refresh it then and on use */
+      window.addEventListener('hashchange', syncLang);
+      if (langLink) langLink.addEventListener('click', syncLang, true);
       navEl.appendChild(langWrap);
     } catch (e) { /* ignore */ }
 
@@ -106,8 +115,15 @@
     scrollTopBtn.setAttribute('aria-label', (document.documentElement.lang || '').indexOf('da') === 0 ? 'Til toppen' : 'Back to top');
     scrollTopBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     document.body.appendChild(scrollTopBtn);
-    scrollTopBtn.addEventListener('click', function() {
+    scrollTopBtn.addEventListener('click', function(e) {
       window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      // The button hides itself at the top, so a keyboard user would lose their place.
+      // Hand focus to the start of the page content (keyboard activation reports detail 0).
+      if (e.detail !== 0) return;
+      var top = document.getElementById('main') || document.querySelector('main');
+      if (!top) return;
+      if (!top.hasAttribute('tabindex')) { top.setAttribute('tabindex', '-1'); top.style.outline = 'none'; }
+      try { top.focus({ preventScroll: true }); } catch (err) { top.focus(); }
     });
   })();
 
@@ -315,7 +331,10 @@
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  /* threshold 0: reveal as soon as the element crosses the line. A share of the element
+     (it was 8%) can never be reached by a section many screens tall, which left the whole
+     Programs section blank on small and landscape phones. */
   revealTargets.forEach(function (el) { revealObserver.observe(el); });
 
   var countObserver = new IntersectionObserver(function (entries) {
@@ -358,15 +377,22 @@
         tip.classList.add('is-visible');
         setTimeout(function () { tip.classList.remove('is-visible'); }, 1800);
       };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(done).catch(function () { /* silent */ });
-      } else {
+      // Older route, also the fallback when the clipboard API refuses (in-app browsers).
+      // "Copied" shows only when the copy really happened.
+      var legacy = function () {
         var ta = document.createElement('textarea');
         ta.value = url; ta.setAttribute('readonly', '');
         ta.style.position = 'absolute'; ta.style.left = '-9999px';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (err) { /* silent */ }
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (err) { /* silent */ }
         document.body.removeChild(ta);
+        if (copied) done();
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(legacy);
+      } else {
+        legacy();
       }
     });
   });

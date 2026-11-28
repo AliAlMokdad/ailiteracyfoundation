@@ -129,7 +129,7 @@
 .course-rail__xp { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.7rem; padding: 0.5rem 0 0; border-top: 1px solid var(--line-soft); font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-soft); }
 .course-rail__xp b { color: var(--accent-deep); font-weight: 500; font-size: var(--fs-sm); }
 .course-rail__toggle { display: none; font-family: var(--sans); font-weight: 500; font-size: var(--fs-sm); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 1rem; cursor: pointer; width: 100%; text-align: left; }
-.course-rail__toggle::after { content: "▾"; float: right; color: var(--accent-deep); }
+.course-rail__toggle::after { content: "▾"; margin-left: auto; color: var(--accent-deep); }
 .course-rail.is-expanded .course-rail__toggle::after { content: "▴"; }
 
 /* ================= Begin card (name capture) ================= */
@@ -650,10 +650,10 @@
 }
 .course-grid--featured .course-card:hover .course-card__meta::after,
 .course-grid--featured .course-card:focus-within .course-card__meta::after { transform: translateX(6px); }
-/* the reference row is a different kind of row: its label sits where the
-   numerals are, so nobody reads it as a missing 03 */
-.course-grid--featured .course-card--ref { grid-template-areas: "kicker title meta" "kicker desc meta"; }
-.course-grid--featured .course-card--ref .course-card__kicker { flex-direction: column; align-items: flex-end; text-align: right; gap: 0.4rem; padding-top: 0.3rem; }
+/* the reference row is a different kind of row: it has a label and no numeral. The label
+   sits above the title, in the reading column. In the numeral column a word was cut off
+   (the Danish "Opslagsværk" at every desktop width, "Reference" below 1440px). */
+.course-grid--featured .course-card--ref { grid-template-areas: ". kicker kicker" ". title meta" ". desc meta"; }
 .course-card--ref h3 { grid-area: title; font-size: var(--fs-xl); line-height: 1.2; max-width: 30ch; }
 .course-card--ref p { max-width: 62ch; }
 
@@ -669,7 +669,8 @@
 .course-grid--teach .course-card {
   display: grid;
   grid-template-columns: var(--numcol) minmax(0, 1fr) minmax(0, 15rem);
-  grid-template-areas: "kicker title meta" "kicker desc meta";
+  /* the label sits above the title: in the narrow first column "Forskning" ran into its title */
+  grid-template-areas: ". kicker kicker" ". title meta" ". desc meta";
   column-gap: var(--numgap);
   row-gap: 0.35rem;
   align-items: start;
@@ -688,7 +689,7 @@
 .course-grid--teach .course-card h3 a { transition: color var(--dur-2) var(--ease); }
 .course-grid--teach .course-card:hover h3 a,
 .course-grid--teach .course-card:focus-within h3 a { color: var(--accent-deep); }
-.course-grid--teach .course-card__kicker { grid-area: kicker; flex-direction: column; align-items: flex-start; gap: 0.4rem; padding-top: 0.35rem; }
+.course-grid--teach .course-card__kicker { grid-area: kicker; justify-content: flex-start; gap: 0.9rem; }
 .course-grid--teach .course-card h3 { grid-area: title; font-size: var(--fs-xl); line-height: 1.2; }
 .course-grid--teach .course-card p { grid-area: desc; max-width: 62ch; }
 .course-grid--teach .course-card__meta { grid-area: meta; margin-top: 0; padding: 0.35rem 0 0 var(--numgap); border-top: 0; border-left: 1px solid var(--line); flex-direction: column; gap: 0.3rem; align-self: stretch; }
@@ -729,8 +730,8 @@
   .course-grid--featured .course-card,
   .course-grid--teach .course-card { grid-template-columns: var(--numcol) minmax(0, 1fr); }
   .course-grid--featured .course-card { grid-template-areas: "num kicker" "num title" "num desc" "num meta"; }
-  .course-grid--featured .course-card--ref { grid-template-areas: "kicker title" "kicker desc" "kicker meta"; }
-  .course-grid--teach .course-card { grid-template-areas: "kicker title" "kicker desc" "kicker meta"; }
+  .course-grid--featured .course-card--ref { grid-template-areas: ". kicker" ". title" ". desc" ". meta"; }
+  .course-grid--teach .course-card { grid-template-areas: ". kicker" ". title" ". desc" ". meta"; }
   .course-grid--featured .course-card__meta,
   .course-grid--teach .course-card__meta { border-left: 0; padding-left: 0; padding-top: 0.5rem; flex-direction: row; gap: 0.5rem; align-self: start; }
   .course-grid--featured .course-card__meta::after { margin-top: 0; margin-left: 0.25rem; }
@@ -790,11 +791,15 @@
 .learn-hero h1 { text-wrap: balance; }
 .path { border-bottom: 0; margin-top: clamp(2.25rem, 5vw, 3.5rem); }
 .path > a { padding: 1.15rem 1.35rem 1.15rem 0; border-left: 0; }
-.path > a + a { padding-left: 1.35rem; border-left: 1px solid var(--line); }
+/* side by side only: stacked (980px and below) the rows are flush left with a rule above */
+@media (min-width: 981px) { .path > a + a { padding-left: 1.35rem; border-left: 1px solid var(--line); } }
 .path__n { color: var(--ink-quiet); letter-spacing: 0.08em; }
 .path > a.is-active .path__n { color: var(--accent-deep); }
-.hub-stat { border-left: 0; padding-left: 0; }
-.hub-stat + .hub-stat { border-left: 1px solid var(--line); padding-left: 2.25rem; }
+/* Every figure carries a divider on its left, and the row is clipped by exactly that much,
+   so the first figure of each line shows none. It holds however the figures wrap (they
+   wrap on phones and near 1000px), where a "+ sibling" divider left wrapped ones indented. */
+.hub-stats { gap: 2.25rem 0; margin-left: calc(-2.25rem - 1px); clip-path: inset(0 0 0 calc(2.25rem + 1px)); }
+.hub-stat { border-left: 1px solid var(--line); padding: 0 2.25rem; }
 .section-kicker { color: var(--ink-quiet); letter-spacing: 0.08em; }
 .learn-section > .wrap--wide > .section-num,
 .course-card__num { color: color-mix(in oklab, var(--ink) 24%, transparent); }
@@ -916,7 +921,7 @@
 .cert__seal { width: 0.6rem; height: 0.6rem; margin: 0 auto 1.4rem; border: 0; border-radius: 0; background: var(--accent); }
 .cert__seal::before, .cert__seal::after { display: none; }
 .cert__org { letter-spacing: 0.16em; }
-.cert__name { padding: 0 1rem 0.5rem; font-size: clamp(1.9rem, 4.5vw, 3rem); }
+.cert__name { padding: 0 1rem 0.5rem; font-size: clamp(1.9rem, 4.5vw, 3rem); max-width: 100%; overflow-wrap: anywhere; /* a long surname wraps inside the frame on a phone */ }
 .cert__meta b { font-size: var(--fs-sm); letter-spacing: 0.08em; }
 
 /* ---------- Responsive and reduced motion -------------------------------- */
@@ -936,4 +941,13 @@
   .loops-figure g[font-family^="JetBrains"],
   .loops-figure text[font-size="12.5"] { display: none; }
   .loops-figure text[font-size="17"] { font-size: 24px; }
+}
+
+/* Windows High Contrast replaces the page colours, which made a chosen quiz answer look the
+   same as the others. There the marker takes the system selection colours instead. */
+@media (forced-colors: active) {
+  .quiz .opt:has(input:checked) { border-color: Highlight; }
+  .quiz .opt:has(input:checked)::before,
+  .check.is-done .opt.is-picked::before { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .check.is-done .opt.is-picked { border-color: Highlight; }
 }
