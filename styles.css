@@ -529,13 +529,13 @@ p { color: var(--ink-soft); max-width: 38rem; line-height: 1.7; }
 .lead { font-size: var(--fs-lg); color: var(--ink); line-height: 1.55; }
 
 /* Inline link style */
-.prose a,
+.prose a:not(.btn),
 a.inline-link {
   color: var(--accent);
   border-bottom: 1px solid rgba(176, 84, 51, 0.3);
   transition: border-color 200ms var(--ease), color 200ms var(--ease);
 }
-.prose a:hover,
+.prose a:not(.btn):hover,
 a.inline-link:hover {
   color: var(--accent-deep);
   border-bottom-color: var(--accent);
@@ -2394,4 +2394,204 @@ body.home .status--ledger .status__value--stacked > span { white-space: nowrap; 
 @media (min-width: 761px) {
   .memo-page__back { min-height: 24px; display: inline-flex; align-items: center; }
   .legal-block .legal-value a { display: inline-block; padding: 3px 0; }
+}
+
+/* =========================================================================
+   LAPTOP STYLE PASS (29 Nov 2026)
+   Laptops and desktops only: a wide screen with a mouse, the same gate as the
+   desktop contour field in motion.js. Phones and tablets render as before.
+
+   ANTI_SLOP_BRIEF
+     bold move:  the engraved contour plate opens up in the hero and answers
+                 the cursor (motion.js); one ink chapter per page carries the
+                 tonal contrast
+     type:       the site's Source Serif 4, Inter and JetBrains Mono; program
+                 numbers in the serif, outlined, because the programs are a
+                 numbered sequence
+     colour:     the site's own ink, cream and terracotta; the ink chapter is
+                 the one new tonal decision, the soft terracotta its accent
+                 (6.4:1 on ink)
+     shape:      programs are a sequence, so they carry numbers; the statement
+                 is one line, so it gets one band
+     verifiable: no new copy, figures or claims
+   ========================================================================= */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+
+  /* The header and the back-to-top button pass over the ink chapters: an
+     almost opaque header and a cream ring keep both readable there. */
+  .site-header { background: rgba(247, 244, 238, 0.97); }
+  .scroll-top { box-shadow: 0 4px 14px -4px rgba(21, 20, 15, 0.18), 0 0 0 1px rgba(243, 238, 228, 0.24); }
+
+  /* The opening quote mark sits inside the principle card instead of being cut by its edge. */
+  .mandate::after { top: 0.02em; }
+
+  /* Short laptop screens (720 to 800 px tall): the home hero's buttons stay in the first view. */
+  @media (max-height: 800px) {
+    body.home .hero { padding-top: clamp(1.75rem, 4.5vh, 2.5rem); }
+  }
+
+  /* ---- 1. Ink chapters, one per main page ------------------------------
+     The tokens flip inside the chapter, so every component in it reads
+     correctly without its own override. Body text #D6CFC1 on #15140F is
+     12.6:1, quiet text #A9A192 is 7.6:1, the accent #D08667 is 6.4:1. */
+  body.home .section--statement,
+  main > .section:has(#founder),
+  main > section[data-chapter="02"],
+  main .aei-stats {
+    --bg: #15140F;
+    --bg-elev: #1D1B15;
+    --bg-deep: #15140F;
+    --ink: #F3EEE4;
+    --ink-soft: #D6CFC1;
+    --ink-quiet: #A9A192;
+    --line: rgba(243, 238, 228, 0.16);
+    --line-soft: rgba(243, 238, 228, 0.10);
+    --accent: #D08667;
+    --accent-soft: #A9654A;
+    --accent-deep: #E4A88C;
+    --accent-bg: rgba(208, 134, 103, 0.12);
+    color: var(--ink);
+  }
+  body.home .section--statement,
+  main > .section:has(#founder),
+  main > section[data-chapter="02"] {
+    background: var(--bg);
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+  }
+  main > .section:has(#founder) + .section,
+  main > section[data-chapter="02"] + .section { border-top-color: transparent; }
+
+  /* Home statement: the rings and the ripple in cream, the word in the accent. */
+  body.home .section--statement::before {
+    background: repeating-radial-gradient(circle at center, transparent 0 23px, rgba(243, 238, 228, 0.07) 23px 24px);
+  }
+  body.home .section--statement .audience-line .rotator { color: var(--accent); }
+  body.home .section--statement .audience-line { color: var(--ink-soft); }
+
+  /* What We Do, About: the founder portrait keeps a quiet frame on ink. */
+  main > .section:has(#founder) .founder-portrait { box-shadow: 0 0 0 1px rgba(243, 238, 228, 0.14); }
+
+  /* AI Economic Index: the headline figures sit on a full-width ink band.
+     The band is a box-shadow, clipped to the band height, so it cannot cause
+     sideways scrolling. */
+  main .aei-stats {
+    background: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(-2.75rem -100vmax);
+    margin: 5.25rem 0 4.5rem;
+  }
+  main .aei-stats { gap: 0; }
+  main .aei-stats .aei-stat,
+  main .aei-stats .aei-stat:hover {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0.35rem 1.75rem 0.45rem;
+    transform: none;
+  }
+  main .aei-stats .aei-stat + .aei-stat { border-left: 1px solid var(--line); }
+  main .aei-stats .aei-stat:first-child { padding-left: 0; }
+  main .aei-stats .aei-stat .n { color: var(--ink); font-size: 3rem; }
+  main .aei-stats .aei-stat .n b { color: var(--accent); }
+  main .aei-stats .aei-stat .k { color: var(--ink-quiet); text-wrap: balance; }
+
+  /* ---- 2. What We Do: program numerals ---------------------------------
+     Each program's label column carries its number in the serif, in a faint
+     terracotta tint,
+     and stays in view while the program is read. The digits are decoration
+     (the label already says 01, 02...), so the alt text after the slash is
+     empty and screen readers skip them. */
+  .services { counter-reset: svc; }
+  .service {
+    counter-increment: svc;
+    view-timeline: --svc block;
+  }
+  .service__tag {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+    flex-wrap: wrap;
+    row-gap: 0.9rem;
+  }
+  .service__tag::after {
+    content: counter(svc, decimal-leading-zero);
+    content: counter(svc, decimal-leading-zero) / "";
+    flex-basis: 100%;
+    font-family: var(--serif);
+    font-size: clamp(5.25rem, 6.6vw, 7rem);
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    text-transform: none;
+    color: rgba(176, 84, 51, 0.16);
+  }
+
+  /* ---- 3. Hover, quiet and specific ------------------------------------ */
+  .cards-3 .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(240, 226, 216, 0) 0%, var(--accent-bg) 100%);
+    opacity: 0;
+    transition: opacity 420ms var(--ease-out);
+    pointer-events: none;
+  }
+  .cards-3 .card > * { position: relative; z-index: 1; }
+  .cards-3 .card:hover::after { opacity: 1; }
+  .cards-3 .card h3 { transition: color 280ms var(--ease); }
+  .cards-3 .card:hover h3 { color: var(--accent-deep); }
+  .cards-3 .card:hover { box-shadow: none; }
+  .framework:hover { border-color: var(--line-soft); }
+  .framework:hover::before { width: calc(100% - 2.5rem); }
+  .framework::before { transition: opacity 240ms var(--ease), width 420ms var(--ease-out); }
+  .btn--primary:hover { background: var(--accent-deep); box-shadow: 0 8px 22px rgba(142, 63, 34, 0.26); }
+}
+
+/* Motion pieces of the laptop pass: only when motion is welcome. */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  /* Program numerals fill with the accent while their program crosses the
+     middle of the screen, and empty again after it. Browsers without
+     scroll-driven animation keep the outline. */
+  @supports (animation-timeline: view()) {
+    .service__tag::after {
+      animation: svc-fill linear both;
+      animation-timeline: --svc;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes svc-fill {
+      0%, 22%   { color: rgba(176, 84, 51, 0.16); }
+      40%, 62%  { color: var(--accent); }
+      82%, 100% { color: rgba(176, 84, 51, 0.16); }
+    }
+  }
+
+  /* Arrows travel out and come back in, instead of a 4px nudge. */
+  .btn:hover .arrow,
+  .card:hover .arrow-link span,
+  .arrow-link:hover span {
+    transform: none;
+    animation: arrow-travel 520ms var(--ease-out) both;
+  }
+  @keyframes arrow-travel {
+    0%   { transform: translateX(0);     opacity: 1; }
+    42%  { transform: translateX(12px);  opacity: 0; }
+    43%  { transform: translateX(-10px); opacity: 0; }
+    100% { transform: translateX(0);     opacity: 1; }
+  }
+
+  /* ---- 4. Page transitions ---------------------------------------------
+     Moving between pages crossfades the view. The header has its own
+     transition group, so it holds still (and glides on the Economic Index,
+     whose header is wider). The snapshots are of the viewport, so a page
+     left halfway down crossfades from what was on screen. */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out 220ms var(--ease) both; }
+  ::view-transition-new(root) { animation: vt-in 360ms var(--ease-out) 40ms both; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation-duration: 360ms; animation-timing-function: var(--ease-out); }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
 }

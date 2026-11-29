@@ -401,6 +401,8 @@
 /* Edge field (desktop only).
    Etched contour lines with stippled shading in the outer margins, never over the
    reading column. Drifts slowly, flows with scroll, ripples around the cursor.
+   Where the hero leaves its right side empty, the same plate widens into that
+   space, and the cursor there raises a ring of warm lines.
    Off on touch, narrow screens, Save-Data and print; one still frame under
    reduced motion. Self-contained: a failure here cannot affect anything else. */
 (function () {
@@ -444,6 +446,15 @@
     var LEVELS = [-0.7, -0.52, -0.34, -0.16, 0.02, 0.2, 0.38, 0.56, 0.74];
     var ACCENT = 4; /* index of the one terracotta line */
     var INK = 'rgba(21, 20, 15, 0.16)', CLAY = 'rgba(176, 84, 51, 0.46)', DOTS = 'rgba(21, 20, 15, 0.13)';
+    /* Hero zone: distance kept from the text, narrowest zone worth drawing, its fades,
+       and the peak and warm ink under the cursor. */
+    var GAP = 72, MIN_ZONE = 320, FADE_IN = 120, FADE_TOP = 48, FADE_OUT = 140;
+    var PEAK_R = 150, SUMMIT = 0.83, RING = 26, WARM_R = 220;
+    var PULL = 0.55; /* a partial pull: the terrain bends into rings instead of drawing a target */
+    var TEXT = 'h1, h2, p, a, button, .btn, .hero-mark, .aei-eyebrow, .eyebrow';
+    /* Home, What We Do, AI Economic Index and Memos, in English and Danish: the heroes
+       that leave their right side empty. */
+    var ZONE_PAGES = /^\/(da\/)?((index|work|ai-economic-index|memos)(\.html)?)?$/;
 
     var canvas = null, ctx = null, raf = 0, active = false;
     var W = 0, H = 0, dpr = 1, band = 0, cols = 0, rows = 0, half = 0;
@@ -451,6 +462,9 @@
     var t = 0, last = 0, lastScroll = 0;
     var printing = false;
     var mx = -9999, my = -9999, px = -9999, py = -9999, lens = 0, lensTarget = 0;
+    var zone = null, zmask = null, watched = null;
+    var hc = 0, hj0 = 0, hj1 = -1, near = null, zp = null;
+    var hero = 0, inside = false, shown = false, pending = 0, relay = 0;
 
     function measure() {
       W = window.innerWidth; H = window.innerHeight;
@@ -467,92 +481,281 @@
       }
       if (left === W) left = Math.max(0, (W - 1180) / 2 + 40);
       band = Math.max(0, Math.min(460, left - 12));
-      /* Sample columns: the left band, then the right band, mirrored. */
-      var n = Math.ceil(band / CELL) + 1, list = [];
+      measureZone();
+      layout();
+    }
+
+    /* Sample columns: the left band, then the right band, mirrored. On a page with a
+       hero zone the right band's columns run on leftwards across the zone, so the
+       lines there join the band's lines exactly. */
+    function layout() {
+      var n = Math.ceil(band / CELL) + 1, list = [], k;
+      hc = 0;
+      if (zone) {
+        hc = Math.ceil((W - zone.l) / CELL) - n + 1;
+        hc += hc & 1; /* an even count keeps the right band's stipple on the same columns */
+        if (hc < 2) { hc = 0; zone = null; }
+      }
       for (k = 0; k < n; k++) list.push(k * CELL);
-      for (k = n - 1; k >= 0; k--) list.push(W - k * CELL);
+      for (k = n + hc - 1; k >= 0; k--) list.push(W - k * CELL);
       xs = list; cols = list.length; half = n; rows = Math.ceil(H / CELL) + 1;
       field = new Float32Array(cols * rows);
     }
 
+    /* The hero zone: from 72 px right of the hero's text and buttons to the right band,
+       over the height of the section that holds the h1. Kept in page coordinates, so it
+       scrolls with the section while the canvas stays fixed. */
+    function measureZone() {
+      zone = null;
+      try { findZone(); } catch (err) { zone = null; } /* without a zone the margins draw as before */
+    }
+    function findZone() {
+      if (!ZONE_PAGES.test(location.pathname)) return;
+      var hs = document.querySelectorAll('main h1'), h = null, k, r;
+      for (k = 0; k < hs.length && !h; k++) if (hs[k].getBoundingClientRect().width) h = hs[k];
+      var sec = h && h.closest ? h.closest('section') : null;
+      /* Not on Roadmap (its globe sits there) or Partner (its own field). */
+      if (!sec || sec.classList.contains('hero--globe') || document.querySelector('.pt-hero')) return;
+      if (sec !== watched && window.ResizeObserver) {
+        /* the hero changes size when its text reflows: measure again then */
+        watched = sec;
+        new ResizeObserver(function () { queue(120); }).observe(sec);
+      }
+      var sy = window.scrollY || 0, right = 0, els = sec.querySelectorAll(TEXT);
+      for (k = 0; k < els.length; k++) {
+        r = els[k].getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        right = Math.max(right, /^(H1|H2|P)$/.test(els[k].tagName) ? textRight(els[k], r) : r.right);
+      }
+      var l = Math.ceil((right + GAP) * dpr) / dpr, end = W - band; /* on a whole device pixel */
+      if (!right || end - l < MIN_ZONE) return;
+      r = sec.getBoundingClientRect();
+      var top = r.top + sy, bot = r.bottom + sy, ht = h.getBoundingClientRect().top + sy;
+      /* Anything else in the section that reaches into the zone (the stat cards on the
+         AI Economic Index page) ends it 24 px short. */
+      els = sec.getElementsByTagName('*');
+      if (els.length > 400) return;
+      for (k = 0; k < els.length; k++) {
+        var e = els[k];
+        if (e.closest(TEXT) || e.querySelector(TEXT)) continue;
+        r = e.getBoundingClientRect();
+        if (!r.width || !r.height || r.right <= l || r.left >= end) continue;
+        if (r.top + sy >= ht) bot = Math.min(bot, r.top + sy - 24);
+        else top = Math.max(top, r.bottom + sy + 24);
+      }
+      if (bot - top < FADE_TOP + FADE_OUT + 60) return;
+      zone = { l: l, top: top, bot: bot };
+      paintZoneMask();
+    }
+
+    /* Right edge of the text itself, not of its box. A rotating word can be wider than
+       the one showing now, so its line is allowed for the widest word. */
+    function textRight(el, box) {
+      var rg = document.createRange(), right = 0, k, rects;
+      rg.selectNodeContents(el);
+      rects = rg.getClientRects();
+      for (k = 0; k < rects.length; k++) if (rects[k].width) right = Math.max(right, rects[k].right);
+      var rot = el.querySelector('.rotator[data-words]');
+      if (rot) {
+        var rr = rot.getBoundingClientRect(), line = rr.right;
+        for (k = 0; k < rects.length; k++) {
+          var mid = (rects[k].top + rects[k].bottom) / 2;
+          if (mid > rr.top && mid < rr.bottom) line = Math.max(line, rects[k].right);
+        }
+        line += Math.max(0, widestWord(rot) - rr.width);
+        right = Math.max(right, Math.min(line, box.right)); /* past the box it wraps, inside the box */
+      }
+      return right || box.right;
+    }
+
+    function widestWord(el) {
+      var words, w = 0, k;
+      try { words = JSON.parse(el.getAttribute('data-words')); } catch (e) { return 0; }
+      if (!words || !words.length) return 0;
+      var m = document.createElement('span'), s = getComputedStyle(el);
+      m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap';
+      m.style.fontFamily = s.fontFamily; m.style.fontSize = s.fontSize; m.style.fontWeight = s.fontWeight;
+      m.style.fontStyle = s.fontStyle; m.style.letterSpacing = s.letterSpacing;
+      document.body.appendChild(m);
+      for (k = 0; k < words.length; k++) { m.textContent = words[k]; w = Math.max(w, m.getBoundingClientRect().width); }
+      document.body.removeChild(m);
+      return Math.ceil(w);
+    }
+
+    /* The margin bands' fade as a gradient on context c, shifted left by ox. */
+    function bandMask(c, ox) {
+      var e1 = Math.min(0.49, band * 0.45 / W), e2 = Math.min(0.5, band / W);
+      var g = c.createLinearGradient(-ox, 0, W - ox, 0);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(e1, 'rgba(0,0,0,1)'); g.addColorStop(e2, 'rgba(0,0,0,0)');
+      g.addColorStop(1 - e2, 'rgba(0,0,0,0)'); g.addColorStop(1 - e1, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+      return g;
+    }
+
+    /* The zone's mask, painted once per measure at full resolution: in over 120 px from
+       its left edge, in at the top, out over 140 px at the bottom, with the right band's
+       own fade laid in so the plate joins the band without a seam. */
+    function paintZoneMask() {
+      var zw = W - zone.l, zh = zone.bot - zone.top, g;
+      if (!zmask) zmask = document.createElement('canvas');
+      zmask.width = canvas.width - Math.round(zone.l * dpr); zmask.height = Math.round(zh * dpr);
+      var m = zmask.getContext('2d');
+      m.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g = m.createLinearGradient(0, 0, FADE_IN, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+      m.fillStyle = g; m.fillRect(0, 0, zw + 1, zh + 1);
+      m.globalCompositeOperation = 'destination-in';
+      g = m.createLinearGradient(0, 0, 0, zh);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(FADE_TOP / zh, 'rgba(0,0,0,1)');
+      g.addColorStop(1 - FADE_OUT / zh, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      m.fillStyle = g; m.fillRect(0, 0, zw + 1, zh + 1);
+      m.globalCompositeOperation = 'source-over';
+      m.fillStyle = bandMask(m, zone.l); m.fillRect(0, 0, zw + 1, zh + 1);
+    }
+
+    /* The bands' fade, exactly as drawn without a zone, inside one device-pixel rectangle. */
+    function fade(x, y, w, h) {
+      if (w <= 0 || h <= 0) return;
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
     function sample(scrollY) {
       var yo = scrollY * PARALLAX, a = t * 0.010, b = t * 0.006, c = t * 0.014;
-      var lr2 = 2 * 110 * 110, k = 0, useLens = lens > 0.002;
+      var lr2 = 2 * 110 * 110, useLens = lens > 0.002;
+      var pr2 = 2 * PEAK_R * PEAK_R, usePeak = hero > 0.002, h0 = half, h1 = half + hc;
       for (var j = 0; j < rows; j++) {
-        var y = j * CELL, fy = y + yo;
-        for (var i = 0; i < cols; i++, k++) {
+        var y = j * CELL, fy = y + yo, k = j * cols, wide = j >= hj0 && j <= hj1;
+        for (var i = 0; i < cols; i++) {
+          if (i === h0 && !wide) i = h1; /* zone columns only in the rows the zone covers */
           var x = xs[i];
           var v = 0.68 * noise(x / 330 + a, fy / 330 + b) + 0.32 * noise(x / 150 - c + 31.7, fy / 150 + 7.3);
           if (useLens) {
             var dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
             if (d2 < 9 * lr2) v += 0.6 * lens * Math.exp(-d2 / lr2);
           }
-          field[k] = v;
+          if (usePeak) {
+            /* A cone just above the top level, its sides crossing a level every RING px,
+               blended into the plate over about PEAK_R: rings that run on into the terrain.
+               A plain bump would flatten into a plateau above the top level. */
+            var ex = x - px, ey = y - py, e2 = ex * ex + ey * ey;
+            if (e2 < 9 * pr2) v += PULL * hero * Math.exp(-e2 / pr2) * (SUMMIT - 0.18 * Math.sqrt(e2) / RING - v);
+          }
+          field[k + i] = v;
         }
       }
     }
 
+    /* Each segment goes to one of three paths: the canvas path for the margin bands (the
+       same path as on a page without a zone, so the bands render exactly as before), zp for
+       the zone, or, while the cursor warms the zone, near for those within reach of it. */
     function contour(level) {
+      var r2 = (WARM_R + 2 * CELL) * (WARM_R + 2 * CELL), z1 = half + hc;
       for (var j = 0; j < rows - 1; j++) {
-        var y0 = j * CELL, y1 = y0 + CELL;
+        var y0 = j * CELL, y1 = y0 + CELL, wide = j >= hj0 && j < hj1;
         for (var i = 0; i < cols - 1; i++) {
           if (i === half - 1) continue; /* the gap between the two bands */
+          if (i === half && hc && !wide) { i += hc - 1; continue; } /* zone cells only where it is on screen */
           var x0 = xs[i], x1 = xs[i + 1];
           var a = field[j * cols + i], b = field[j * cols + i + 1];
           var c = field[(j + 1) * cols + i + 1], d = field[(j + 1) * cols + i];
           var idx = (a > level ? 8 : 0) | (b > level ? 4 : 0) | (c > level ? 2 : 0) | (d > level ? 1 : 0);
           if (idx === 0 || idx === 15) continue;
+          var p = near && (x0 - px) * (x0 - px) + (y0 - py) * (y0 - py) < r2 ? near : i >= half && i < z1 ? zp : ctx;
           var tx = x0 + (x1 - x0) * (level - a) / (b - a);   /* top edge */
           var ry = y0 + CELL * (level - b) / (c - b);        /* right edge */
           var bx = x0 + (x1 - x0) * (level - d) / (c - d);   /* bottom edge */
           var ly = y0 + CELL * (level - a) / (d - a);        /* left edge */
           switch (idx) {
-            case 1: case 14: ctx.moveTo(x0, ly); ctx.lineTo(bx, y1); break;
-            case 2: case 13: ctx.moveTo(bx, y1); ctx.lineTo(x1, ry); break;
-            case 3: case 12: ctx.moveTo(x0, ly); ctx.lineTo(x1, ry); break;
-            case 4: case 11: ctx.moveTo(tx, y0); ctx.lineTo(x1, ry); break;
+            case 1: case 14: p.moveTo(x0, ly); p.lineTo(bx, y1); break;
+            case 2: case 13: p.moveTo(bx, y1); p.lineTo(x1, ry); break;
+            case 3: case 12: p.moveTo(x0, ly); p.lineTo(x1, ry); break;
+            case 4: case 11: p.moveTo(tx, y0); p.lineTo(x1, ry); break;
             case 5: case 10:
               /* Saddle: the asymptotic decider picks which diagonal stays connected. */
               if ((a - level) * (c - level) - (b - level) * (d - level) >= 0) {
-                ctx.moveTo(tx, y0); ctx.lineTo(x1, ry); ctx.moveTo(x0, ly); ctx.lineTo(bx, y1);
+                p.moveTo(tx, y0); p.lineTo(x1, ry); p.moveTo(x0, ly); p.lineTo(bx, y1);
               } else {
-                ctx.moveTo(x0, ly); ctx.lineTo(tx, y0); ctx.moveTo(bx, y1); ctx.lineTo(x1, ry);
+                p.moveTo(x0, ly); p.lineTo(tx, y0); p.moveTo(bx, y1); p.lineTo(x1, ry);
               }
               break;
-            case 6: case 9: ctx.moveTo(tx, y0); ctx.lineTo(bx, y1); break;
-            case 7: case 8: ctx.moveTo(x0, ly); ctx.lineTo(tx, y0); break;
+            case 6: case 9: p.moveTo(tx, y0); p.lineTo(bx, y1); break;
+            case 7: case 8: p.moveTo(x0, ly); p.lineTo(tx, y0); break;
           }
         }
       }
     }
 
-    function draw(scrollY) {
+    /* scrollY moves the plate (0 for the still frame); pageY places the hero zone. */
+    function draw(scrollY, pageY) {
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, W, H);
+      /* The grid rows the zone covers on screen now; none once it has scrolled away. */
+      var zt = zone ? zone.top - pageY : 0, zb = zone ? zone.bot - pageY : 0, on = zb > 0 && zt < H;
+      hj0 = on ? Math.max(0, Math.floor(zt / CELL)) : 0;
+      hj1 = on ? Math.min(rows - 1, Math.ceil(zb / CELL)) : -1;
       sample(scrollY);
       /* Stipple: dots on the high ground, like the shading on an engraved plate. */
       ctx.fillStyle = DOTS;
       for (var j = 0; j < rows; j += DOT_STEP) {
-        var y = j * CELL;
+        var y = j * CELL, wide = j >= hj0 && j <= hj1;
         for (var i = 0; i < cols; i += DOT_STEP) {
+          if (!wide && i >= half && i < half + hc) { i += hc - DOT_STEP; continue; }
           var v = field[j * cols + i];
           if (v > 0.3) { var s = v > 0.55 ? 1.6 : 1.1; ctx.fillRect(xs[i] - s / 2, y - s / 2, s, s); }
         }
       }
-      ctx.lineWidth = 0.9; ctx.strokeStyle = INK; ctx.beginPath();
+      var warmOn = on && hero > 0.002, P2 = window.Path2D;
+      near = warmOn && P2 ? new P2() : null;
+      zp = on && P2 ? new P2() : ctx;
+      ctx.lineWidth = 0.9; ctx.strokeStyle = warmOn && !near ? warmInk() : INK; ctx.beginPath();
       for (var l = 0; l < LEVELS.length; l++) if (l !== ACCENT) contour(LEVELS[l]);
       ctx.stroke();
+      if (zp !== ctx) ctx.stroke(zp);
+      if (near) { ctx.strokeStyle = warmInk(); ctx.stroke(near); near = null; }
       ctx.lineWidth = 1.15; ctx.strokeStyle = CLAY; ctx.beginPath();
+      zp = on && P2 ? new P2() : ctx;
       contour(LEVELS[ACCENT]);
       ctx.stroke();
+      if (zp !== ctx) ctx.stroke(zp);
+      zp = null;
       /* Fade every mark out before it reaches the text. */
       ctx.globalCompositeOperation = 'destination-in';
-      var e1 = Math.min(0.49, band * 0.45 / W), e2 = Math.min(0.5, band / W);
-      var g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(e1, 'rgba(0,0,0,1)'); g.addColorStop(e2, 'rgba(0,0,0,0)');
-      g.addColorStop(1 - e2, 'rgba(0,0,0,0)'); g.addColorStop(1 - e1, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = bandMask(ctx, 0);
+      if (on) {
+        /* The bands' fade above, below and left of the zone, the zone's mask inside it,
+           all on whole device pixels so they meet exactly. Nothing is repainted on scroll. */
+        var cw = canvas.width, x = cw - zmask.width, y = Math.round(zt * dpr), y1 = y + zmask.height;
+        fade(0, 0, cw, y);
+        fade(0, y1, cw, canvas.height - y1);
+        fade(0, y, x, zmask.height);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.beginPath(); ctx.rect(x, y, zmask.width, zmask.height); ctx.clip();
+        ctx.drawImage(zmask, x, y);
+        ctx.restore();
+      } else ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'source-over';
+      shown = on;
+    }
+
+    /* Ink lines near the cursor warm to terracotta and are back to the normal ink by
+       WARM_R; the warmth eases in and out with the peak. */
+    function warmInk() {
+      var g = ctx.createRadialGradient(px, py, 0, px, py, WARM_R);
+      g.addColorStop(0, warm(hero)); g.addColorStop(0.5, warm(hero * 0.4)); g.addColorStop(1, INK);
+      return g;
+    }
+    function warm(f) {
+      return 'rgba(' + Math.round(21 + 155 * f) + ',' + Math.round(20 + 64 * f) + ',' +
+        Math.round(15 + 36 * f) + ',' + (0.16 + 0.39 * f).toFixed(3) + ')';
+    }
+
+    /* 1 while the cursor is over the zone, short of where the right band's own lens takes over. */
+    function aim(sy) {
+      if (!zone || !inside) return 0;
+      var y = my + sy;
+      return mx >= zone.l && mx < W - band - 40 && y >= zone.top && y < zone.bot ? 1 : 0;
     }
 
     function frame(now) {
@@ -566,19 +769,41 @@
       lastScroll = sy;
       t += dt + Math.min(dy, 80) * 0.004; /* the plate flows a little faster while you scroll */
       lens += (lensTarget - lens) * 0.08;
+      hero += (aim(sy) - hero) * 0.08; /* checked every frame: the zone moves under a still cursor */
       if (px > -9000) { px += (mx - px) * 0.18; py += (my - py) * 0.18; }
-      draw(sy);
+      draw(sy, sy);
     }
 
     function onMove(e) {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
+      mx = e.clientX; my = e.clientY; inside = true;
       if (px < -9000) { px = mx; py = my; }
       lensTarget = (mx < band + 40 || mx > W - band - 40) ? 1 : 0;
     }
-    function onLeave() { lensTarget = 0; }
-    function onResize() { sync(); }
+    function onLeave() { lensTarget = 0; inside = false; }
+    function onResize() { sync(); queue(300); }
     function onVis() { if (document.hidden) halt(); else sync(); }
+
+    /* Fonts, a resize or a change in the hero's size move its text: measure the zone again.
+       The canvas keeps its size, so nothing is cleared. */
+    function relayout() {
+      relay = 0;
+      if (!ctx || printing || !mq.matches || canvas.style.display === 'none') return;
+      measureZone();
+      layout();
+      if (!active && rq.matches && !document.hidden) draw(0, window.scrollY || 0);
+    }
+    function queue(ms) { clearTimeout(relay); relay = setTimeout(relayout, ms); }
+
+    /* Under reduced motion the plate stays still, but the zone's window follows its section. */
+    function onScroll() {
+      if (active || pending || !zone || !ctx || !rq.matches || printing || document.hidden || !mq.matches) return;
+      pending = requestAnimationFrame(function () {
+        pending = 0;
+        var y = window.scrollY || 0;
+        if (zone && (shown || (zone.bot - y > 0 && zone.top - y < H))) draw(0, y);
+      });
+    }
 
     function build() {
       canvas = document.createElement('canvas');
@@ -601,7 +826,7 @@
       if (!ctx) return;
       canvas.style.display = '';
       measure();
-      if (rq.matches) { halt(); draw(0); }
+      if (rq.matches) { halt(); hero = 0; draw(0, window.scrollY || 0); }
       else if (!active) { active = true; last = 0; lastScroll = window.scrollY || 0; raf = requestAnimationFrame(frame); }
       requestAnimationFrame(function () { if (canvas) canvas.style.opacity = '1'; });
     }
@@ -621,12 +846,14 @@
       document.documentElement.addEventListener('pointerleave', onLeave);
       window.addEventListener('blur', onLeave);
       window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('visibilitychange', onVis);
       window.addEventListener('beforeprint', function () { printing = true; halt(); });
       window.addEventListener('afterprint', function () { printing = false; sync(); });
       var watch = function (q) { if (q.addEventListener) q.addEventListener('change', sync); else if (q.addListener) q.addListener(sync); };
       watch(mq); watch(rq);
       sync();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { queue(0); });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
@@ -919,5 +1146,18 @@
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
+  } catch (err) { /* decorative only */ }
+})();
+/* Page transitions (laptop pass): the CSS opts in for laptops only. While the
+   cookie banner is open, skip the transition, so the banner never ends up in
+   a snapshot of the old page. */
+(function () {
+  'use strict';
+  try {
+    window.addEventListener('pageswap', function (e) {
+      if (!e.viewTransition) return;
+      var box = document.getElementById('ailf-consent');
+      if (box && !box.hidden) e.viewTransition.skipTransition();
+    });
   } catch (err) { /* decorative only */ }
 })();
