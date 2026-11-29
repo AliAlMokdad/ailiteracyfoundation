@@ -904,6 +904,7 @@ a.inline-link:hover {
 }
 .form-status.success { display: block; background: var(--accent-bg); color: var(--ink); border: 1px solid var(--accent-soft); }
 .form-status.error { display: block; background: #F4E2DE; color: var(--ink); border: 1px solid var(--accent); }
+.form-status.error a { color: var(--accent-deep); }
 
 /* Sending state on submit button */
 .btn.is-sending {
@@ -1955,7 +1956,7 @@ a.inline-link:hover {
     display: inline-flex;
     align-items: center;
   }
-  a[href^="mailto:"]:where(:not(.btn)) {
+  a[href^="mailto:"]:where(:not(.btn, .inline-link)) {
     padding: 0.45rem 0;
     min-height: 44px;
     display: inline-flex;
