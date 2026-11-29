@@ -25,7 +25,7 @@
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-serif-4-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=polish20">
+<link rel="stylesheet" href="styles.css?v=polish21">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Economic Index","url":"https://ailiteracyfoundation.eu/ai-economic-index.html","inLanguage":"en","description":"An interactive, public reading of the Anthropic Economic Index open data: Claude usage by US state, by country, and by kind of work.","isPartOf":{"@type":"WebSite","name":"AI Literacy Foundation","url":"https://ailiteracyfoundation.eu"},"publisher":{"@type":"NonprofitOrganization","name":"AI Literacy Foundation","url":"https://ailiteracyfoundation.eu"},"mainEntity":{"@type":"Dataset","name":"Anthropic Economic Index","creator":{"@type":"Organization","name":"Anthropic"},"license":"https://creativecommons.org/licenses/by/4.0/","isBasedOn":"https://www.anthropic.com/research/economic-index-june-2026-report","temporalCoverage":"2026-05","description":"Claude.ai usage metrics aggregated by geography and task, released 2026-06-26."}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ailiteracyfoundation.eu/"},{"@type":"ListItem","position":2,"name":"AI Economic Index","item":"https://ailiteracyfoundation.eu/ai-economic-index.html"}]}</script>
 <style>
@@ -39,7 +39,7 @@
 
 /* Hero */
 .aei-hero{margin-bottom:1.6rem}
-.aei-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .85rem}
+.aei-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;color:var(--ink-soft);margin:0 0 .85rem}
 .aei-eyebrow .sig{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
 .aei-h1{font-family:var(--serif);font-weight:600;font-size:var(--fs-3xl);line-height:1.05;letter-spacing:-.01em;margin:0 0 .75rem;max-width:20ch;text-wrap:balance;color:var(--ink)}
 .aei-h1 em{font-style:italic;color:var(--accent);font-weight:400}
@@ -58,7 +58,7 @@
 .aei-stat:hover{border-color:var(--accent-soft);transform:translateY(-2px)}
 .aei-stat .n{font-family:var(--serif);font-size:1.9rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.01em}
 .aei-stat .n b{color:var(--accent-deep);font-weight:600}
-.aei-stat .k{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-top:.5rem;line-height:1.45}
+.aei-stat .k{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;color:var(--ink-soft);margin-top:.5rem;line-height:1.45}
 
 /* Note card */
 .aei-note{position:relative;overflow:hidden;background:var(--bg-elev);border:1px solid var(--line);border-radius:10px;padding:1.5rem 2rem 1.55rem;font-family:var(--sans);font-size:1.15rem;color:var(--ink-soft);line-height:1.7;margin:2.4rem 0 2.8rem}
@@ -69,13 +69,13 @@
   .aei-note-lbl{opacity:0;animation:aeiSettle .5s var(--ease-out) .1s forwards}
 }
 @keyframes aeiBar{to{transform:scaleY(1)}}
-.aei-note-lbl{display:block;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-quiet);margin-bottom:.5rem}
+.aei-note-lbl{display:block;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;color:var(--ink-quiet);margin-bottom:.5rem}
 .aei-note b{color:var(--ink);font-weight:600}
 
 /* Mode switcher */
 .aei-modes{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:2rem}
 .aei-seg{display:inline-flex;gap:2px;background:var(--bg-deep);border:1px solid var(--line);border-radius:999px;padding:3px}
-.aei-seg button{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--ink-quiet);background:none;border:0;padding:.55rem 1.15rem;border-radius:999px;cursor:pointer;transition:color .2s var(--ease),background .2s var(--ease)}
+.aei-seg button{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;font-weight:500;color:var(--ink-quiet);background:none;border:0;padding:.55rem 1.15rem;border-radius:999px;cursor:pointer;transition:color .2s var(--ease),background .2s var(--ease)}
 .aei-seg button:hover{color:var(--ink)}
 .aei-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .aei-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -141,7 +141,7 @@
 .aei-board{max-height:560px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
 .aei-board::-webkit-scrollbar{width:8px}
 .aei-board::-webkit-scrollbar-thumb{background:var(--accent-soft);border-radius:999px}
-.aei-boardhead{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-quiet);padding:.5rem .6rem .65rem}
+.aei-boardhead{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;color:var(--ink-quiet);padding:.5rem .6rem .65rem}
 .aei-row{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:.55rem .6rem;cursor:pointer;font-family:inherit;transition:background .16s var(--ease)}
 .aei-row:hover{background:var(--accent-bg)}
 .aei-row:focus-visible{outline:2px solid var(--accent-deep);outline-offset:-1px}
@@ -154,7 +154,7 @@
 
 /* Detail panel */
 .aei-panel{position:sticky;top:1rem}
-.aei-panel .ph{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-quiet);margin:0 0 .6rem}
+.aei-panel .ph{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;color:var(--ink-quiet);margin:0 0 .6rem}
 .aei-panel .ph::before{content:"";width:14px;height:1px;background:var(--accent)}
 .aei-pname{font-family:var(--serif);font-size:1.65rem;font-weight:600;line-height:1.15;letter-spacing:-.012em;margin:0 0 .1rem;color:var(--ink);text-wrap:balance}
 .aei-pidxrow{display:flex;align-items:baseline;gap:.5rem;margin:.3rem 0 .1rem}
@@ -171,7 +171,7 @@
 .aei-mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin:.2rem 0 0}
 .aei-minicell{background:var(--bg);border:1px solid var(--line-soft);border-radius:8px;padding:.55rem .5rem;text-align:center}
 .aei-minicell .mv{font-family:var(--mono);font-size:1rem;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
-.aei-minicell .mk{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-quiet);margin-top:.25rem;line-height:1.3}
+.aei-minicell .mk{font-family:var(--mono);font-size:14px;letter-spacing:0;color:var(--ink-quiet);margin-top:.25rem;line-height:1.3}
 .aei-topichead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:1rem 0 .7rem}
 .aei-topichead .cap{font-family:var(--sans);font-size:14px;color:var(--ink-soft);line-height:1.4}
 .aei-topics{list-style:none;margin:0;padding:0}
@@ -179,7 +179,7 @@
 .aei-topics .ti{font-family:var(--mono);font-size:14px;color:var(--ink-quiet);width:16px;flex:none}
 .aei-topics .tn{flex:1;font-family:var(--sans);font-size:14px;color:var(--ink);min-width:0;line-height:1.4}
 .aei-topics .tv{font-family:var(--mono);font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.aei-pinbtn{width:100%;margin-top:1rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem;cursor:pointer;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.aei-pinbtn{width:100%;margin-top:1rem;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem;cursor:pointer;transition:border-color .18s var(--ease),background .18s var(--ease)}
 .aei-pinbtn:hover{border-color:var(--accent-soft);background:var(--accent-bg)}
 .aei-pinbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .aei-pinbtn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -237,7 +237,7 @@
 /* insights */
 .aei-insights{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin:0}
 .aei-ins{background:var(--bg-elev);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:10px;padding:1.5rem 1.6rem}
-.aei-ins .it{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 .5rem;font-weight:500}
+.aei-ins .it{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:0;color:var(--accent-deep);margin:0 0 .5rem;font-weight:500}
 .aei-ins p{font-family:var(--serif);font-size:var(--fs-base);line-height:1.55;color:var(--ink-soft);margin:0}
 .aei-ins p b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 
@@ -253,7 +253,7 @@
 .aei-cmp .b i{display:block;height:100%;border-radius:5px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .aei-cmp .b.dk i{background:var(--accent)}
 .aei-cmp .b.wd i{background:var(--chart-neutral)}
-.aei-cmp .tag{font-family:var(--mono);font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-quiet)}
+.aei-cmp .tag{font-family:var(--mono);font-size:14px;letter-spacing:0;color:var(--ink-quiet)}
 .aei-dknote{font-family:var(--serif);font-size:var(--fs-base);color:var(--ink-soft);line-height:1.6;margin:1rem 0 0;font-style:italic}
 .aei-dktopics{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media(max-width:1080px){.aei-dkgrid,.aei-dktopics{grid-template-columns:1fr}}

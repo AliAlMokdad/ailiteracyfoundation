@@ -300,8 +300,7 @@ body {
     border-top: 1px solid var(--line-soft);
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-quiet);
   }
   .nav-lang-mobile a,
@@ -342,8 +341,7 @@ body {
   margin-bottom: 2rem;
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
 }
 .hero-mark .signal {
@@ -370,8 +368,7 @@ body {
 .eyebrow {
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
   margin-bottom: 1.75rem;
   display: inline-flex;
@@ -477,8 +474,7 @@ body {
 .section-label {
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
   margin-bottom: 1.5rem;
   display: inline-flex;
@@ -519,8 +515,7 @@ h4 {
   font-family: var(--sans);
   font-weight: 600;
   font-size: var(--fs-sm);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-soft);
   margin-bottom: 0.5rem;
 }
@@ -553,8 +548,7 @@ a.inline-link:hover {
 .status:hover { border-color: var(--accent-soft); }
 .status__title {
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
   margin-bottom: 1.5rem;
   display: flex;
@@ -650,8 +644,7 @@ a.inline-link:hover {
   .status__row--wide .status__label {
     font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
     color: var(--ink-quiet);
   }
   .status__foot {
@@ -765,8 +758,7 @@ a.inline-link:hover {
 .service__tag {
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent);
   display: inline-flex;
   align-items: center;
@@ -819,8 +811,7 @@ a.inline-link:hover {
   display: block;
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
   margin-top: 1rem;
 }
@@ -992,12 +983,11 @@ a.inline-link:hover {
   .site-footer__grid { grid-template-columns: 1fr 1fr; row-gap: 2.25rem; }
 }
 .site-footer__heading {
-  font-size: var(--fs-xs);
+  font-size: 1rem;
   line-height: 1.3;
   max-width: none;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
   margin-bottom: 1rem;
 }
@@ -1041,8 +1031,7 @@ a.inline-link:hover {
   display: inline-block;
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent);
   padding: 0.25rem 0.7rem;
   border: 1px solid var(--accent);
@@ -1180,10 +1169,9 @@ a.inline-link:hover {
 .framework strong {
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--accent);
   font-weight: 500;
-  text-transform: uppercase;
   transition: color 240ms var(--ease);
 }
 .framework:hover strong { color: var(--accent-deep); }
@@ -1212,8 +1200,7 @@ a.inline-link:hover {
 .legal-block .legal-label {
   font-size: var(--fs-xs);
   color: var(--ink-quiet);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 .legal-block .legal-value { color: var(--ink); font-weight: 500; }
 
@@ -1328,8 +1315,7 @@ a.inline-link:hover {
   z-index: 90;
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
   background: rgba(247, 244, 238, 0.92);
   backdrop-filter: saturate(180%) blur(8px);
@@ -1801,8 +1787,7 @@ a.inline-link:hover {
 .memo-share__label {
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-quiet);
 }
 .memo-share__icons {
@@ -2137,8 +2122,7 @@ a.inline-link:hover {
   gap: 0.625rem;
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: rgb(105, 100, 92);
   margin: 0;
 }
