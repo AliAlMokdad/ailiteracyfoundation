@@ -2397,30 +2397,189 @@ body.home .status--ledger .status__value--stacked > span { white-space: nowrap; 
 }
 
 /* =========================================================================
-   LAPTOP STYLE PASS (29 Nov 2026)
-   Laptops and desktops only: a wide screen with a mouse, the same gate as the
-   desktop contour field in motion.js. Phones and tablets render as before.
+   STYLE PASS (29 Nov 2026): laptop first, then phone
+   The laptop pieces sit behind a wide screen with a mouse, the same gate as
+   the desktop contour field in motion.js. The phone pieces aim at
+   simplicity: one look with the laptop, shorter pages, calmer edges.
 
    ANTI_SLOP_BRIEF
      bold move:  the engraved contour plate opens up in the hero and answers
-                 the cursor (motion.js); one ink chapter per page carries the
-                 tonal contrast
+                 the cursor (motion.js, laptops); one ink chapter per page
+                 carries the tonal contrast on every device
      type:       the site's Source Serif 4, Inter and JetBrains Mono; program
-                 numbers in the serif, outlined, because the programs are a
-                 numbered sequence
+                 numbers in the serif because the programs are a sequence
      colour:     the site's own ink, cream and terracotta; the ink chapter is
                  the one new tonal decision, the soft terracotta its accent
                  (6.4:1 on ink)
-     shape:      programs are a sequence, so they carry numbers; the statement
-                 is one line, so it gets one band
+     shape:      programs are a sequence, so they carry numbers, and on a
+                 phone they fold into a list of rows; the statement is one
+                 line, so it gets one band
      verifiable: no new copy, figures or claims
    ========================================================================= */
-@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
 
-  /* The header and the back-to-top button pass over the ink chapters: an
-     almost opaque header and a cream ring keep both readable there. */
-  .site-header { background: rgba(247, 244, 238, 0.97); }
-  .scroll-top { box-shadow: 0 4px 14px -4px rgba(21, 20, 15, 0.18), 0 0 0 1px rgba(243, 238, 228, 0.24); }
+/* ---- Every device ---------------------------------------------------- */
+
+/* The header and the back-to-top button pass over the ink chapters: an
+   almost opaque header and a cream ring keep both readable there. */
+.site-header { background: rgba(247, 244, 238, 0.97); }
+.scroll-top { box-shadow: 0 4px 14px -4px rgba(21, 20, 15, 0.18), 0 0 0 1px rgba(243, 238, 228, 0.24); }
+
+/* Ink chapters, one per main page. The tokens flip inside the chapter, so
+   every component in it reads correctly without its own override. Body
+   text #D6CFC1 on #15140F is 12.6:1, quiet text #A9A192 is 7.6:1, the
+   accent #D08667 is 6.4:1. */
+body.home .section--statement,
+main > .section:has(#founder),
+main > section[data-chapter="02"],
+main .aei-stats {
+  --bg: #15140F;
+  --bg-elev: #1D1B15;
+  --bg-deep: #15140F;
+  --ink: #F3EEE4;
+  --ink-soft: #D6CFC1;
+  --ink-quiet: #A9A192;
+  --line: rgba(243, 238, 228, 0.16);
+  --line-soft: rgba(243, 238, 228, 0.10);
+  --accent: #D08667;
+  --accent-soft: #A9654A;
+  --accent-deep: #E4A88C;
+  --accent-bg: rgba(208, 134, 103, 0.12);
+  color: var(--ink);
+}
+body.home .section--statement,
+main > .section:has(#founder),
+main > section[data-chapter="02"] {
+  background: var(--bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+main > .section:has(#founder) + .section,
+main > section[data-chapter="02"] + .section { border-top-color: transparent; }
+
+/* Home statement: the rings and the ripple in cream, the word in the accent. */
+body.home .section--statement::before {
+  background: repeating-radial-gradient(circle at center, transparent 0 23px, rgba(243, 238, 228, 0.07) 23px 24px);
+}
+body.home .section--statement .audience-line .rotator { color: var(--accent); }
+body.home .section--statement .audience-line { color: var(--ink-soft); }
+
+/* What We Do, About: the founder portrait keeps a quiet frame on ink. */
+main > .section:has(#founder) .founder-portrait { box-shadow: 0 0 0 1px rgba(243, 238, 228, 0.14); }
+
+/* AI Economic Index: the headline figures as large numbers on a full-width
+   ink band, divided by hairlines. The band is a box-shadow clipped to the
+   band height, so it cannot cause sideways scrolling. */
+main .aei-stats {
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(-2rem -100vmax);
+  margin: 3.75rem 0 3.25rem;
+  gap: 0;
+}
+main .aei-stats .aei-stat {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0.35rem 1.5rem 0.45rem;
+}
+main .aei-stats .aei-stat:hover { background: transparent; border-color: var(--line); transform: none; }
+main .aei-stats .aei-stat + .aei-stat { border-left: 1px solid var(--line); }
+main .aei-stats .aei-stat:first-child { padding-left: 0; }
+main .aei-stats .aei-stat .n { color: var(--ink); font-size: clamp(2.25rem, 4vw, 3rem); }
+main .aei-stats .aei-stat .n b { color: var(--accent); }
+main .aei-stats .aei-stat .k { color: var(--ink-quiet); text-wrap: balance; }
+
+/* ---- Phones and tablets ------------------------------------------------ */
+@media not all and (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  /* The back-to-top button is smaller and see-through; motion.js shows it
+     only while the reader scrolls back up, so it never sits on the text. */
+  .scroll-top {
+    width: 40px;
+    height: 40px;
+    background: rgba(21, 20, 15, 0.78);
+    border-color: transparent;
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  }
+}
+
+/* ---- Phones ------------------------------------------------------------ */
+@media (max-width: 760px) {
+  /* The Index figures, two by two, with hairlines between columns and rows. */
+  main .aei-stats .aei-stat + .aei-stat { border-left: 0; }
+  main .aei-stats .aei-stat { padding: 0.95rem 0 1rem 1.15rem; }
+  main .aei-stats .aei-stat:nth-child(odd) { padding-left: 0; padding-right: 1.15rem; }
+  main .aei-stats .aei-stat:nth-child(even) { border-left: 1px solid var(--line); }
+  main .aei-stats .aei-stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+
+  /* What We Do: each program folds into a row (number, title, two lines);
+     a tap opens it. motion.js builds the buttons, so without JavaScript
+     every program stays open. */
+  .svc-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .svc-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .svc-toggle__mark {
+    flex: none;
+    position: relative;
+    width: 30px;
+    height: 30px;
+    margin-top: -0.1rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .svc-toggle__mark::before,
+  .svc-toggle__mark::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 11px;
+    height: 1.5px;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+  }
+  .svc-toggle__mark::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 280ms var(--ease); }
+  .service:not(.is-folded) .svc-toggle__mark::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .service.is-folded { padding: 1.5rem 0; }
+  /* The folded paragraphs carry hidden="until-found" (set by motion.js): the browser's find
+     still reaches them and opens the program. Where that is not supported they stay hidden. */
+  @supports (content-visibility: hidden) {
+    .svc-body > [hidden="until-found"] { display: block !important; content-visibility: hidden; margin: 0 !important; padding: 0 !important; }
+  }
+  /* The two visible lines are a display copy (data-teaser, set by motion.js), so the browser's
+     find never lands on clipped text: it finds the real paragraph, which opens the program. */
+  .service.is-folded .svc-body { cursor: pointer; }
+  .service.is-folded .svc-body::before {
+    content: attr(data-teaser);
+    content: attr(data-teaser) / "";
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+}
+
+/* ---- Laptops and desktops ---------------------------------------------- */
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
 
   /* The opening quote mark sits inside the principle card instead of being cut by its edge. */
   .mandate::after { top: 0.02em; }
@@ -2430,83 +2589,24 @@ body.home .status--ledger .status__value--stacked > span { white-space: nowrap; 
     body.home .hero { padding-top: clamp(1.75rem, 4.5vh, 2.5rem); }
   }
 
-  /* ---- 1. Ink chapters, one per main page ------------------------------
-     The tokens flip inside the chapter, so every component in it reads
-     correctly without its own override. Body text #D6CFC1 on #15140F is
-     12.6:1, quiet text #A9A192 is 7.6:1, the accent #D08667 is 6.4:1. */
-  body.home .section--statement,
-  main > .section:has(#founder),
-  main > section[data-chapter="02"],
-  main .aei-stats {
-    --bg: #15140F;
-    --bg-elev: #1D1B15;
-    --bg-deep: #15140F;
-    --ink: #F3EEE4;
-    --ink-soft: #D6CFC1;
-    --ink-quiet: #A9A192;
-    --line: rgba(243, 238, 228, 0.16);
-    --line-soft: rgba(243, 238, 228, 0.10);
-    --accent: #D08667;
-    --accent-soft: #A9654A;
-    --accent-deep: #E4A88C;
-    --accent-bg: rgba(208, 134, 103, 0.12);
-    color: var(--ink);
-  }
-  body.home .section--statement,
-  main > .section:has(#founder),
-  main > section[data-chapter="02"] {
-    background: var(--bg);
-    border-top-color: transparent;
-    border-bottom-color: transparent;
-  }
-  main > .section:has(#founder) + .section,
-  main > section[data-chapter="02"] + .section { border-top-color: transparent; }
-
-  /* Home statement: the rings and the ripple in cream, the word in the accent. */
-  body.home .section--statement::before {
-    background: repeating-radial-gradient(circle at center, transparent 0 23px, rgba(243, 238, 228, 0.07) 23px 24px);
-  }
-  body.home .section--statement .audience-line .rotator { color: var(--accent); }
-  body.home .section--statement .audience-line { color: var(--ink-soft); }
-
-  /* What We Do, About: the founder portrait keeps a quiet frame on ink. */
-  main > .section:has(#founder) .founder-portrait { box-shadow: 0 0 0 1px rgba(243, 238, 228, 0.14); }
-
-  /* AI Economic Index: the headline figures sit on a full-width ink band.
-     The band is a box-shadow, clipped to the band height, so it cannot cause
-     sideways scrolling. */
-  main .aei-stats {
-    background: var(--bg);
-    box-shadow: 0 0 0 100vmax var(--bg);
-    clip-path: inset(-2.75rem -100vmax);
-    margin: 5.25rem 0 4.5rem;
-  }
-  main .aei-stats { gap: 0; }
-  main .aei-stats .aei-stat,
-  main .aei-stats .aei-stat:hover {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0.35rem 1.75rem 0.45rem;
-    transform: none;
-  }
-  main .aei-stats .aei-stat + .aei-stat { border-left: 1px solid var(--line); }
+  /* The Index band breathes more on a wide screen. */
+  main .aei-stats { clip-path: inset(-2.75rem -100vmax); margin: 5.25rem 0 4.5rem; }
+  main .aei-stats .aei-stat { padding: 0.35rem 1.75rem 0.45rem; }
   main .aei-stats .aei-stat:first-child { padding-left: 0; }
-  main .aei-stats .aei-stat .n { color: var(--ink); font-size: 3rem; }
-  main .aei-stats .aei-stat .n b { color: var(--accent); }
-  main .aei-stats .aei-stat .k { color: var(--ink-quiet); text-wrap: balance; }
+  main .aei-stats .aei-stat .n { font-size: 3rem; }
 
-  /* ---- 2. What We Do: program numerals ---------------------------------
-     Each program's label column carries its number in the serif, in a faint
-     terracotta tint,
-     and stays in view while the program is read. The digits are decoration
-     (the label already says 01, 02...), so the alt text after the slash is
-     empty and screen readers skip them. */
+  /* What We Do: program numerals. Each program's label column carries its
+     number in the serif, in a faint terracotta tint, and stays in view
+     while the program is read (the column stretches to the program's full
+     height so the label can travel). The digits are decoration (the label
+     already says 01, 02...), so the alt text after the slash is empty and
+     screen readers skip them. */
   .services { counter-reset: svc; }
   .service {
     counter-increment: svc;
     view-timeline: --svc block;
   }
+  .service > div:first-child { align-self: stretch; }
   .service__tag {
     position: sticky;
     top: 112px;
@@ -2528,7 +2628,7 @@ body.home .status--ledger .status__value--stacked > span { white-space: nowrap; 
     color: rgba(176, 84, 51, 0.16);
   }
 
-  /* ---- 3. Hover, quiet and specific ------------------------------------ */
+  /* Hover, quiet and specific. */
   .cards-3 .card::after {
     content: "";
     position: absolute;
@@ -2549,12 +2649,12 @@ body.home .status--ledger .status__value--stacked > span { white-space: nowrap; 
   .btn--primary:hover { background: var(--accent-deep); box-shadow: 0 8px 22px rgba(142, 63, 34, 0.26); }
 }
 
-/* Motion pieces of the laptop pass: only when motion is welcome. */
+/* Laptop motion: only when motion is welcome. */
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 
   /* Program numerals fill with the accent while their program crosses the
-     middle of the screen, and empty again after it. Browsers without
-     scroll-driven animation keep the outline. */
+     middle of the screen, and fade back after it. Browsers without
+     scroll-driven animation keep the tint. */
   @supports (animation-timeline: view()) {
     .service__tag::after {
       animation: svc-fill linear both;
@@ -2581,12 +2681,15 @@ body.home .status--ledger .status__value--stacked > span { white-space: nowrap; 
     43%  { transform: translateX(-10px); opacity: 0; }
     100% { transform: translateX(0);     opacity: 1; }
   }
+}
 
-  /* ---- 4. Page transitions ---------------------------------------------
-     Moving between pages crossfades the view. The header has its own
-     transition group, so it holds still (and glides on the Economic Index,
-     whose header is wider). The snapshots are of the viewport, so a page
-     left halfway down crossfades from what was on screen. */
+/* Page transitions, every device, only when motion is welcome. Moving
+   between pages crossfades the view. The header has its own transition
+   group, so it holds still (and glides on the Economic Index, whose header
+   is wider). The snapshots are of the viewport, so a page left halfway down
+   crossfades from what was on screen. motion.js skips the transition while
+   the cookie banner is open. */
+@media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: vt-out 220ms var(--ease) both; }
   ::view-transition-new(root) { animation: vt-in 360ms var(--ease-out) 40ms both; }
@@ -2594,4 +2697,11 @@ body.home .status--ledger .status__value--stacked > span { white-space: nowrap; 
   ::view-transition-group(site-header) { animation-duration: 360ms; animation-timing-function: var(--ease-out); }
   @keyframes vt-out { to { opacity: 0; } }
   @keyframes vt-in { from { opacity: 0; } }
+}
+
+/* Printing a phone page prints every program in full. */
+@media print {
+  .svc-body > [hidden] { display: block !important; content-visibility: visible !important; }
+  .service.is-folded .svc-body::before { display: none !important; }
+  .svc-toggle__mark { display: none !important; }
 }

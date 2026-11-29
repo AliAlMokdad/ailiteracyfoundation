@@ -108,6 +108,10 @@
 
   // Inject back-to-top button (no per-page HTML needed)
   var scrollTopBtn = null;
+  // On phones and tablets the button shows only while the reader scrolls back up, so it never
+  // sits on the text being read. Laptops keep it in view below the first screens.
+  var topWide = window.matchMedia ? window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)') : null;
+  var topLastY = window.scrollY || 0, topTurnY = topLastY, topDir = 0;
   (function() {
     scrollTopBtn = document.createElement('button');
     scrollTopBtn.className = 'scroll-top';
@@ -148,8 +152,13 @@
       else progressBar.classList.remove('is-active');
     }
     if (scrollTopBtn) {
-      if (window.scrollY > 600) scrollTopBtn.classList.add('is-visible');
-      else scrollTopBtn.classList.remove('is-visible');
+      var ty = window.scrollY, tdir = ty > topLastY ? 1 : (ty < topLastY ? -1 : 0);
+      if (tdir && tdir !== topDir) { topTurnY = topLastY; topDir = tdir; } /* measured from where the direction last turned */
+      if (ty <= 600) scrollTopBtn.classList.remove('is-visible');
+      else if (!topWide || topWide.matches || document.activeElement === scrollTopBtn) scrollTopBtn.classList.add('is-visible');
+      else if (ty - topTurnY < -16) scrollTopBtn.classList.add('is-visible');
+      else if (ty - topTurnY > 16) scrollTopBtn.classList.remove('is-visible');
+      topLastY = ty;
     }
     if (chapter && chapterSections.length) {
       var trigger = window.innerHeight * 0.4;
@@ -904,8 +913,10 @@
     }
 
     var CELL = 12, PARALLAX = 0.35, TOP_DEPTH = 40, BASE_DEPTH = 66, TIDE_MAX = 120;
-    var LEVELS = [-0.7, -0.52, -0.34, -0.16, 0.02, 0.2, 0.38, 0.56, 0.74], ACCENT = 4;
-    var INK = 'rgba(21, 20, 15, 0.22)', CLAY = 'rgba(176, 84, 51, 0.62)', DOTS = 'rgba(21, 20, 15, 0.16)';
+    /* Half the levels and lighter ink than the desktop plate: on a narrow screen the frame
+       sits close to the text, so it stays quiet. */
+    var LEVELS = [-0.7, -0.34, 0.02, 0.38, 0.74], ACCENT = 2;
+    var INK = 'rgba(21, 20, 15, 0.14)', CLAY = 'rgba(176, 84, 51, 0.46)', DOTS = 'rgba(21, 20, 15, 0.09)';
 
     var canvas = null, ctx = null, mask = null, mctx = null, raf = 0, active = false, printing = false;
     var W = 0, H = 0, dpr = 1, side = 16, headBottom = 0, cols = 0, rows = 0, field = null;
@@ -1160,4 +1171,127 @@
       if (box && !box.hidden) e.viewTransition.skipTransition();
     });
   } catch (err) { /* decorative only */ }
+})();
+
+/* What We Do on phones: each program folds into a row (its number, its title and two lines of
+   text) and a tap opens it, so the page reads as a list first. Built only under 761 px; wider,
+   the markup is put back exactly as it was. A link to a program (#mobile-workshop) opens it. */
+(function () {
+  'use strict';
+  try {
+    var list = document.querySelector('.services');
+    if (!list || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 760px)');
+    var built = [];
+
+    function open(svc, yes) {
+      svc.classList.toggle('is-folded', !yes);
+      var b = svc.querySelector('.svc-toggle');
+      if (b) b.setAttribute('aria-expanded', yes ? 'true' : 'false');
+      var body = svc.querySelector('.svc-body');
+      if (!body) return;
+      for (var k = 0; k < body.children.length; k++) {
+        if (yes) body.children[k].removeAttribute('hidden');
+        else body.children[k].setAttribute('hidden', 'until-found');
+      }
+    }
+    /* Moving nodes drops focus: put it back where it was, or on the heading of a removed button. */
+    function keepFocus(fn) {
+      var f = document.activeElement, r = null, i;
+      for (i = 0; i < built.length; i++) if (built[i].btn === f) r = built[i];
+      fn();
+      /* A focused link inside the hidden part of a program that has just folded: open that program
+         so focus can stay. A focused title stays visible, so its program stays folded. */
+      var inBody = f && f.closest ? f.closest('.svc-body') : null;
+      var fold = inBody ? inBody.closest('.service.is-folded') : null;
+      if (fold && document.contains(f)) open(fold, true);
+      if (r && !document.contains(r.btn)) {
+        var hd = r.h;
+        hd.setAttribute('tabindex', '-1');
+        hd.addEventListener('blur', function off() { hd.removeAttribute('tabindex'); hd.removeEventListener('blur', off); });
+        try { hd.focus({ preventScroll: true }); } catch (e) { hd.focus(); }
+      } else if (f && f !== document.body && document.contains(f) && document.activeElement !== f) {
+        try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
+      }
+    }
+    function onFound(e) {
+      var svc = e.target.closest && e.target.closest('.service');
+      if (svc && svc.classList.contains('is-folded')) open(svc, true);
+    }
+    function build() { keepFocus(doBuild); }
+    function unbuild() { keepFocus(doUnbuild); }
+    function doBuild() {
+      if (built.length) return;
+      var svcs = list.querySelectorAll('.service');
+      for (var i = 0; i < svcs.length; i++) {
+        var svc = svcs[i], prose = svc.querySelector('.prose'), h = prose && prose.querySelector('h3');
+        if (!h) continue;
+        var body = document.createElement('div');
+        body.className = 'svc-body';
+        body.id = 'svc-body-' + (i + 1);
+        while (h.nextSibling) body.appendChild(h.nextSibling);
+        prose.appendChild(body);
+        var first = body.querySelector('p');
+        var tease = first ? first.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (tease.length > 240) tease = tease.slice(0, 240).replace(/\s+\S*$/, '') + '…';
+        body.setAttribute('data-teaser', tease);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'svc-toggle';
+        btn.setAttribute('aria-controls', body.id);
+        while (h.firstChild) btn.appendChild(h.firstChild);
+        var mark = document.createElement('span');
+        mark.className = 'svc-toggle__mark';
+        mark.setAttribute('aria-hidden', 'true');
+        btn.appendChild(mark);
+        h.appendChild(btn);
+        btn.addEventListener('click', onToggle);
+        body.addEventListener('click', onTeaser);
+        body.addEventListener('beforematch', onFound);
+        built.push({ svc: svc, h: h, btn: btn, body: body, prose: prose });
+        open(svc, false);
+      }
+      fromHash();
+    }
+    function doUnbuild() {
+      for (var i = 0; i < built.length; i++) {
+        var r = built[i];
+        open(r.svc, true);
+        r.btn.removeEventListener('click', onToggle);
+        r.body.removeEventListener('click', onTeaser);
+        r.body.removeEventListener('beforematch', onFound);
+        r.btn.removeChild(r.btn.querySelector('.svc-toggle__mark'));
+        while (r.btn.firstChild) r.h.appendChild(r.btn.firstChild);
+        r.h.removeChild(r.btn);
+        r.body.removeAttribute('data-teaser');
+        while (r.body.firstChild) r.prose.appendChild(r.body.firstChild);
+        r.prose.removeChild(r.body);
+        r.svc.classList.remove('is-folded');
+      }
+      built = [];
+    }
+    function onToggle(e) {
+      var svc = e.currentTarget.closest('.service');
+      open(svc, svc.classList.contains('is-folded'));
+    }
+    /* The two visible lines open the program too; links and buttons inside keep their own job. */
+    function onTeaser(e) {
+      var svc = e.currentTarget.closest('.service');
+      if (!svc.classList.contains('is-folded') || e.target.closest('a, button')) return;
+      open(svc, true);
+    }
+    function fromHash() {
+      if (!built.length || !location.hash || location.hash.length < 2) return;
+      var el = null;
+      try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { return; }
+      var svc = el && el.closest ? el.closest('.service') : null;
+      if (!svc || !svc.classList.contains('is-folded')) return;
+      open(svc, true);
+      requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); });
+    }
+    function sync() { if (mq.matches) build(); else unbuild(); }
+    window.addEventListener('hashchange', fromHash);
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+    sync();
+  } catch (err) { /* the programs simply stay open */ }
 })();
