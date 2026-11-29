@@ -75,11 +75,15 @@
     }
     navToggle.addEventListener('click', function (e) {
       if (e.detail !== 0) return; // a mouse or touch click; keyboard activation reports 0
-      setTimeout(function () {
+      // Focus moves once the menu is really visible (with reduced motion that takes a frame or two).
+      var tries = 0;
+      requestAnimationFrame(function go() {
         if (!navEl.classList.contains('is-open')) return;
         var first = navEl.querySelector('a');
-        if (first) first.focus();
-      }, 0);
+        if (!first) return;
+        if (getComputedStyle(first).visibility === 'visible' || ++tries > 20) { first.focus(); return; }
+        requestAnimationFrame(go);
+      });
     });
 
     navEl.querySelectorAll('a').forEach(function (link) {
@@ -297,8 +301,10 @@
       if (started) return;
       started = true;
       // Initial delay lets any hero entrance animation settle
+      // Reduced motion switched on during the visit holds the current word.
+      var rq = window.matchMedia('(prefers-reduced-motion: reduce)');
       setTimeout(function loop() {
-        next();
+        if (!rq.matches) next();
         setTimeout(loop, holdMs + swapMs);
       }, 1400);
     }

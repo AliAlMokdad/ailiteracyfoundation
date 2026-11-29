@@ -2274,7 +2274,7 @@ body.home .status--ledger::before {
 }
 body.home .status--ledger .status__title {
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--ink-soft);
   margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
 }
@@ -2598,6 +2598,16 @@ main .aei-stats .aei-stat .k { color: var(--ink-quiet); text-wrap: balance; }
     flex-wrap: wrap;
     row-gap: 0.9rem;
   }
+  /* The large numeral carries the number on laptops, so the small one is
+     kept for screen readers only. */
+  .service__n {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .service__tag::after {
     content: counter(svc, decimal-leading-zero);
     content: counter(svc, decimal-leading-zero) / "";
@@ -2688,4 +2698,38 @@ main .aei-stats .aei-stat .k { color: var(--ink-quiet); text-wrap: balance; }
   .svc-body > [hidden] { display: block !important; content-visibility: visible !important; }
   .service.is-folded .svc-body::before { display: none !important; }
   .svc-toggle__mark { display: none !important; }
+}
+
+/* Quiet labels (.section-label and friends carry a fixed grey for the cream
+   ground) take the chapter's own quiet tone on ink: 7.6:1 instead of 3.1:1. */
+body.home .section--statement :is(.muted, .section-label, .status__label, .status__foot),
+main > .section:has(#founder) :is(.muted, .section-label, .status__label, .status__foot),
+main > section[data-chapter="02"] :is(.muted, .section-label, .status__label, .status__foot),
+main .aei-stats :is(.muted, .section-label, .status__label, .status__foot) { color: var(--ink-quiet); }
+
+/* Print: the ink chapters go back to paper, so text stays dark when the
+   browser drops backgrounds. */
+@media print {
+  body.home .section--statement,
+  main > .section:has(#founder),
+  main > section[data-chapter="02"],
+  main .aei-stats {
+    --bg: #F7F4EE;
+    --bg-elev: #FDFBF6;
+    --bg-deep: #EFEAE0;
+    --ink: #15140F;
+    --ink-soft: #4A463E;
+    --ink-quiet: #69645C;
+    --line: #E0D9C9;
+    --line-soft: #ECE6D8;
+    --accent: #B05433;
+    --accent-soft: #D08667;
+    --accent-deep: #8E3F22;
+    --accent-bg: #F0E2D8;
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    color: var(--ink);
+  }
+  body.home .section--statement::before { display: none; }
 }

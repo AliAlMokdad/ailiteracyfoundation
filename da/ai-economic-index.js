@@ -273,7 +273,7 @@ var DENMARK = (function(){
     box.innerHTML=
       '<div class="aei-dkgrid">'+
         '<div class="aei-card aei-panel">'+
-          '<p class="ph">Danmark - Brugsindeks</p>'+
+          '<p class="ph">Danmark · Brugsindeks</p>'+
           '<div class="aei-pname">Danmark</div>'+
           '<div class="aei-pidxrow"><span class="aei-pidx">'+fmtIdx(dnk.idx)+'</span><span class="aei-pidxlbl">gange verdensgennemsnittet</span></div>'+
           '<div class="aei-pdelta">Placering i verden <b>'+wr+' af '+D.countries.length+'</b>'+(er?(' &middot; Placering i Europa <b>'+er+' af '+eu.length+'</b>'):'')+'</div>'+

@@ -769,14 +769,25 @@
    Copy, information architecture and every JS hook are untouched.
    ========================================================================== */
 
+/* The same five mixes as literal values, for browsers without color-mix
+   (Safari 16.0 and 16.1), where a custom property holding one is lost. */
 :root {
-  /* the one "correct" colour, mixed from the house ladder instead of a kit green */
-  --ok: color-mix(in oklab, #3A5A3C 82%, var(--ink));
-  --ok-bg: color-mix(in oklab, var(--bg-deep) 72%, #3A5A3C);
-  /* cream on ink, as steps of the same two tokens */
-  --on-ink-soft: color-mix(in oklab, var(--bg) 72%, var(--ink));
-  --on-ink-quiet: color-mix(in oklab, var(--bg) 55%, var(--ink));
-  --on-ink-line: color-mix(in oklab, var(--bg) 18%, transparent);
+  --ok: #334C33;
+  --ok-bg: #B9C0AF;
+  --on-ink-soft: #B0AEA8;
+  --on-ink-quiet: #87857F;
+  --on-ink-line: rgba(247, 244, 238, 0.18);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    /* the one "correct" colour, mixed from the house ladder instead of a kit green */
+    --ok: color-mix(in oklab, #3A5A3C 82%, var(--ink));
+    --ok-bg: color-mix(in oklab, var(--bg-deep) 72%, #3A5A3C);
+    /* cream on ink, as steps of the same two tokens */
+    --on-ink-soft: color-mix(in oklab, var(--bg) 72%, var(--ink));
+    --on-ink-quiet: color-mix(in oklab, var(--bg) 55%, var(--ink));
+    --on-ink-line: color-mix(in oklab, var(--bg) 18%, transparent);
+  }
 }
 
 /* ---------- The spine starts at the hero ---------------------------------- */
@@ -800,7 +811,7 @@
    wrap on phones and near 1000px), where a "+ sibling" divider left wrapped ones indented. */
 .hub-stats { gap: 2.25rem 0; margin-left: calc(-2.25rem - 1px); clip-path: inset(0 0 0 calc(2.25rem + 1px)); }
 .hub-stat { border-left: 1px solid var(--line); padding: 0 2.25rem; }
-.section-kicker { color: var(--ink-quiet); letter-spacing: 0.08em; }
+.section-kicker { color: var(--ink-quiet); letter-spacing: 0; }
 .learn-section > .wrap--wide > .section-num,
 .course-card__num { color: color-mix(in oklab, var(--ink) 24%, transparent); }
 
@@ -848,7 +859,7 @@
 .course-hero { padding: clamp(3.25rem, 7vw, 5rem) 0 clamp(2.5rem, 5vw, 3.75rem); }
 .course-hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
 .course-hero .lede { color: var(--on-ink-soft); }
-.course-hero .crumb { color: var(--on-ink-quiet); letter-spacing: 0.14em; margin-bottom: 1.5rem; }
+.course-hero .crumb { color: var(--on-ink-quiet); letter-spacing: 0; margin-bottom: 1.5rem; }
 .course-hero .crumb a:hover { color: var(--bg); }
 .course-hero__meta span { color: var(--on-ink-quiet); }
 .course-hero__meta span:not(:last-child)::after { color: var(--on-ink-line); }
@@ -920,7 +931,7 @@
 .cert::before { display: none; }
 .cert__seal { width: 0.6rem; height: 0.6rem; margin: 0 auto 1.4rem; border: 0; border-radius: 0; background: var(--accent); }
 .cert__seal::before, .cert__seal::after { display: none; }
-.cert__org { letter-spacing: 0.16em; }
+.cert__org { letter-spacing: 0; }
 .cert__name { padding: 0 1rem 0.5rem; font-size: clamp(1.9rem, 4.5vw, 3rem); max-width: 100%; overflow-wrap: anywhere; /* a long surname wraps inside the frame on a phone */ }
 .cert__meta b { font-size: var(--fs-sm); letter-spacing: 0.08em; }
 

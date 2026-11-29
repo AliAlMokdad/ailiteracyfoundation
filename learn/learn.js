@@ -38,11 +38,15 @@
     }
     toggle.addEventListener('click', function (e) {
       if (e.detail !== 0) return;
-      setTimeout(function () {
+      // Focus moves once the menu is really visible (with reduced motion that takes a frame or two).
+      var tries = 0;
+      requestAnimationFrame(function go() {
         if (!nav.classList.contains('is-open')) return;
         var first = nav.querySelector('a');
-        if (first) first.focus();
-      }, 0);
+        if (!first) return;
+        if (getComputedStyle(first).visibility === 'visible' || ++tries > 20) { first.focus(); return; }
+        requestAnimationFrame(go);
+      });
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
     document.addEventListener('click', function (e) {
@@ -240,6 +244,10 @@
     return (s.read || []).length > 0 || typeof s.at === 'number' || isComplete(id);
   }
 
+  /* The hub is drawn from storage in one pass, so it can be drawn again when another
+     tab records progress or the page comes back from the back-forward cache. The body
+     keeps its old indent. */
+  function renderHub() {
   /* ---------- hub: status chips, progress edges, totals ---------- */
   var totalXP = 0, credits = 0;
   COURSES.forEach(function (id) {
@@ -337,7 +345,8 @@
         actionEl.setAttribute('href', l.href);
         actionEl.textContent = T('continueTo', { title: l.title });
         var at = (typeof inProgress.s.at === 'number' ? inProgress.s.at : 0) + 1;
-        if (whereEl && l.lessons && !whereEl.hasAttribute('data-locked')) whereEl.textContent = T('onLesson', { n: Math.min(at, l.lessons), m: l.lessons });
+        /* shown again here: an earlier pass may have hidden it between stages */
+        if (whereEl && l.lessons && !whereEl.hasAttribute('data-locked')) { whereEl.hidden = false; whereEl.textContent = T('onLesson', { n: Math.min(at, l.lessons), m: l.lessons }); }
       }
     } else if (started > 0 && doneIn(STAGES.foundation) >= 2 && doneIn(STAGES.edition) >= 1
                && doneIn(STAGES.teach) >= STAGES.teach.length) {
@@ -367,9 +376,16 @@
       if (whereEl && !whereEl.hasAttribute('data-locked')) whereEl.hidden = true;
     }
   }
+  }
+  renderHub();
 
-
-  if (!courseEl) return;
+  if (!courseEl) {
+    window.addEventListener('storage', function (e) {
+      if (e.key && e.key.indexOf('ailf_learn_') === 0) renderHub();
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) renderHub(); });
+    return;
+  }
 
   /* ---------- course state ---------- */
   var courseId = courseEl.getAttribute('data-course');
@@ -587,7 +603,7 @@
   /* initial === true on first render: do not touch the hash there. Writing it
      during a deferred script makes Chrome run its post-load fragment scroll and
      dump the learner into the middle of the page. */
-  function show(i, scroll, initial) {
+  function show(i, scroll, initial, toHeading) {
     var leaving = lessons[current];
     if (!initial && leaving && !leaving.classList.contains('lesson--quiz') && i !== current) markRead(leaving.id);
     current = Math.max(0, Math.min(lessons.length - 1, i));
@@ -624,6 +640,13 @@
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: Math.max(0, body.getBoundingClientRect().top + window.scrollY - 90), behavior: reduce ? 'auto' : 'smooth' });
     }
+    /* from the keyboard, focus follows to the new lesson's heading; left on the pager
+       below it, Tab would skip the lesson's own controls */
+    if (toHeading) {
+      var head = lessons[current].querySelector('h2') || lessons[current];
+      if (!head.hasAttribute('tabindex')) head.setAttribute('tabindex', '-1');
+      head.focus({ preventScroll: true });
+    }
   }
 
   if (body && lessons.length > 1) {
@@ -640,11 +663,12 @@
     var lastLesson = lessons[lessons.length - 1];
     lastLesson.parentNode.insertBefore(pager, lastLesson.nextSibling);
 
-    pgPrev.addEventListener('click', function () { show(current - 1); });
-    pgNext.addEventListener('click', function () {
+    /* a click with detail 0 came from the keyboard, not a mouse or a finger */
+    pgPrev.addEventListener('click', function (e) { show(current - 1, true, false, e.detail === 0); });
+    pgNext.addEventListener('click', function (e) {
       /* the last section has nothing after it to leave for, so mark it here */
       if (current === lessons.length - 1) { markRead(lessons[current].id); show(current, false); }
-      else show(current + 1);
+      else show(current + 1, true, false, e.detail === 0);
     });
 
     railItems.forEach(function (li) {

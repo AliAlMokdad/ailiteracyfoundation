@@ -17,11 +17,11 @@
 <meta property="og:description" content="The issues and the positions of the AI Literacy Foundation.">
 <meta property="og:locale" content="en_DK">
 <meta property="og:site_name" content="AI Literacy Foundation">
-<meta property="og:image" content="https://ailiteracyfoundation.eu/og-image.png">
+<meta property="og:image" content="https://ailiteracyfoundation.eu/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ailiteracyfoundation.eu/og-image.png">
+<meta name="twitter:image" content="https://ailiteracyfoundation.eu/og-image.png?v=2">
 
 <link rel="alternate" hreflang="en" href="https://ailiteracyfoundation.eu/roadmap.html">
 <link rel="alternate" hreflang="da" href="https://ailiteracyfoundation.eu/da/roadmap.html">
@@ -30,7 +30,7 @@
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=polish21">
+<link rel="stylesheet" href="styles.css?v=polish22">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <link rel="apple-touch-icon" href="/favicon.svg?v=2">
 <link rel="mask-icon" href="/favicon.svg?v=2" color="#B05433">
@@ -858,7 +858,7 @@
     });
   }
 </script>
-<script src="motion.js?v=polish9" defer></script>
+<script src="motion.js?v=polish10" defer></script>
 
 <!-- Roadmap hero globe: embedded geometry (no CDN) + scoped, self-contained renderer -->
 <script src="roadmap-globe-geo.js?v=2" defer></script>
@@ -883,9 +883,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var elText  = root.querySelector('.rmglobe__linetext');
   var elDots  = root.querySelector('.rmglobe__dots');
   var stage   = root.querySelector('.rmglobe__stage');
-  var reduce  = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduce  = !!(mqReduce && mqReduce.matches);
   var D2R = Math.PI / 180;
-  var GRAT = (function () { var g = [], la, lo; for (la = -60; la <= 60; la += 30) { var rr = []; for (lo = -180; lo <= 180; lo += 6) rr.push([lo, la]); g.push(rr); } for (lo = -180; lo < 180; lo += 30) { var rr2 = []; for (la = -80; la <= 80; la += 4) rr2.push([lo, la]); g.push(rr2); } return g; })();
+  var GRAT = units((function () { var g = [], la, lo; for (la = -60; la <= 60; la += 30) { var rr = []; for (lo = -180; lo <= 180; lo += 6) rr.push([lo, la]); g.push(rr); } for (lo = -180; lo < 180; lo += 30) { var rr2 = []; for (la = -80; la <= 80; la += 4) rr2.push([lo, la]); g.push(rr2); } return g; })());
 
   // Country -> label + one short foundation line (no quotes, no em dashes).
   var COPY = {
@@ -899,9 +900,10 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   var LAND = GEO.land || [];
+  var COAST = units(LAND);
   var COUNTRIES = (GEO.countries || []).map(function (c) {
     var cp = COPY[c.key] || { label: c.key, line: '' };
-    return { key: c.key, label: cp.label, line: cp.line, center: c.center || [0, 0], rings: c.rings || [], polys: c.polys || [], dots: [] };
+    return { key: c.key, label: cp.label, line: cp.line, center: c.center || [0, 0], rings: units(c.rings || []), polys: c.polys || [], dots: [] };
   });
   if (!COUNTRIES.length) { muteCanvas(); return; }
   var startIdx = (typeof GEO.dkIndex === 'number' && GEO.dkIndex >= 0 && GEO.dkIndex < COUNTRIES.length) ? GEO.dkIndex : 0;
@@ -909,10 +911,13 @@ document.addEventListener('DOMContentLoaded', function () {
   // ---- view geometry ----
   var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, R = 0, Rfull = 0, Rfeat = 0, cyView = 0;
   var PHI = 0.34;
-  var rotY = 0, tilt = -0.1, cosT = 1, sinT = 0, PX = 0, PY = 0, PZ = 0;
-  function project(lonR, latR) {
-    var cl = Math.cos(latR), sl = Math.sin(latR), a = lonR + rotY;
-    var x = cl * Math.sin(a), z = cl * Math.cos(a);
+  var rotY = 0, tilt = -0.1, cosT = 1, sinT = 0, cosR = 1, sinR = 0, PX = 0, PY = 0, PZ = 0;
+  // A point keeps the sine and cosine of its longitude and latitude, worked out once instead of every frame.
+  function unit(lonR, latR) { return [Math.sin(lonR), Math.cos(lonR), Math.sin(latR), Math.cos(latR)]; }
+  function units(list) { return list.map(function (ring) { return ring.map(function (p) { return unit(p[0] * D2R, p[1] * D2R); }); }); }
+  function project(u) {
+    var cl = u[3], sl = u[2];
+    var x = cl * (u[0] * cosR + u[1] * sinR), z = cl * (u[1] * cosR - u[0] * sinR);
     PX = cx + R * x; PY = cy - R * (sl * cosT - z * sinT); PZ = sl * sinT + z * cosT;
   }
   function smoothstep(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -972,7 +977,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var lon = Math.random() * 360 - 180, lat = Math.asin(Math.random() * 2 - 1) / D2R;
       if (!isLand(lon, lat)) continue;
       if (Math.random() > 0.5 * boost(lon, lat)) continue;
-      landDots.push([lon * D2R, lat * D2R]);
+      landDots.push(unit(lon * D2R, lat * D2R));
     }
   }
   // ---- dense per-country dot fields (area-proportional, multi-polygon aware) ----
@@ -993,7 +998,7 @@ document.addEventListener('DOMContentLoaded', function () {
         while (got < n && tries < n * 60) {
           tries++;
           var lo = bb[0] + Math.random() * (bb[2] - bb[0]), la = bb[1] + Math.random() * (bb[3] - bb[1]);
-          if (inPolys(lo, la, [c.polys[p2]])) { c.dots.push([lo * D2R, la * D2R]); got++; }
+          if (inPolys(lo, la, [c.polys[p2]])) { c.dots.push(unit(lo * D2R, la * D2R)); got++; }
         }
       }
     }
@@ -1004,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', function () {
     for (var k = 0; k < list.length; k++) {
       var ring = list[k], pen = false;
       for (var i = 0; i < ring.length; i++) {
-        project(ring[i][0] * D2R, ring[i][1] * D2R);
+        project(ring[i]);
         if (PZ > 0.02) { pen ? ctx.lineTo(PX, PY) : (ctx.moveTo(PX, PY), pen = true); }
         else pen = false;
       }
@@ -1017,6 +1022,15 @@ document.addEventListener('DOMContentLoaded', function () {
   var phase = 'rotate', phaseStart = 0, typed = 0;
   var gold = 0, label = 0, focusV = 0;
   var ROT = 5400, TYPE = 36, LINGER = 2800, LINGER_HOME = 4400, RELEASE = 760;
+  // Phones and small screens draw 24 frames a second instead of 32. Their eases follow elapsed time, so the pace looks the same.
+  var mqLow = window.matchMedia ? window.matchMedia('(pointer: coarse), (max-width: 760px)') : null;
+  var low = false, FRAME = 1000 / 32, lastTick = 0;
+  var stale = true, dRot = 0, dTilt = 0, dIdx = -1, dGold = 0, dFocus = 0;
+  function setPace() {
+    low = !!(mqLow && mqLow.matches);
+    FRAME = 1000 / (low ? 24 : 32);
+  }
+  setPace();
 
   function buildPagDots() {
     if (!elDots) return;
@@ -1073,11 +1087,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (pr >= 1) { idx = (idx + 1) % COUNTRIES.length; if (elLine) elLine.style.opacity = ''; startRotate(now); }
     }
 
-    var k = reduce ? 1 : 0.12;
-    gold += (goldT - gold) * k;
-    label += (labelT - label) * (reduce ? 1 : 0.16);
-    focusV += (focusT - focusV) * (reduce ? 1 : 0.085);
+    var steps = low ? Math.min(250, Math.max(0, now - lastTick)) / 31.25 : 1; lastTick = now;   // 31.25 ms is one laptop frame
+    gold += (goldT - gold) * (reduce ? 1 : low ? 1 - Math.pow(0.88, steps) : 0.12);
+    label += (labelT - label) * (reduce ? 1 : low ? 1 - Math.pow(0.84, steps) : 0.16);
+    focusV += (focusT - focusV) * (reduce ? 1 : low ? 1 - Math.pow(0.915, steps) : 0.085);
     if (gold < 0.002) gold = 0; if (label < 0.002) label = 0;
+    // Phones: land exactly on the target once the gap is too small to see, so a resting globe is not redrawn.
+    if (low) { if (Math.abs(goldT - gold) < 0.002) gold = goldT; if (Math.abs(labelT - label) < 0.002) label = labelT; if (Math.abs(focusT - focusV) < 0.0005) focusV = focusT; }
 
     if (elLabel) { elLabel.style.opacity = String(label); elLabel.style.transform = 'translateY(' + ((1 - label) * 6).toFixed(1) + 'px)'; }
     draw();
@@ -1086,10 +1102,13 @@ document.addEventListener('DOMContentLoaded', function () {
   function draw() {
     var rect = canvas.getBoundingClientRect();
     if (rect.width > 0 && canvas.width !== Math.round(rect.width * DPR)) resize();
+    // Phones skip a frame that would look the same as the one already on the canvas.
+    if (low && !reduce && !stale && rotY === dRot && tilt === dTilt && idx === dIdx && gold === dGold && focusV === dFocus) return;
+    stale = false; dRot = rotY; dTilt = tilt; dIdx = idx; dGold = gold; dFocus = focusV;
     R = Rfull + (Rfeat - Rfull) * focusV;
     var cyFeat = cyView + R * Math.sin(PHI);
     cy = H * 0.5 + (cyFeat - H * 0.5) * focusV;
-    cx = W / 2; cosT = Math.cos(tilt); sinT = Math.sin(tilt);
+    cx = W / 2; cosT = Math.cos(tilt); sinT = Math.sin(tilt); cosR = Math.cos(rotY); sinR = Math.sin(rotY);
     ctx.clearRect(0, 0, W, H);
 
     // planet disc + edge (edge fades as we zoom in)
@@ -1104,12 +1123,12 @@ document.addEventListener('DOMContentLoaded', function () {
     strokeRings(GRAT, 'rgba(135,130,122,0.14)', 0.6);
 
     // faint coastlines (no political borders)
-    strokeRings(LAND, 'rgba(74,70,62,0.30)', 0.7);
+    strokeRings(COAST, 'rgba(74,70,62,0.30)', 0.7);
 
     // worldwide faint respondent dots (skipped while a country fully dominates the view)
     if (!(gold > 0.9 && focusV > 0.9)) {
       ctx.fillStyle = 'rgba(74,70,62,0.4)';
-      for (var i = 0; i < landDots.length; i++) { project(landDots[i][0], landDots[i][1]); if (PZ <= 0.05) continue; ctx.fillRect(PX - 0.5, PY - 0.5, 1, 1); }
+      for (var i = 0; i < landDots.length; i++) { project(landDots[i]); if (PZ <= 0.05) continue; ctx.fillRect(PX - 0.5, PY - 0.5, 1, 1); }
     }
 
     // active country: dense terracotta dot-field + thin outline
@@ -1119,7 +1138,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ctx.fillStyle = 'rgba(176,84,51,1)';
       ctx.globalAlpha = gold;                 // hoisted: limb(PZ) is 1.0 across the centred field
       for (var d = 0; d < ac.dots.length; d++) {
-        project(ac.dots[d][0], ac.dots[d][1]);
+        project(ac.dots[d]);
         if (PZ <= 0.03) continue;
         ctx.fillRect(PX - s / 2, PY - s / 2, s, s);
       }
@@ -1132,7 +1151,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var r = canvas.getBoundingClientRect();
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
-    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); stale = true;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx = W / 2; cyView = H * 0.46;
     Rfeat = Math.max(W, H) * 0.82;
@@ -1145,13 +1164,14 @@ document.addEventListener('DOMContentLoaded', function () {
   resize();
   rotY = -COUNTRIES[startIdx].center[0] * D2R + 2.2;   // start a little west so the first move travels in
   tilt = -0.1;
+  var fewDots = reduce;
   if (LAND.length) { try { buildDots(buildLandTest()); } catch (e) {} }
   try { prepCountries(); } catch (e) {}
   buildPagDots();
   startRotate(bootNow);
   draw();   // paint the first frame immediately (the rAF loop may be paused on a hidden tab)
 
-  if (reduce) {
+  function showStatic() {
     // Static: home country, zoomed and highlighted, no motion.
     rotY = target; tilt = tiltTarget; focusV = 1; gold = 1; label = 1;
     typed = COUNTRIES[idx].line.length;
@@ -1160,23 +1180,33 @@ document.addEventListener('DOMContentLoaded', function () {
     if (elLine) elLine.classList.add('is-done');
     setActiveDot();
     draw();
-  } else {
-    var last = bootNow, acc = 0, FRAME = 1000 / 32, rafId = null;
-    function loop(now) {
-      rafId = requestAnimationFrame(loop);
-      var dt = now - last; last = now; if (dt > 250) dt = 16;
-      acc += dt; if (acc >= FRAME) { acc %= FRAME; tick(now); }
-    }
-    // The phase clock stops while the globe is off-screen or the tab is hidden, so it resumes where it left off.
-    var pausedAt = bootNow, inView = !('IntersectionObserver' in window && stage);
-    function start() { if (!rafId) { var n = (performance.now ? performance.now() : 0); if (pausedAt !== null) { phaseStart += n - pausedAt; pausedAt = null; } last = n; rafId = requestAnimationFrame(loop); } }
-    function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; pausedAt = (performance.now ? performance.now() : 0); } }
-    if (!inView) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; (inView && !document.hidden) ? start() : stop(); }); }, { threshold: 0.04 }).observe(stage);
-    } else { start(); }
-    document.addEventListener('visibilitychange', function () { (inView && !document.hidden) ? start() : stop(); });
   }
-  window.addEventListener('resize', function () { mobile = (window.innerWidth < 900) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches); resize(); if (reduce) draw(); }, { passive: true });
+  var last = bootNow, acc = 0, rafId = null;
+  function loop(now) {
+    rafId = requestAnimationFrame(loop);
+    var dt = now - last; last = now; if (dt > 250) dt = 16;
+    acc += dt; if (acc >= FRAME) { acc %= FRAME; tick(now); }
+  }
+  // The phase clock stops while the globe is off-screen or the tab is hidden, so it resumes where it left off.
+  var pausedAt = bootNow, inView = !('IntersectionObserver' in window && stage);
+  function start() { if (!reduce && !rafId) { var n = (performance.now ? performance.now() : 0); if (pausedAt !== null) { phaseStart += n - pausedAt; pausedAt = null; } last = lastTick = n; rafId = requestAnimationFrame(loop); } }
+  function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; pausedAt = (performance.now ? performance.now() : 0); } }
+  function sync() { (inView && !document.hidden) ? start() : stop(); }
+  if (reduce) showStatic();
+  if (!inView) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; sync(); }); }, { threshold: 0.04 }).observe(stage);
+  } else { start(); }
+  document.addEventListener('visibilitychange', sync);
+  // Reduced motion switched on or off during the visit: show the static state, or carry on from it.
+  function onReduce(e) {
+    var n = (performance.now ? performance.now() : 0);
+    reduce = !!e.matches;
+    if (reduce) { stop(); idx = startIdx; startRotate(n); showStatic(); return; }
+    if (fewDots) { fewDots = false; if (LAND.length) { try { buildDots(buildLandTest()); } catch (err) {} } }
+    phase = 'linger'; phaseStart = n; pausedAt = n; acc = 0; sync();
+  }
+  if (mqReduce) { if (mqReduce.addEventListener) mqReduce.addEventListener('change', onReduce); else if (mqReduce.addListener) mqReduce.addListener(onReduce); }
+  window.addEventListener('resize', function () { mobile = (window.innerWidth < 900) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches); setPace(); resize(); if (reduce) draw(); }, { passive: true });
   if ('ResizeObserver' in window && stage) { try { new ResizeObserver(function () { resize(); if (reduce) draw(); }).observe(stage); } catch (e) {} }
 });
 </script>

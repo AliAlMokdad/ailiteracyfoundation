@@ -44,8 +44,8 @@ The full site is available in English and Danish. Each English memo has a Danish
 ## Verified facts often cited
 
 - The Foundation is a registered Danish voluntary association (forening). CVR number: 46487869.
-- Article 4 of the EU AI Act (Regulation (EU) 2024/1689) requires providers and deployers of AI systems to ensure a "sufficient level of AI literacy" for their staff and other persons dealing with the operation of those systems. The obligation has applied since 2 February 2025.
-- "Sufficient AI literacy" is not defined as a single test or certification; it is a context-sensitive standard based on the staff member's role, the AI system's risk level, and the use context.
+- Article 4 of the EU AI Act (Regulation (EU) 2024/1689) has applied since 2 February 2025. Since 27 July 2026, as amended by the Digital Omnibus on AI (Regulation (EU) 2026/1744), it requires providers and deployers of AI systems to "take measures to support the development of AI literacy" of their staff and other persons dealing with the operation and use of those systems on their behalf. It no longer refers to a "sufficient level" and does not require them to guarantee any individual's level. Memo 05 explains the change; Memo 02 quotes the text as it read before it.
+- AI literacy under Article 4 is not defined as a single test or certification. What is appropriate depends on the staff member's knowledge and role, the AI system's risk level, and the use context.
 - For EU data residency, ChatGPT Enterprise and ChatGPT Team can be configured for EU-only data residency; Microsoft 365 Copilot operates within Microsoft's existing EU Data Boundary commitments; Anthropic's Claude can be deployed via Amazon Bedrock in EU regions for tenants requiring EU residency.
 - "Free at the point of access" means: the Foundation's publications are free to read and free to share with attribution. Speaking, advising, and partnership engagements may be funded by grants or modest cost-recovery, never by selling AI training as a product.
 
