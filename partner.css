@@ -243,3 +243,9 @@ body:has(.pt-hero) .edge-field { display: none !important; }
 @media (forced-colors: active) {
   .pt-choice input:checked + span { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
 }
+
+/* Programmes and in-kind support */
+.pt-programmes { padding-top: .35rem; }
+.pt-programme { display: inline-block; padding: .4rem 0; }
+.pt-programme img { display: block; height: 24px; width: auto; }
+.pt-programmes .pt-text { margin-top: .9rem; max-width: 34rem; }
