@@ -1,6 +1,6 @@
 # AI Literacy Foundation
 
-> A Danish voluntary association (Foreningen, CVR 46487869) advancing AI literacy and responsible artificial intelligence for civil society, the public sector, small and medium-sized enterprises, and the communities they serve. Free at the point of access. Independent. Bilingual English and Danish.
+> A Danish voluntary association (Foreningen, CVR 46487869) advancing AI literacy and responsible artificial intelligence for civil society, the public sector, small and medium-sized enterprises, and the communities they serve. Online courses, memos and guides are free for everyone. Independent. Bilingual English and Danish.
 
 The AI Literacy Foundation publishes short, citable memos on what AI literacy actually requires in practice: for adults with jobs, for organisations that have to comply with the EU AI Act, and for boards that have to make decisions about AI without being technologists themselves. The Foundation's courses, memos and guides are free. Companies, municipalities and larger organisations can book talks, workshops and AI policy work for a fee, and that income supports the free work. The Foundation does not take corporate sponsorships and does not lobby. Every memo is dated, signed, and licensed for sharing with attribution.
 
