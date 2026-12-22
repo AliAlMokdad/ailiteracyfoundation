@@ -249,3 +249,68 @@ body:has(.pt-hero) .edge-field { display: none !important; }
 .pt-programme { display: inline-block; padding: .4rem 0; }
 .pt-programme img { display: block; height: 24px; width: auto; }
 .pt-programmes .pt-text { margin-top: .9rem; max-width: 34rem; }
+
+/* ---------- FOR ORGANISATIONS (/organisations.html, /da/organisations.html) ----------
+ANTI_SLOP_BRIEF
+  bold move:  the prices, set as the largest type under the headline
+  type:       the site's own faces; the sans carries the prices because they are the decision
+  colour:     the site's ink and paper, terracotta only on links
+  shape:      a price list, then a set of outcomes, then who pays and why
+  verifiable: prices set by the foundation; the AI Act line is explained in memo 05
+*/
+.pt-hero--short .pt-plate { min-height: clamp(23rem, 50vh, 31rem); }
+.pt-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  padding: 2rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.pt-offer:first-child { padding-top: 0; }
+.pt-offer .pt-text { max-width: 31rem; }
+.pt-price {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.3vw, 2.875rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+.pt-price__from { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+.pt-ask {
+  display: inline-block;
+  padding: 0.7rem 0;
+  margin-top: 0.15rem;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.pt-ask .arrow { display: inline-block; margin-left: 0.2rem; transition: transform 240ms var(--ease); }
+.pt-ask:hover .arrow { transform: translateX(3px); }
+.pt-ask:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pt-learn li {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  text-wrap: balance;
+}
+.pt-learn li:first-child { padding-top: 0; }
+@media (max-width: 640px) {
+  .pt-hero--short .pt-plate { min-height: 0; }
+  .pt-offer { grid-template-columns: 1fr; row-gap: 0.6rem; padding: 1.6rem 0 1.1rem; }
+  .pt-price { grid-row: 1; text-align: left; font-size: 2.125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pt-ask .arrow { transition: none; } }

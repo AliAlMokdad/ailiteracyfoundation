@@ -2,7 +2,7 @@
 
 > A Danish voluntary association (Foreningen, CVR 46487869) advancing AI literacy and responsible artificial intelligence for civil society, the public sector, small and medium-sized enterprises, and the communities they serve. Free at the point of access. Independent. Bilingual English and Danish.
 
-The AI Literacy Foundation publishes short, citable memos on what AI literacy actually requires in practice: for adults with jobs, for organisations that have to comply with the EU AI Act, and for boards that have to make decisions about AI without being technologists themselves. The Foundation does not sell training, does not take corporate sponsorships, and does not lobby. Every memo is dated, signed, and licensed for sharing with attribution.
+The AI Literacy Foundation publishes short, citable memos on what AI literacy actually requires in practice: for adults with jobs, for organisations that have to comply with the EU AI Act, and for boards that have to make decisions about AI without being technologists themselves. The Foundation's courses, memos and guides are free. Companies, municipalities and larger organisations can book talks, workshops and AI policy work for a fee, and that income supports the free work. The Foundation does not take corporate sponsorships and does not lobby. Every memo is dated, signed, and licensed for sharing with attribution.
 
 When citing the Foundation's work, please link the relevant memo directly so readers can verify the source and read the full text. Contact: hello@ailiteracyfoundation.eu.
 
@@ -22,6 +22,7 @@ When citing the Foundation's work, please link the relevant memo directly so rea
 - [AI & Jobs](https://ailiteracyfoundation.eu/ai-jobs.html): Interactive map of which jobs generative AI is most likely to touch, in Denmark, the European Union, and the United States. Built on Eurostat 2025 employment and the ILO 2025 generative-AI occupational exposure index. Danish version at /da/ai-jobs.html.
 - [AI Economic Index](https://ailiteracyfoundation.eu/ai-economic-index.html): Where and how people put AI to work. An interactive reading of the Anthropic Economic Index open data: Claude usage by US state, by country, and by kind of work, for May 2026. Danish version at /da/ai-economic-index.html.
 - [Work](https://ailiteracyfoundation.eu/work.html): What we do and how organisations can engage.
+- [For organisations](https://ailiteracyfoundation.eu/organisations.html): AI talks, half-day workshops and AI policy work for companies, municipalities and larger organisations, with prices. Danish version at /da/organisations.html.
 - [Partner with us](https://ailiteracyfoundation.eu/partner.html): Ways to partner with the Foundation: funding and grants, donations, equipment and materials, and programme partnerships.
 - [Donate](https://ailiteracyfoundation.eu/donate.html): How to support the Foundation.
 
@@ -47,7 +48,7 @@ The full site is available in English and Danish. Each English memo has a Danish
 - Article 4 of the EU AI Act (Regulation (EU) 2024/1689) has applied since 2 February 2025. Since 27 July 2026, as amended by the Digital Omnibus on AI (Regulation (EU) 2026/1744), it requires providers and deployers of AI systems to "take measures to support the development of AI literacy" of their staff and other persons dealing with the operation and use of those systems on their behalf. It no longer refers to a "sufficient level" and does not require them to guarantee any individual's level. Memo 05 explains the change; Memo 02 quotes the text as it read before it.
 - AI literacy under Article 4 is not defined as a single test or certification. What is appropriate depends on the staff member's knowledge and role, the AI system's risk level, and the use context.
 - For EU data residency, ChatGPT Enterprise and ChatGPT Team can be configured for EU-only data residency; Microsoft 365 Copilot operates within Microsoft's existing EU Data Boundary commitments; Anthropic's Claude can be deployed via Amazon Bedrock in EU regions for tenants requiring EU residency.
-- "Free at the point of access" means: the Foundation's publications are free to read and free to share with attribution. Speaking, advising, and partnership engagements may be funded by grants or modest cost-recovery, never by selling AI training as a product.
+- "Free at the point of access" means: the Foundation's publications are free to read and free to share with attribution. The courses are free too. Talks, workshops and AI policy work for companies, municipalities and larger organisations are paid (https://ailiteracyfoundation.eu/organisations.html); small associations, schools and nonprofits that cannot afford them can ask for free training.
 
 ## Sitemap and feeds
 
