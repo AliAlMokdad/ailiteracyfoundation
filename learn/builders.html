@@ -25,7 +25,7 @@
   "provider": { "@id": "https://ailiteracyfoundation.eu/#organization" },
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3H" }
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT2H55M" }
 }
 </script>
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,7 +106,7 @@
       <h1>AI Fluency for Builders</h1>
       <p class="lede">For product people, designers, and makers who own the full arc from customer problem to shipped solution. Two axioms carry this edition: a first draft of implementation is the largest delegation that usually pays off, and judgment is not delegable at all. And most AI failures trace back to description, discernment, or diligence failures made earlier.</p>
       <div class="course-hero__meta">
-        <span>9 lessons</span><span>1 knowledge check</span><span>8-question quiz</span><span>~3 hours</span><span class="hl">Certificate + points</span>
+        <span>9 lessons</span><span>1 knowledge check</span><span>8-question quiz</span><span>About 1 hour 5 min</span><span>+ 1 hour 50 min with your own AI tool</span><span class="hl">Certificate + points</span>
       </div>
       </div>
       <div class="course-ring">
@@ -165,7 +165,7 @@
     
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lesson 01 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 01 · about 7 min</span>
       <h2>Welcome, and the builder brief</h2>
       <p>Builders sit in an unusual position with AI: it can now produce in minutes what took your team days, which means the scarce skill is no longer producing. It is knowing what to produce, judging what got produced, and standing behind what ships.</p>
       <div class="exercise"><span class="furniture">Build your builder brief</span>
@@ -178,26 +178,48 @@
         </ol>
         <p>Then complete the sentence: "If AI could handle ___, I could spend more time on ___." That sentence is your delegation compass for the whole course.</p>
       </div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>A second-hand shop has 25 volunteers, one phone by the till, and a stock list that Pernille designs and builds one evening a week. She asks an AI the same question twice: "How can we see what has been sold today?"</p>
+        <div class="worked__turn"><div class="worked__who">Without the brief</div><div class="worked__said"><p>"Set up a database with a user account for each employee, and connect it to a dashboard that is updated in real time."</p><p>Reasonable advice for a chain of shops with somebody to look after the system.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Section 1 of the brief</div><div class="worked__said"><p>"For volunteers between 17 and 79, who stand at the till with one hand free."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Section 3 of the brief</div><div class="worked__said"><p>"My stack, the tools the list is built with, is one spreadsheet and one web page that gets its figures from it. No logins, because everybody shares the phone. No customer names. I have three hours a week."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">With the brief</div><div class="worked__said"><p>"Add a column called 'Sold on'. The person at the till types today's date when something is sold. The web page counts the rows that have today's date."</p></div></div>
+        <div class="worked__after">
+          <p>The question was the same, word for word. Pernille tries out the second answer the same evening.</p>
+          <p>The sentence at the bottom of her brief: "If AI could handle the formulas, I could spend more time standing by the till on Saturdays, seeing where the list gets in the way."</p>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
-        <li>First drafts of implementation are delegable, against tests you define first; judgment is not delegable at all.</li>
+        <li>Paste the brief into each new chat, and change it when one of your constraints changes.</li>
         <li>A written brief beats re-explaining your world in every conversation.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lesson 02 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 02 · about 5 min</span>
       <h2>The two loops</h2>
       <p>The 4Ds organize into two loops. The <strong>inner loop</strong>, Description and Discernment, guides your daily interactions: tell the AI what you need, judge what comes back, refine. The <strong>outer loop</strong>, Delegation and Diligence, guides the bigger decisions: whether AI belongs in this work at all, and how you own the result.</p>
       <div class="exercise"><span class="furniture">Try it</span>
         <p>Go back to your builder brief and tag each item with the competency it exercises. The one that shows up most is where your attention is already focused, and usually where you will see the fastest gains.</p>
       </div>
+      <div class="prac" data-prac="l2" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l2">On a website that sells cycling holidays, a box asks visitors to rate the site. An AI has rewritten the text five times, and each version is better than the last. When you try the box out on people, nine out of ten close it before they have read anything. What do you do?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2">
+          <button type="button" class="prac__opt">Give the AI your results and ask for a sixth version</button>
+          <button type="button" class="prac__opt">Let another AI tool try, and test the better of the two texts</button>
+          <button type="button" class="prac__opt" data-right>Leave the text, and decide whether the box should be there at all</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">That is the inner loop one more time. The sixth text will sit in the same box, and your results say that people close the box before they read.</p><p class="prac__why">Another tool can give you another text. But your results show that the text is not being read, and that is so whoever wrote it.</p><p class="prac__why">This is the outer loop. Five rounds made the text better, but the problem was somewhere else. Begin with what you would use the ratings for. If you have no answer, the site can do without the box.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
-        <li>Inner loop for the day-to-day; outer loop for whether and how much.</li>
+        <li>When a better prompt does not help, go back to the outer loop.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lesson 03 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 03 · about 6 min</span>
       <h2>Capabilities and limitations, builder tests</h2>
       <p>The machine-side properties (prediction, knowledge, working memory, steerability) are covered in full in <a href="ai-capabilities-limitations.html" style="text-decoration:underline;">AI Capabilities and Limitations</a>. Here is how a builder tests them on their own ground:</p>
       <ul>
@@ -205,8 +227,31 @@
         <li><strong>Hallucination test.</strong> Ask it to recommend libraries for a real need, then spot-check that each exists, that the API it described is real, and that the version is current.</li>
         <li><strong>Cutoff and reasoning test.</strong> Ask about a recent deprecation in your stack. Did it resolve the confusion, or just restate the answer more confidently?</li>
       </ul>
-      <div class="exercise"><span class="furniture">Stretch</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>A heritage railway with old steam trains is getting tickets with a QR code. Aylin, who is a developer, asks an AI to recommend three code libraries: ready-made code that others have written and that she can build into her app. Then she looks them up, one by one.</p>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"These three are widely used. The first is at version 2.4. The second has a function, addExpiry, that prints the last valid date under the code. The third is the fastest."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The first</div><div class="worked__said"><p>It exists, and somebody maintains it. But it has reached version 4.1, and the setup that the AI described went out with version 3.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The second</div><div class="worked__said"><p>It exists. addExpiry is not in its documentation, and when she tries it, the program stops with an error: there is no such function.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The third</div><div class="worked__said"><p>The official register of code libraries has nothing under that name.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she does</div><div class="worked__said"><p>She uses the first, follows the library's own guide, and writes the code that adds the date herself.</p></div></div>
+        <div class="worked__after">
+          <p>All three recommendations came in the same sure tone. The three checks from the list above each caught one fault: the version, the API, and whether the library exists.</p>
+          <p>If the third name turns up in the register later, she will still leave it alone. Anybody can publish code under a name that AI tools tend to make up, including people who want to do harm.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Stretch · about 20 min in your own AI tool</span>
         <p>Run the same topic through a second AI tool and compare the error patterns. Different tools fail differently, and knowing your tools' habits is platform awareness in practice.</p>
+      </div>
+      <div class="prac" data-prac="l3" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l3">You have built a page where the residents of a block of flats book the laundry room, and you run the versatility test. The AI explains the evening reminder to a product manager, a mid-level engineer and a senior reviewer. Which answer to the reviewer shows that the depth has shifted?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l3">
+          <button type="button" class="prac__opt">"A scalable notification service dispatches templated reminders to all relevant stakeholders at a predefined time."</button>
+          <button type="button" class="prac__opt" data-right>"The reminders go out at 18:00. If the run stops halfway, nothing shows who has had one, so a second run sends two to some of the residents."</button>
+          <button type="button" class="prac__opt">"The residents get an email the evening before, so that they remember their turn or let somebody else have it."</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The words are longer and the content is the same: a message goes out in the evening. Put the sentence into everyday language, and there is nothing in it that the product manager has not been told.</p><p class="prac__why">A reviewer looks for what can go wrong, and this answer points at a place. Now look in the code to see whether it is true. The AI can be wrong about your system too.</p><p class="prac__why">Clear, and just right for the product manager. The reviewer has nothing to review.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Test capabilities on your own system, not on toy examples.</li>
@@ -215,7 +260,7 @@
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lesson 04 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 04 · about 11 min</span>
       <h2>Delegation and the builder's toolkit</h2>
       <p>The wrong question is "should I use AI here?" The right question is "I have a customer problem; how do I break it down, and what role does AI play in each part?"</p>
       <p>Think of building as six capabilities, in the order you build, with how much AI helps at each:</p>
@@ -228,6 +273,17 @@
         <li><strong>Shipping.</strong> Yours: the accountability cannot be delegated.</li>
       </ol>
       <div class="callout"><span class="furniture">Two rules worth framing</span><p>Write acceptance tests before code; they give you and the AI a shared definition of done. And as AI accelerates implementation, your value shifts to framing problems and raising the bar.</p></div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Torben manages a sports hall and wants to build a booking page for it with an AI. He does not write code, so he begins with the part he can judge: how will he see that the page works?</p>
+        <div class="worked__turn"><div class="worked__who">First attempt</div><div class="worked__said"><p>"Easy to use. Fast. Works for everyone."</p><p>He shows the list to a colleague and asks how they would check each point. The colleague does not know.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">With an AI</div><div class="worked__said"><p>He explains how the hall is booked today, by phone and in a ring binder, and asks for acceptance tests that a stranger can carry out with a phone in their hand.</p><p>"1. A person who has never seen the page books an hour on Thursday in under two minutes. 2. An hour that is taken cannot be chosen. 3. The page is intuitive on all devices."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What he changes</div><div class="worked__said"><p>Number 3 is "easy to use" in other words, so it goes out. In its place he writes about something that happened last winter, when two teams stood outside the same door:</p><p>"3. Two people have the same free hour open on their phones, and both press 'Book'. One gets the hall. The other is told that the hour has gone."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The first draft of code</div><div class="worked__said"><p>It passes tests 1 and 2 and fails test 3: both people get a confirmation. The page checks whether the hour is free when it is opened, and not again when somebody presses the button.</p></div></div>
+        <div class="worked__after">
+          <p>Torben did not have to read the code to find the fault. He writes to the AI: "Test 3 fails. Both people get a confirmation." He will hold the next draft up against the same three lines.</p>
+        </div>
+      </div>
       <div class="exercise"><span class="furniture">The carry-through project: clinic wait times</span>
         <p>A local clinic wants patients to see expected wait times. Deliberately write zero code in this lesson. Produce three artifacts:</p>
         <ol>
@@ -236,14 +292,30 @@
           <li>Five to seven acceptance tests a stranger could verify. "Shows the wait in under 30 seconds without creating an account" is a test. "Easy to use" is not.</li>
         </ol>
       </div>
+      <div class="prac" data-prac="l4" data-kind="find">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l4">A municipality wants a page where people can report a street lamp that does not work. Here are seven suggestions for acceptance tests. Mark the three that a stranger could not verify.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l4">
+          <button type="button" class="prac__s">You can report a lamp without creating an account.</button>
+          <button type="button" class="prac__s" data-hit>The page seems trustworthy.</button>
+          <button type="button" class="prac__s">Within ten seconds of pressing Send, there is a case number on the screen.</button>
+          <button type="button" class="prac__s" data-hit>The report quickly reaches the right person.</button>
+          <button type="button" class="prac__s">If you forget to choose a place, the page says so and keeps the text you have written.</button>
+          <button type="button" class="prac__s" data-hit>The map has a suitable level of detail.</button>
+          <button type="button" class="prac__s">You can get from the first field to Send without touching the mouse.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Check my choices</button><button type="button" class="lbtn" data-prac-again hidden>Start again</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li>Trustworthy. Ask what would make somebody doubt the page, and write that as something people can see: "The department's name and phone number are on the page."</li><li>Quickly, and the right person. Those are two decisions that nobody has made. For example: "The report is in the electrician's inbox within 15 minutes."</li><li>Suitable. Suitable for whom? For example: "You can see the house numbers on the map."</li><li>The line about the forgotten place is long, but anybody can try it: leave the field empty and see what happens.</li></ul>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>AI is strongest in the middle of the toolkit; empathy, judgment, and shipping stay human.</li>
-        <li>Acceptance tests first: a shared, verifiable definition of done.</li>
+        <li>Show your acceptance tests to somebody who has not heard about the project. If they cannot say how to check one, rewrite it.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l5" data-lesson>
-      <span class="lesson__eyebrow">Lesson 05 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 05 · about 6 min</span>
       <h2>The description chain</h2>
       <p>Prompt engineering is only one link. The full chain runs: <strong>user voice → requirement → technical spec → AI instruction</strong>, and the builder is the translator at every step. AI cannot hear what the user did not say; only you were in the room.</p>
       <p>The diagnostic that follows: code that works but a product that does not is a description failure. Find which link broke upstream. Did the requirement mistranslate the user? Did the spec mistranslate the requirement? Did the prompt mistranslate the spec?</p>
@@ -251,8 +323,44 @@
         <li><strong>Tests are the most precise form of description.</strong> A passing test with an unhappy user means you described the wrong intent.</li>
         <li><strong>Every adjective should be a decision you can defend.</strong> If you write "fast," write how fast.</li>
       </ul>
-      <div class="exercise"><span class="furniture">The demo gate</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>All the acceptance tests have passed, and people still ring the sailing school's office. Halima has built the sign-up for the school's courses with an AI, and now she follows the chain back to where it began.</p>
+        <div class="worked__turn"><div class="worked__who">User voice</div><div class="worked__said"><p>A man on the phone in March: "I signed up on Sunday, and I still don't know whether I have a place."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Requirement</div><div class="worked__said"><p>"Everybody who signs up gets a confirmation."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Technical spec</div><div class="worked__said"><p>"An email is sent within one minute of the form being submitted."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">AI instruction</div><div class="worked__said"><p>"Write the code that sends the email. The text is: 'Thank you. We have received your sign-up.'"</p><p>The test: the email arrives in under a minute. Passed.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The broken link</div><div class="worked__said"><p>The first one. He asked about a place, and the requirement talks about a confirmation. From there on, each link has been translated faithfully.</p><p>New requirement: "People can see straight away whether they have a place or are on the waiting list."</p><p>New acceptance test: "Sign up for a full course that has three people waiting. The page says 'Waiting list, number 4' before you close it."</p></div></div>
+        <div class="worked__after">
+          <p>Halima's first idea was to ask the AI for a friendlier email. That one would also have arrived in under a minute.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">The demo gate · about 45 min in your own AI tool</span>
         <p>Build the smallest slice of your clinic project with AI, then hand it to a partner playing the patient. Do not explain anything. Do not help. If your test results and their satisfaction diverge, trace the chain and find the broken link.</p>
+      </div>
+      <div class="prac" data-prac="l5" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Which link in the chain broke?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-1">
+          <p class="prac__label" id="pq-l5-1">Customers cannot find the code for the parcel locker when they are standing in front of it in the rain. The requirement says: "The email about the parcel must be more inviting."</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>From user to requirement</button><button type="button" class="prac__opt">From requirement to spec</button><button type="button" class="prac__opt">From spec to instruction</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The customers talked about finding a code in a hurry. The requirement talks about the tone. Whatever is built on it will miss what they need.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-2">
+          <p class="prac__label" id="pq-l5-2">The requirement says that a cyclist can read the route in bright sunlight. The spec says: "Light grey text on a white background."</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">From user to requirement</button><button type="button" class="prac__opt" data-right>From requirement to spec</button><button type="button" class="prac__opt">From spec to instruction</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The user's problem is still there in the requirement. The spec chose something that is hard to read, and hardest in the sun.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-3">
+          <p class="prac__label" id="pq-l5-3">The spec says that prices are shown the Danish way, with a comma and two decimals: 49,50 kr. The prompt said: "Make the prices look nice." The page shows 49.5.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">From user to requirement</button><button type="button" class="prac__opt">From requirement to spec</button><button type="button" class="prac__opt" data-right>From spec to instruction</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The spec had made the decision. The prompt left it to the AI to guess what "nice" means.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-4">
+          <p class="prac__label" id="pq-l5-4">A farm shop has the requirement: "Customers can see when the eggs were collected." The spec says: "Show the date when the item was last changed in the system."</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">From user to requirement</button><button type="button" class="prac__opt" data-right>From requirement to spec</button><button type="button" class="prac__opt">From spec to instruction</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Both are dates, so the fault is easy to miss. If somebody corrects the price on Friday, Monday's eggs look as if they are from Friday.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>User voice, requirement, spec, instruction: four links, and you translate at each.</li>
@@ -261,7 +369,7 @@
     </section>
 
     <section class="lesson" id="l6" data-lesson>
-      <span class="lesson__eyebrow">Lesson 06 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 06 · about 6 min</span>
       <h2>Discernment for code</h2>
       <p>When AI can spin up a working product in minutes, "working" stops being the bar. Evaluate through five lenses, ordered from run-it-and-see to judgment-only:</p>
       <ol>
@@ -283,15 +391,28 @@
         <p class="check__why">Passing unit tests while breaking on data the prompt never covered is the classic AI failure of functional integrity. Real inputs are the test that counts.</p>
         <span class="check__award"></span>
       </div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Ebbe is building a small page where residents on a housing estate can borrow a drill, a ladder or a tile cutter. An AI has written the check that belongs to the name field, and three unit tests, which are small automatic checks of one piece of code.</p>
+        <div class="worked__turn"><div class="worked__who">The code</div><div class="worked__said"><p>^[A-Za-z ]+$</p><p>It means: at least one character, and only the letters A to Z, large or small, and spaces. "Anna Jensen" gets through. "Anna123" and an empty field are stopped. The code passes all three unit tests.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The first evening</div><div class="worked__said"><p>Søren, Zoë and Anne-Marie all get the message: "Please enter a valid name."</p><p>Functional integrity: the rule breaks on names that nobody had mentioned in the prompt.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI's repair</div><div class="worked__said"><p>Ebbe writes that a name with ø is turned away. The AI adds æ, ø and å to the rule. Now Søren can borrow a ladder. Zoë and Anne-Marie still cannot.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Another lens</div><div class="worked__said"><p>Problem fit: what is the check for? The workshop needs to know who has the drill, and turning names away does not make that any easier.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What he asks for</div><div class="worked__said"><p>"Remove the rule about letters. The field must not be empty. Everything else is saved and shown as plain text, whatever characters it has in it."</p></div></div>
+        <div class="worked__after">
+          <p>Responsible impact is the last lens on the list, and it belongs here too. For a whole evening the page told some of the residents that their own name was not valid.</p>
+          <p>If Ebbe had just added ë and a hyphen himself, the wrong rule would still be there, waiting for the next name.</p>
+        </div>
+      </div>
 
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Five lenses: functional, production, fit, experience, impact.</li>
-        <li>Concurrency, security, and at-scale behavior are the standing blind spots.</li>
+        <li>Try the code with what people really type: an empty field, a name with å or a hyphen, a date written 03-04 (3 April, or 4 March?).</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l7" data-lesson>
-      <span class="lesson__eyebrow">Lesson 07 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 07 · about 9 min</span>
       <h2>Discernment for user experience</h2>
       <p>When implementation is fast, experience is the differentiator, and "make it look good" is a wish, not a spec. Evaluate AI-generated interfaces against four principles:</p>
       <ul>
@@ -301,16 +422,39 @@
         <li><strong>Feedback.</strong> Does every action visibly acknowledge itself?</li>
       </ul>
       <p>One more skill: a good critique and an actionable AI description are different artifacts. "The hierarchy is muddy" is a critique. "Make the wait time the largest element, demote the clinic logo, and move the refresh action below the fold" is a description. Learn to translate between them.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>"It's a mess, and I can't see where to press." That is the fishmonger's verdict on the page where customers order fish for the next day. An AI built it. Nanna, who is a designer, has to get from that sentence to something the AI can start on.</p>
+        <div class="worked__turn"><div class="worked__who">What she sees</div><div class="worked__said"><p>The shop's logo fills the top third of the phone's screen. Below it are four boxes of the same size. On the "Order" button the text is light grey on white (#AAAAAA on #FFFFFF). That is a contrast of 2.3 to 1, and WCAG, the common guidelines for accessible websites, sets the limit at 4.5 to 1 for ordinary text.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she writes</div><div class="worked__said"><p>"Make 'Order before 18:00' the largest text. Make the logo no taller than one line of text. Gather the four boxes in a list, with plaice at the top. Make one button across the full width, 'Order for tomorrow', with white text on dark blue and a contrast of at least 4.5 to 1."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What comes back</div><div class="worked__said"><p>The page looks the way she described it. The fishmonger finds the button at once.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Without a mouse</div><div class="worked__said"><p>On her laptop, she goes through the page with the Tab key. The focus, the spot the keyboard has reached, jumps from the last fish on the list straight to the phone number at the bottom. The AI has made the button as a coloured box that reacts to a mouse click. The browser does not know that it is a button, so the keyboard cannot reach it.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Her next message</div><div class="worked__said"><p>"Make it a real button that can be reached with Tab and pressed with Enter. Show clearly where on the page you are. Everything else that can be clicked must work from the keyboard too."</p></div></div>
+        <div class="worked__after">
+          <p>With a mouse in your hand, you do not notice that kind of fault. Nanna now ends each description with two fixed lines, one about contrast and one about the keyboard.</p>
+        </div>
+      </div>
+      <div class="prac" data-prac="l7" data-kind="write">
+        <span class="furniture">Practice</span>
+        <label class="prac__q" for="pw-l7">At a beach car park, people pay on a screen with three buttons of the same size: "Pay", "Save my car" and "Help". The price only appears after you have pressed "Pay". When you have paid, the screen goes back to the start without a word. A tester says: "It feels unsafe." Write to the AI what it should change.</label>
+        <textarea id="pw-l7" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l7"></textarea>
+        <p class="prac__note" id="pn-l7">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l7">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l7"><li><label><input type="checkbox"> <span>Each sentence names something on the screen and says what should happen to it</span></label></li><li><label><input type="checkbox"> <span>It says what people should see first</span></label></li><li><label><input type="checkbox"> <span>Somebody who was not at the test could check whether it has been done</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"Show the price for the hours people have chosen before they press 'Pay', and make it the largest text on the screen. Make 'Pay' the only large button, with the amount on it: 'Pay 36 kr.' Turn 'Save my car' and 'Help' into links at the bottom. When the payment has gone through, the same screen says: 'Paid until 16:30.' If it fails, the screen says so, and the chosen hours are still there."</span></p><p>"Unsafe" is the tester's critique. The message turns it into a price that comes first and a screen that answers, and both can be checked.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Clarity, hierarchy, accessibility, feedback: audit all four on anything AI-designed.</li>
-        <li>Translate critiques into concrete, actionable descriptions.</li>
+        <li>After each new version, put the mouse away and go through the screen with the Tab key.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l8" data-lesson>
-      <span class="lesson__eyebrow">Lesson 08 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 08 · about 7 min</span>
       <h2>Stand behind what you build</h2>
-      <p>You own the outcome, not the output. "AI wrote it" explains nothing and excuses nothing. Diligence for builders is a gate you run before anything ships:</p>
+      <p>What you ship is your responsibility, also when an AI wrote the first draft. Diligence for builders is a gate you run before anything ships:</p>
       <ol>
         <li><strong>Understanding.</strong> Can you explain what it does, not what it should do?</li>
         <li><strong>Testing.</strong> Have the edge cases been exercised, not just the happy path?</li>
@@ -318,18 +462,62 @@
         <li><strong>Responsibility.</strong> Misuse potential considered, AI's role disclosed where it matters.</li>
         <li><strong>Feedback loop.</strong> How will you know it is working after ship?</li>
       </ol>
-      <p>Also: shipping has its own technical vocabulary, migrations, versioning, rate limits, feature flags, that AI will not surface unless you ask. Prototype freely, ship selectively. And the underrated skill nobody teaches: deprecating your own work well.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>The clinic's page with waiting times is due to go live on Monday. On Friday, Ulrik goes through the gate point by point and writes down what he finds.</p>
+        <div class="worked__turn"><div class="worked__who">Understanding</div><div class="worked__said"><p>It should show how long the wait is right now. It does show the number that reception last typed in, and between 8 and 9, when it is busiest, nobody types anything.</p><p>He adds the time: "25 minutes. Entered at 7:55."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Testing</div><div class="worked__said"><p>An ordinary morning goes well. Then he leaves the field empty, and the page says: "Waiting time: 0 minutes." The code turns an empty field into the number 0.</p><p>Now it says: "We cannot say how long the wait is right now."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Access</div><div class="worked__said"><p>Patients who are not online, and patients who always ring.</p><p>Reception reads the same number out on the phone.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Responsibility</div><div class="worked__said"><p>The AI's draft also had a list for the screen in the waiting room, with made-up patients on it: "M.K., diabetes check, 25 min."</p><p>The list goes out. Only the waiting time stays.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Feedback loop</div><div class="worked__said"><p>For two weeks, reception writes down the real wait for five patients a day, without names. If the page is more than ten minutes out, it is taken down until the fault has been found.</p></div></div>
+        <div class="worked__after">
+          <p>The page goes live on Wednesday instead.</p>
+          <p>The list with initials is also a question of law. Under Article 9 of the GDPR, information about a person's health has extra protection, and in a waiting room it does not take much to work out who M.K. is.</p>
+        </div>
+        <p class="src">Source: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">the GDPR, Regulation (EU) 2016/679</a>. Checked on 25 December 2026.</p>
+      </div>
+      <p>Also: shipping has its own technical vocabulary, migrations, versioning, rate limits, feature flags, that AI often does not bring up unless you ask. Prototype freely, ship selectively. And plan for the day when your own work is taken out of use, so that the people who use it are told in time and know what to use instead.</p>
+      <div class="prac" data-prac="l8" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Which point in the gate stops each of these?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-1">
+          <p class="prac__label" id="pq-l8-1">A pricing tool gives a customer 12% off. The customer asks why, and nobody on the team can say where the number comes from.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Understanding</button><button type="button" class="prac__opt">Testing</button><button type="button" class="prac__opt">Access</button><button type="button" class="prac__opt">Responsibility</button><button type="button" class="prac__opt">Feedback loop</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The team knows what the tool should do. Before it ships, somebody has to be able to explain what it does.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-2">
+          <p class="prac__label" id="pq-l8-2">The chat on a furniture shop's website introduces itself as "Louise from customer service". Louise is an AI.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Understanding</button><button type="button" class="prac__opt">Testing</button><button type="button" class="prac__opt">Access</button><button type="button" class="prac__opt" data-right>Responsibility</button><button type="button" class="prac__opt">Feedback loop</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The customer thinks there is a person at the other end, so AI's role matters here. It is also a question of law: under Article 50(1) of the EU's AI Act, which has applied since 2 August 2026, a system made to talk directly with people must be built so that they are told it is an AI, unless that is obvious.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-3">
+          <p class="prac__label" id="pq-l8-3">A form for ordering a window cleaner sends the orders on by email. If the emails stopped tomorrow, nobody would find out until a customer rang.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Understanding</button><button type="button" class="prac__opt">Testing</button><button type="button" class="prac__opt">Access</button><button type="button" class="prac__opt">Responsibility</button><button type="button" class="prac__opt" data-right>Feedback loop</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The form can be well built and well tested, and still stop one day. Decide who looks for what, and how often. One test order every Monday is a start.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-4">
+          <p class="prac__label" id="pq-l8-4">The only way to log in is with an app that needs a fairly new phone.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Understanding</button><button type="button" class="prac__opt">Testing</button><button type="button" class="prac__opt" data-right>Access</button><button type="button" class="prac__opt">Responsibility</button><button type="button" class="prac__opt">Feedback loop</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Somebody assumed that everybody has one. Find out who does not, and give them another way in before you call it shipped.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-5">
+          <p class="prac__label" id="pq-l8-5">A stock list has been tried with ten items and one person. The shop has 4,000 items and three people who use the list at the same time.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Understanding</button><button type="button" class="prac__opt" data-right>Testing</button><button type="button" class="prac__opt">Access</button><button type="button" class="prac__opt">Responsibility</button><button type="button" class="prac__opt">Feedback loop</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Ten items and one person is the happy path. Large amounts and several people at once are two of the blind spots from lesson 6.</p></div>
+        </div>
+        <p class="src">Source: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">the AI Act, Regulation (EU) 2024/1689</a>. Checked on 25 December 2026.</p>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>The pre-deploy gate: understanding, testing, access, responsibility, feedback loop.</li>
-        <li>Prototype freely, ship selectively.</li>
+        <li>Write down your answer to each of the five points before you ship. If one is empty, you are not through the gate.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l9" data-lesson>
-      <span class="lesson__eyebrow">Lesson 09 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 09 · about 2 min</span>
       <h2>Closure</h2>
-      <p>AI is strongest in the middle of the toolkit. Delegate first drafts of implementation against tests you set first. Keep empathy, judgment, and shipping in your hands. And remember the 4Ds are dynamic, not a sequence: moving fluidly between them as you build is what fluency looks like in practice.</p>
-      <div class="exercise"><span class="furniture">The real one</span>
+      <p>AI is strongest in the middle of the toolkit. Delegate first drafts of implementation against tests you set first. Keep empathy, judgment, and shipping in your hands. The 4Ds have no fixed order: a test that fails can send you back to Description, and an unhappy user can send you all the way back to Delegation.</p>
+      <div class="exercise"><span class="furniture">The real one · about 45 min in your own AI tool</span>
         <p>Pick a task that has been waiting: a feature request you have dodged, user feedback you have not synthesized, a spec you have not written, a corner of the codebase you are scared to test. Run it through all four Ds this week.</p>
       </div>
     </section>
@@ -341,68 +529,68 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Question 1</span>Which delegation does the course say usually pays off?</legend>
-            <label class="opt"><input type="radio" name="q1"><span>Deciding whether to ship</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>First-draft implementation code, checked against tests you defined first</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Determining what users actually need</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Judging problem fit</span></label>
-            <p class="q-why">Implementation is AI's strongest capability. User needs, problem fit, and ship decisions are judgment, which stays with you.</p>
+            <legend><span class="q-n">Question 1 of 8</span>Last time, you and the housing association could not agree on whether the page was finished. This time an AI will write the first draft of the code. What do you do before you ask it to?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>Get the association to approve a drawing of every screen on the page</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Agree on a delivery date and on how many rounds of changes are included</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>Write five things that a stranger can try, with yes or no as the answer</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Write to the AI that the code must be complete, tested and ready to use</span></label>
+            <p class="q-why">The five things are acceptance tests: you, the association and the AI now mean the same by "finished". A drawing is useful too, but it shows what the page looks like, and says nothing about what has to happen when somebody presses Send.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 2</span>The flow works, but users call it confusing and many give up halfway. Which lens catches this?</legend>
-            <label class="opt"><input type="radio" name="q2"><span>Functional integrity</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>Production readiness</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>Experience quality</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>Version control</span></label>
-            <p class="q-why">The build is functional and it solves the right problem; what fails is the experience of using it. Problem fit would be the lens if the product solved the wrong problem in the first place.</p>
+            <legend><span class="q-n">Question 2 of 8</span>You have watched ten people order groceries in your app. Nine of them said it was fine, and four of those nine sighed before they paid. An AI can help you with the next steps. Which part do you keep for yourself?</legend>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>Finding out what the sighs were about</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>Sorting your notes by theme, once names and private details are out</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>Writing the first draft of a new payment page</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>Listing ways to make a payment page shorter</span></label>
+            <p class="q-why">There is a gap between what they said and what they meant, and only you were in the room. The payment page looks like the bigger job, but a first draft of code is what AI is best at, as long as you have decided what correct looks like.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 3</span>The description chain runs:</legend>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>User voice → requirement → technical spec → AI instruction</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Prompt → output → test → deploy</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Idea → code → review → ship</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Spec → prompt → user voice → requirement</span></label>
-            <p class="q-why">Four links, and the builder translates at every one. Prompt engineering is only the last link.</p>
+            <legend><span class="q-n">Question 3 of 8</span>An AI has built a stock list for a shop that hires out costumes. It passes all the acceptance tests you wrote, and everybody has been shown how it works. After two weeks the staff are back to pen and paper. What do you look at first?</legend>
+            <label class="opt"><input type="radio" name="q3"><span>The tests: whether there are enough of them and whether they cover rare cases</span></label>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>The requirement: whether it describes what the staff do during a day</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>The prompt: whether the AI has skipped something that you asked for</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>The introduction: whether the staff need to be shown the list once more</span></label>
+            <p class="q-why">The code does what the tests describe, and the people it was made for do not want it. So the wrong thing was described, near the top of the chain. More tests are tempting, but tests written from the same requirement would pass as well.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 4</span>Why write acceptance tests before code?</legend>
-            <label class="opt"><input type="radio" name="q4"><span>Because test coverage metrics matter to management</span></label>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>They give you and the AI a shared, verifiable definition of done</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>Because AI cannot write tests afterward</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>To slow the project down deliberately</span></label>
-            <p class="q-why">"Under 30 seconds without an account" is a shared definition of done; "easy to use" is not.</p>
+            <legend><span class="q-n">Question 4 of 8</span>A village shop wants fewer phone calls about its opening hours. An AI builds an app for it. The app works, it is quick, and the 30 people who have it like it. The phone rings as much as before. Which lens shows what is wrong?</legend>
+            <label class="opt"><input type="radio" name="q4"><span>Functional integrity</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Experience quality</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Production readiness</span></label>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>Problem fit</span></label>
+            <p class="q-why">The app is well made, but it is the wrong solution: somebody who wants to know whether the shop is open picks up the phone and does not install an app first. Experience quality is tempting, but those who use the app are happy with it.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 5</span>AI's predictable blind spots in code include:</legend>
-            <label class="opt"><input type="radio" name="q5"><span>Variable naming and comments</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>Concurrency, security, and anything that only breaks at scale</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Loops and conditionals</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>String formatting</span></label>
-            <p class="q-why">Those three classes of problem rarely show in a quick run, which is exactly why they need deliberate scrutiny.</p>
+            <legend><span class="q-n">Question 5 of 8</span>An AI has written the code that sells tickets to an outdoor concert. You have bought ten tickets yourself without an error. You have one hour left for checking. What do you spend it on?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>Buying ten more tickets, this time in three different browsers</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>Buying the last ticket from two phones at the same moment</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>Reading the code for clear names and helpful comments</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>Reading through all the texts that the customer sees</span></label>
+            <p class="q-why">Concurrency, several things happening at the same time, is one of AI's predictable blind spots in code, and one person alone hardly ever runs into it. Other browsers are worth a look as well, but there it is still one customer at a time.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 6</span>"A passing test with an unhappy user" means:</legend>
-            <label class="opt"><input type="radio" name="q6"><span>The user needs training</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>The test framework is broken</span></label>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>You described the wrong intent: a link upstream in the description chain broke</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>The AI ignored your instructions</span></label>
-            <p class="q-why">Tests are the most precise form of description. If they pass and the user is unhappy, the description encoded the wrong thing.</p>
+            <legend><span class="q-n">Question 6 of 8</span>You want an AI to build a contact form that also works for people who cannot use a mouse. What gives you the best chance of getting one?</legend>
+            <label class="opt"><input type="radio" name="q6"><span>Asking for a form that follows best practice for users without a mouse</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>Running an automatic check of keyboard access and correcting what it reports</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>Letting another AI tool go through the form as if it had only a keyboard</span></label>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>Asking for a form that works from the keyboard, and trying Tab and Enter</span></label>
+            <p class="q-why">You say what you need, and then you check what you got. An automatic check is a good help, but it finds only some of the faults: a form can pass it and still take you through the fields in the wrong order.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 7</span>AI and accessibility:</legend>
-            <label class="opt"><input type="radio" name="q7"><span>Modern models produce accessible interfaces by default</span></label>
-            <label class="opt"><input type="radio" name="q7" data-correct><span>Specify accessibility explicitly, then audit what you get back</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Accessibility is only relevant for government sites</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Screen readers handle whatever AI produces</span></label>
-            <p class="q-why">AI does not get accessibility right by default. It must be in the description and in the discernment.</p>
+            <legend><span class="q-n">Question 7 of 8</span>A page about a photo competition has the theme, the prizes, the deadline and the rules in one long block of text. A tester says: "I don't know where to look." What do you write to the AI?</legend>
+            <label class="opt"><input type="radio" name="q7"><span>"Make all the text larger, and put more space between the lines."</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>"Improve the hierarchy, so that it is easier to find your way around."</span></label>
+            <label class="opt"><input type="radio" name="q7" data-correct><span>"Make the deadline the largest text, and put the rest in a list below."</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>"Give each of the four parts its own colour, so that they are easy to tell apart."</span></label>
+            <p class="q-why">It decides what the eye should land on first, and it can be carried out as it stands. Larger text is just as concrete, but when everything grows, nothing stands out. "Improve the hierarchy" is the tester's critique in other words.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 8</span>The pre-deploy diligence gate asks about:</legend>
-            <label class="opt"><input type="radio" name="q8" data-correct><span>Understanding, testing, access, responsibility, and the feedback loop</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Only whether the tests pass</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Only performance and cost</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Whether the code was written by AI or humans</span></label>
-            <p class="q-why">Can you explain what it does, are edge cases tested, who is excluded, is AI's role disclosed, and how will you know it works after ship.</p>
+            <legend><span class="q-n">Question 8 of 8</span>A colleague shows you a function that an AI has written: "It puts the oldest reports at the top." You ask how they know. "Because that is what I asked for." What is missing before it can ship?</legend>
+            <label class="opt"><input type="radio" name="q8" data-correct><span>That your colleague has seen what the code does with some reports</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>That your colleague has asked the AI to confirm that the function is right</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>That the prompt has been saved with the code, so that others can find it</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>That a comment in the code says that an AI wrote the first draft</span></label>
+            <p class="q-why">The gate asks what the code does, and so far you have only heard what it should do. A confirmation from the AI is one more text, and it can say yes to code that does something else. Saving the prompt is a good habit, but it only shows what was asked for.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Submit answers</button>
@@ -444,7 +632,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in collaboration with Anthropic and CodePath, CC BY-NC-SA 4.0. This adaptation © 2026 AI Literacy Foundation, shared under the same license.</p>
+      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in collaboration with Anthropic and CodePath, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. This adaptation © 2026 AI Literacy Foundation, shared under the same license. We shortened and rewrote the original, and added examples, exercises, quiz questions and a Danish edition.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="../learn.html#editions">← All editions</a>
         <a class="lbtn lbtn--primary" href="teaching-ai-fluency.html">Stage 3: teach it forward →</a>

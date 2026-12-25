@@ -29,7 +29,7 @@
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "online",
-    "courseWorkload": "PT3H"
+    "courseWorkload": "PT2H55M"
   },
   "inLanguage": "da"
 }</script>
@@ -111,7 +111,7 @@
       <h1>AI Fluency for udviklere</h1>
       <p class="lede">For produktfolk, designere og udviklere, der ejer hele forløbet fra kundeproblem til løsning i produktion. To grundsætninger bærer denne udgave: Et første udkast til implementering er den største Delegation, der normalt betaler sig, og dømmekraft kan slet ikke delegeres. Og de fleste AI-fejl kan spores tilbage til fejl i Description, Discernment eller Diligence, der blev begået tidligere.</p>
       <div class="course-hero__meta">
-        <span>9 lektioner</span><span>1 videnstjek</span><span>Test med 8 spørgsmål</span><span>~3 timer</span><span class="hl">Bevis + point</span>
+        <span>9 lektioner</span><span>1 videnstjek</span><span>Test med 8 spørgsmål</span><span>Ca. 1 time 5 min</span><span>+ 1 time 50 min med dit eget AI-værktøj</span><span class="hl">Bevis + point</span>
       </div>
       </div>
       <div class="course-ring">
@@ -170,7 +170,7 @@
     
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lektion 01 · ~15 min</span>
+      <span class="lesson__eyebrow">Lektion 01 · ca. 6 min</span>
       <h2>Velkommen og udviklerbriefen</h2>
       <p>Udviklere står i en usædvanlig position med AI: Den kan nu producere på minutter, hvad dit team tidligere brugte dage på, så den knappe færdighed er ikke længere at producere. Det er at vide, hvad der skal produceres, vurdere det, der blev produceret, og stå inde for det, der sendes i produktion.</p>
       <div class="exercise"><span class="furniture">Byg din udviklerbrief</span>
@@ -183,26 +183,48 @@
         </ol>
         <p>Fuldfør derefter sætningen: "Hvis AI kunne håndtere ___, kunne jeg bruge mere tid på ___." Den sætning er dit Delegation-kompas gennem hele kurset.</p>
       </div>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>En genbrugsbutik har 25 frivillige og én telefon ved kassen. Pernille designer og bygger butikkens lagerliste, en aften om ugen. Hun stiller en AI det samme spørgsmål to gange: "Hvordan kan vi se, hvad der er solgt i dag?"</p>
+        <div class="worked__turn"><div class="worked__who">Uden briefen</div><div class="worked__said"><p>"Opret en database med en brugerkonto til hver medarbejder, og forbind den med et dashboard, der opdateres i realtid."</p><p>Et fornuftigt råd til en butikskæde, hvor nogen kan passe systemet.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Briefens afsnit 1</div><div class="worked__said"><p>"Til frivillige mellem 17 og 79 år, som står ved kassen med én hånd fri."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Briefens afsnit 3</div><div class="worked__said"><p>"Min stack, altså de værktøjer, listen er bygget med, er ét regneark og én webside, der henter sine tal fra det. Intet login, for alle deler telefonen. Ingen navne på kunder. Jeg har tre timer om ugen."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Med briefen</div><div class="worked__said"><p>"Tilføj en kolonne, der hedder 'Solgt den'. Den, der står ved kassen, skriver dagens dato, når noget bliver solgt. Websiden tæller de rækker, der har dagens dato."</p></div></div>
+        <div class="worked__after">
+          <p>Spørgsmålet var det samme, ord for ord. Pernille prøver det andet svar af samme aften.</p>
+          <p>Sætningen nederst i hendes brief: "Hvis AI kunne håndtere formlerne, kunne jeg bruge mere tid på at stå ved kassen om lørdagen og se, hvor listen er i vejen."</p>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
-        <li>Første udkast til implementering kan delegeres, målt mod tests du selv definerer først. Dømmekraft kan slet ikke delegeres.</li>
+        <li>Sæt briefen ind i hver ny chat, og ret den, når en af dine begrænsninger ændrer sig.</li>
         <li>En skriftlig brief slår at forklare din verden igen i hver samtale.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lektion 02 · ~10 min</span>
+      <span class="lesson__eyebrow">Lektion 02 · ca. 5 min</span>
       <h2>De to sløjfer</h2>
       <p>De fire D'er organiseres i to sløjfer. Den <strong>indre sløjfe</strong>, Description og Discernment, guider dine daglige interaktioner: Fortæl AI'en, hvad du har brug for, vurder det, der kommer tilbage, og forfin. Den <strong>ydre sløjfe</strong>, Delegation og Diligence, guider de større beslutninger: om AI overhovedet hører hjemme i arbejdet, og hvordan du tager ansvar for resultatet.</p>
       <div class="exercise"><span class="furniture">Prøv det</span>
         <p>Gå tilbage til din udviklerbrief, og markér hvert punkt med den kompetence, det træner. Den, der dukker oftest op, er der hvor din opmærksomhed allerede er rettet, og som regel der hvor du hurtigst vil se fremskridt.</p>
       </div>
+      <div class="prac" data-prac="l2" data-kind="choose">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l2">På en hjemmeside, der sælger cykelferier, beder en boks de besøgende om at bedømme siden. En AI har skrevet teksten om fem gange, og hver udgave er bedre end den forrige. Når du prøver boksen af på folk, lukker ni ud af ti den, før de har læst noget. Hvad gør du?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2">
+          <button type="button" class="prac__opt">Giver AI'en resultaterne og beder om en sjette udgave</button>
+          <button type="button" class="prac__opt">Lader et andet AI-værktøj prøve og tester den bedste af de to tekster</button>
+          <button type="button" class="prac__opt" data-right>Lader teksten ligge og afgør, om boksen overhovedet skal være der</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Det er den indre sløjfe en gang til. Den sjette tekst kommer til at stå i den samme boks, og dine resultater viser, at folk lukker boksen, før de læser.</p><p class="prac__why">Et andet værktøj kan give dig en anden tekst. Men resultaterne viser, at teksten ikke bliver læst, og det gælder, uanset hvem der har skrevet den.</p><p class="prac__why">Det er den ydre sløjfe. Fem runder gjorde teksten bedre, men problemet lå et andet sted. Begynd med, hvad du ville bruge bedømmelserne til. Har du ikke noget svar, kan siden undvære boksen.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
-        <li>Indre sløjfe til det daglige, ydre sløjfe til om og hvor meget.</li>
+        <li>Når en bedre prompt ikke hjælper, så gå tilbage til den ydre sløjfe.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lektion 03 · ~15 min</span>
+      <span class="lesson__eyebrow">Lektion 03 · ca. 5 min</span>
       <h2>Kapaciteter og begrænsninger, udviklertest</h2>
       <p>Egenskaberne på maskinsiden (forudsigelse, viden, arbejdshukommelse, styrbarhed) gennemgås fuldt ud i <a href="ai-capabilities-limitations.html" style="text-decoration:underline;">AI's muligheder og begrænsninger</a>. Her er, hvordan en udvikler tester dem på sin egen bane:</p>
       <ul>
@@ -210,8 +232,31 @@
         <li><strong>Hallucinationstest.</strong> Bed den anbefale biblioteker til et reelt behov, og stikprøv derefter, at hvert bibliotek findes, at den API, den beskrev, er ægte, og at versionen er aktuel.</li>
         <li><strong>Cutoff- og ræsonnementstest.</strong> Spørg om en nylig deprecation i din stack. Løste den forvirringen, eller gentog den bare svaret mere selvsikkert?</li>
       </ul>
-      <div class="exercise"><span class="furniture">Ekstra udfordring</span>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>En veteranbane med gamle damptog skal have billetter med QR-kode. Aylin, der er udvikler, beder en AI anbefale tre kodebiblioteker, altså færdig kode, som andre har skrevet, og som hun kan bygge ind i sin app. Bagefter slår hun dem op, ét for ét.</p>
+        <div class="worked__turn"><div class="worked__who">AI'en svarer</div><div class="worked__said"><p>"Disse tre bliver brugt af mange. Det første er i version 2.4. Det andet har en funktion, addExpiry, der skriver den sidste gyldige dato under koden. Det tredje er det hurtigste."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Det første</div><div class="worked__said"><p>Det findes, og der er nogen, der vedligeholder det. Men det er nået til version 4.1, og den opsætning, AI'en beskrev, forsvandt med version 3.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Det andet</div><div class="worked__said"><p>Det findes. addExpiry står ikke i dokumentationen, og da hun prøver den, stopper programmet med en fejl: Funktionen findes ikke.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Det tredje</div><div class="worked__said"><p>I det officielle register over kodebiblioteker er der ikke noget med det navn.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad hun gør</div><div class="worked__said"><p>Hun bruger det første, følger bibliotekets egen vejledning og skriver selv den kode, der sætter datoen på.</p></div></div>
+        <div class="worked__after">
+          <p>Alle tre anbefalinger kom i den samme sikre tone. De tre tjek fra listen ovenfor fangede hver sin fejl: versionen, API'en, og om biblioteket overhovedet findes.</p>
+          <p>Dukker det tredje navn op i registret senere, holder hun sig stadig fra det. Alle kan udgive kode under et navn, som AI-værktøjer har det med at finde på, også folk, der vil gøre skade.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Ekstra udfordring · ca. 20 min i dit eget AI-værktøj</span>
         <p>Kør det samme emne gennem et andet AI-værktøj, og sammenlign fejlmønstrene. Forskellige værktøjer fejler forskelligt, og at kende dine værktøjers vaner er platformforståelse i praksis.</p>
+      </div>
+      <div class="prac" data-prac="l3" data-kind="choose">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l3">Du har bygget en side, hvor beboerne i en ejendom booker vaskekælderen, og nu laver du alsidighedstesten. AI'en forklarer påmindelsen om aftenen til en produktchef, en mellem-erfaren ingeniør og en senior reviewer. Hvilket svar til revieweren viser, at dybden har ændret sig?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l3">
+          <button type="button" class="prac__opt">"En skalerbar notifikationsservice distribuerer skabelonbaserede påmindelser til alle relevante interessenter på et foruddefineret tidspunkt."</button>
+          <button type="button" class="prac__opt" data-right>"Påmindelserne sendes kl. 18.00. Stopper kørslen halvvejs, kan man ikke se, hvem der har fået en, så en ny kørsel sender to til nogle af beboerne."</button>
+          <button type="button" class="prac__opt">"Beboerne får en e-mail aftenen før, så de husker deres tur eller lader en anden få den."</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Ordene er længere, og indholdet er det samme: Der bliver sendt en besked om aftenen. Skriv sætningen om til hverdagssprog, og der står ikke noget, som produktchefen ikke har fået at vide.</p><p class="prac__why">En reviewer leder efter det, der kan gå galt, og svaret peger på et bestemt sted. Se nu efter i koden, om det passer. AI'en kan også tage fejl af dit eget system.</p><p class="prac__why">Klart, og lige det, produktchefen har brug for. Revieweren får ikke noget at arbejde med.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Test kapaciteter på dit eget system, ikke på legetøjseksempler.</li>
@@ -220,7 +265,7 @@
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lektion 04 · ~20 min</span>
+      <span class="lesson__eyebrow">Lektion 04 · ca. 11 min</span>
       <h2>Delegation og udviklerens værktøjskasse</h2>
       <p>Det forkerte spørgsmål er "skal jeg bruge AI her?" Det rigtige spørgsmål er "jeg har et kundeproblem; hvordan deler jeg det op, og hvilken rolle spiller AI i hver del?"</p>
       <p>Tænk på det at bygge som seks kapaciteter, i den rækkefølge du bygger, og hvor meget AI hjælper ved hver:</p>
@@ -233,6 +278,17 @@
         <li><strong>Lancering.</strong> Dit ansvar: ansvarligheden kan ikke delegeres.</li>
       </ol>
       <div class="callout"><span class="furniture">To regler, der er værd at sætte i ramme</span><p>Skriv accepttest før kode. De giver dig og AI'en en fælles definition af færdigt. Og når AI accelererer implementering, flytter din værdi sig til at rammesætte problemer og hæve barren.</p></div>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Torben er halinspektør og vil bygge en bookingside til sin idrætshal sammen med en AI. Han skriver ikke kode, så han begynder med det, han selv kan bedømme: Hvordan kan han se, at siden virker?</p>
+        <div class="worked__turn"><div class="worked__who">Første forsøg</div><div class="worked__said"><p>"Nem at bruge. Hurtig. Virker for alle."</p><p>Han viser listen til en kollega og spørger, hvordan man skulle tjekke hvert punkt. Det ved kollegaen ikke.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Med en AI</div><div class="worked__said"><p>Han fortæller, hvordan hallen bliver booket i dag, med telefon og ringbind, og beder om accepttest, som en fremmed kan udføre med en mobil i hånden.</p><p>"1. En person, der aldrig har set siden, booker en time på torsdag på under to minutter. 2. En time, der er optaget, kan ikke vælges. 3. Siden er intuitiv på alle enheder."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad han ændrer</div><div class="worked__said"><p>Nummer 3 er "nem at bruge" med andre ord, så den ryger ud. I stedet skriver han om noget, der skete sidste vinter, da to hold stod foran den samme dør:</p><p>"3. To personer har den samme ledige time åben på hver sin mobil, og begge trykker på 'Book'. Den ene får hallen. Den anden får at vide, at timen er væk."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Første udkast til kode</div><div class="worked__said"><p>Det består accepttest 1 og 2 og dumper i nummer 3: Begge personer får en bekræftelse. Siden tjekker, om timen er ledig, når den bliver åbnet, og ikke igen, når nogen trykker på knappen.</p></div></div>
+        <div class="worked__after">
+          <p>Torben behøvede ikke at læse koden for at finde fejlen. Han skriver til AI'en: "Test 3 fejler. Begge får en bekræftelse." Det næste udkast holder han op mod de samme tre linjer.</p>
+        </div>
+      </div>
       <div class="exercise"><span class="furniture">Det gennemgående projekt: ventetider i klinikken</span>
         <p>En lokal klinik ønsker, at patienter kan se forventede ventetider. Skriv bevidst ingen kode i denne lektion. Lav tre artefakter:</p>
         <ol>
@@ -241,14 +297,30 @@
           <li>Fem til syv accepttest, som en fremmed ville kunne verificere. "Viser ventetiden på under 30 sekunder uden at oprette en konto" er en test. "Nem at bruge" er ikke.</li>
         </ol>
       </div>
+      <div class="prac" data-prac="l4" data-kind="find">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l4">En kommune vil have en side, hvor man kan melde en gadelampe, der ikke virker. Her er syv forslag til accepttest. Markér de tre, som en fremmed ikke ville kunne verificere.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l4">
+          <button type="button" class="prac__s">Man kan melde en lampe uden at oprette en konto.</button>
+          <button type="button" class="prac__s" data-hit>Siden virker troværdig.</button>
+          <button type="button" class="prac__s">Senest ti sekunder efter at man har trykket på Send, står der et sagsnummer på skærmen.</button>
+          <button type="button" class="prac__s" data-hit>Meldingen når hurtigt frem til den rette person.</button>
+          <button type="button" class="prac__s">Glemmer man at vælge et sted, siger siden det og beholder den tekst, man har skrevet.</button>
+          <button type="button" class="prac__s" data-hit>Kortet er tilpas detaljeret.</button>
+          <button type="button" class="prac__s">Man kan komme fra det første felt til Send uden at røre musen.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Tjek mine valg</button><button type="button" class="lbtn" data-prac-again hidden>Begynd forfra</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li>Troværdig. Spørg, hvad der ville få nogen til at tvivle på siden, og skriv det som noget, man kan se: "Afdelingens navn og telefonnummer står på siden."</li><li>Hurtigt og den rette person. Det er to beslutninger, som ingen har truffet. For eksempel: "Meldingen ligger i elektrikerens indbakke inden for 15 minutter."</li><li>Tilpas. For hvem? For eksempel: "Man kan se husnumrene på kortet."</li><li>Linjen om det glemte sted er lang, men alle kan prøve den: Lad feltet stå tomt, og se, hvad der sker.</li></ul>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>AI står stærkest i midten af værktøjskassen. Empati, dømmekraft og levering forbliver menneskelige opgaver.</li>
-        <li>Accepttest først: en fælles, verificerbar definition af, hvornår noget er færdigt.</li>
+        <li>Vis dine accepttest til en, der ikke har hørt om projektet. Kan personen ikke sige, hvordan en af dem skal tjekkes, så skriv den om.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l5" data-lesson>
-      <span class="lesson__eyebrow">Lektion 05 · ~20 min</span>
+      <span class="lesson__eyebrow">Lektion 05 · ca. 6 min</span>
       <h2>Description-kæden</h2>
       <p>Prompt engineering er kun ét led i kæden. Den fulde kæde ser således ud: <strong>brugerens stemme → krav → teknisk specifikation → AI-instruktion</strong>, og udvikleren fungerer som oversætter i hvert eneste trin. AI kan ikke høre det, brugeren ikke sagde. Det var kun dig, der var i rummet.</p>
       <p>Den efterfølgende diagnose: Kode, der virker, men et produkt, der ikke gør, skyldes en fejl i beskrivelsen. Find ud af, hvilket led der svigtede tidligere i forløbet. Blev kravet fejlfortolket ud fra brugerens stemme? Blev specifikationen fejlfortolket ud fra kravet? Blev prompten fejlfortolket ud fra specifikationen?</p>
@@ -256,8 +328,44 @@
         <li><strong>Test er den mest præcise form for beskrivelse.</strong> En bestået test med en utilfreds bruger betyder, at du har beskrevet den forkerte hensigt.</li>
         <li><strong>Hvert eneste adjektiv bør være en beslutning, du kan forsvare.</strong> Hvis du skriver "hurtig", så skriv, hvor hurtig.</li>
       </ul>
-      <div class="exercise"><span class="furniture">Demotesten</span>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Alle accepttest er bestået, og folk ringer stadig til sejlskolens kontor. Halima har bygget tilmeldingen til skolens kurser med en AI, og nu følger hun kæden tilbage til det sted, hvor den begyndte.</p>
+        <div class="worked__turn"><div class="worked__who">Brugerens stemme</div><div class="worked__said"><p>En mand i telefonen i marts: "Jeg meldte mig til i søndags, og jeg ved stadig ikke, om jeg har fået en plads."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Krav</div><div class="worked__said"><p>"Alle, der melder sig til, får en bekræftelse."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Teknisk specifikation</div><div class="worked__said"><p>"Der bliver sendt en e-mail, senest ét minut efter at formularen er indsendt."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">AI-instruktion</div><div class="worked__said"><p>"Skriv den kode, der sender e-mailen. Teksten er: 'Tak. Vi har modtaget din tilmelding.'"</p><p>Accepttesten: E-mailen er fremme på under et minut. Bestået.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Det svage led</div><div class="worked__said"><p>Det første. Han spurgte til en plads, og kravet taler om en bekræftelse. Derfra er hvert led oversat korrekt.</p><p>Nyt krav: "Man kan se med det samme, om man har fået en plads eller står på venteliste."</p><p>Ny accepttest: "Meld dig til et fuldt kursus, hvor der står tre på venteliste. Siden skriver 'Venteliste, nummer 4', før du lukker den."</p></div></div>
+        <div class="worked__after">
+          <p>Halimas første tanke var at bede AI'en om en venligere e-mail. Den ville også have været fremme på under et minut.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Demotesten · ca. 45 min i dit eget AI-værktøj</span>
         <p>Byg den mindste del af dit klinikprojekt med AI, og giv den derefter til en partner, der spiller patienten. Forklar ingenting. Hjælp ikke. Hvis dine testresultater og deres tilfredshed ikke stemmer overens, skal du følge kæden tilbage og finde det svage led.</p>
+      </div>
+      <div class="prac" data-prac="l5" data-kind="sort">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q">Hvilket led i kæden svigtede?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-1">
+          <p class="prac__label" id="pq-l5-1">Kunderne kan ikke finde koden til pakkeboksen, når de står foran den i regnen. Kravet lyder: "E-mailen om pakken skal være mere indbydende."</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Fra bruger til krav</button><button type="button" class="prac__opt">Fra krav til specifikation</button><button type="button" class="prac__opt">Fra specifikation til instruktion</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Kunderne talte om at finde en kode i en fart. Kravet taler om tonen. Uanset hvad man bygger på det, får kunderne ikke det, de mangler.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-2">
+          <p class="prac__label" id="pq-l5-2">Kravet siger, at en cyklist kan læse ruten i skarp sol. I specifikationen står der: "Lysegrå tekst på hvid baggrund."</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Fra bruger til krav</button><button type="button" class="prac__opt" data-right>Fra krav til specifikation</button><button type="button" class="prac__opt">Fra specifikation til instruktion</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Brugerens problem står stadig i kravet. Specifikationen valgte noget, der er svært at læse, og allersværest i solen.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-3">
+          <p class="prac__label" id="pq-l5-3">I specifikationen står der, at priser vises med komma og to decimaler: 49,50 kr. Prompten lød: "Få priserne til at se pæne ud." På siden står der 49.5.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Fra bruger til krav</button><button type="button" class="prac__opt">Fra krav til specifikation</button><button type="button" class="prac__opt" data-right>Fra specifikation til instruktion</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Specifikationen havde truffet beslutningen. Prompten lod AI'en gætte, hvad "pæne" betyder.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l5-4">
+          <p class="prac__label" id="pq-l5-4">En gårdbutik har kravet: "Kunderne kan se, hvornår æggene er samlet ind." I specifikationen står der: "Vis den dato, hvor varen sidst blev ændret i systemet."</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Fra bruger til krav</button><button type="button" class="prac__opt" data-right>Fra krav til specifikation</button><button type="button" class="prac__opt">Fra specifikation til instruktion</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Begge dele er datoer, så fejlen er let at overse. Retter nogen prisen om fredagen, ser mandagens æg ud til at være fra fredag.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Brugerens stemme, krav, specifikation, instruktion: fire led, og du oversætter i hvert af dem.</li>
@@ -266,9 +374,9 @@
     </section>
 
     <section class="lesson" id="l6" data-lesson>
-      <span class="lesson__eyebrow">Lektion 06 · ~20 min</span>
+      <span class="lesson__eyebrow">Lektion 06 · ca. 6 min</span>
       <h2>Discernment i kodning</h2>
-      <p>Når AI kan skabe et fungerende produkt på få minutter, er det ikke længere nok, at det bare "virker". Evaluer ud fra fem vinkler, rangeret fra praktisk afprøvning til ren dømmekraft:</p>
+      <p>Når AI kan skabe et fungerende produkt på få minutter, er det ikke længere nok, at det bare "virker". Evaluer ud fra fem linser, rangeret fra praktisk afprøvning til ren dømmekraft:</p>
       <ol>
         <li><strong>Funktionel integritet.</strong> Virker det med rigtige data? Den typiske AI-fejl: koden består sine unit-test, men går i stykker ved data, som prompten aldrig tog højde for.</li>
         <li><strong>Driftsklarhed.</strong> Fejlhåndtering, logning, ydeevne under belastning, sikkerhedsniveau.</li>
@@ -280,7 +388,7 @@
       <p>En tankevækkende overvejelse: Når resultatet ikke er godt nok, er din første indskydelse så at rette det selv eller at beskrive det bedre? Den anden indskydelse kan skaleres, det kan den første ikke.</p>
       <div class="check" data-check="lens">
         <span class="furniture">Tjek dig selv</span>
-        <p class="check__q">AI-skrevet kode består alle unit-test, men går ned på den første dag med rigtige kundedata. Hvilken vinkel svigtede?</p>
+        <p class="check__q">AI-skrevet kode består alle unit-test, men går ned på den første dag med rigtige kundedata. Hvilken linse svigtede?</p>
         <button type="button" class="opt" data-correct>Funktionel integritet: Det virkede aldrig med rigtige data</button>
         <button type="button" class="opt">Oplevelseskvalitet</button>
         <button type="button" class="opt">Ansvarlig effekt</button>
@@ -288,15 +396,28 @@
         <p class="check__why">At bestå unit tests, men fejle på data, som prompten aldrig dækkede, er det klassiske AI-svigt i funktionel integritet. Virkelige input er den test, der tæller.</p>
         <span class="check__award"></span>
       </div>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Ebbe bygger en lille side, hvor beboerne i et boligområde kan låne en boremaskine, en stige eller en fliseskærer. En AI har skrevet det tjek, der hører til navnefeltet, og tre unit-test, altså små automatiske prøver af ét stykke kode.</p>
+        <div class="worked__turn"><div class="worked__who">Koden</div><div class="worked__said"><p>^[A-Za-z ]+$</p><p>Det betyder: mindst ét tegn og kun bogstaverne A til Z, store eller små, og mellemrum. "Anna Jensen" slipper igennem. "Anna123" og et tomt felt bliver stoppet. Koden består alle tre unit-test.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Den første aften</div><div class="worked__said"><p>Søren, Zoë og Anne-Marie får alle tre beskeden: "Skriv et gyldigt navn."</p><p>Funktionel integritet: Reglen går i stykker ved navne, som ingen havde nævnt i prompten.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">AI'ens rettelse</div><div class="worked__said"><p>Ebbe skriver, at et navn med ø bliver afvist. AI'en føjer æ, ø og å til reglen. Nu kan Søren låne en stige. Det kan Zoë og Anne-Marie stadig ikke.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">En anden linse</div><div class="worked__said"><p>Problemmatch: Hvad skal tjekket bruges til? Værkstedet skal vide, hvem der har boremaskinen. Det bliver ikke lettere af, at siden afviser navne.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad han beder om</div><div class="worked__said"><p>"Fjern reglen om bogstaver. Feltet må ikke være tomt. Alt andet bliver gemt og vist som almindelig tekst, uanset hvilke tegn der er i."</p></div></div>
+        <div class="worked__after">
+          <p>Ansvarlig effekt er den sidste linse på listen, og den hører også til her. En hel aften fik nogle af beboerne at vide, at deres eget navn ikke var gyldigt.</p>
+          <p>Havde Ebbe nøjedes med selv at tilføje ë og en bindestreg, ville den forkerte regel stadig stå der og vente på det næste navn.</p>
+        </div>
+      </div>
 
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Fem linser: funktionel integritet, driftsklarhed, problemmatch, oplevelseskvalitet og ansvarlig effekt.</li>
-        <li>Samtidighed, sikkerhed og adfærd i stor skala er de faste blinde vinkler.</li>
+        <li>Prøv koden med det, folk faktisk skriver: et tomt felt, et navn med å eller bindestreg, en dato skrevet 03-04 (3. april eller 4. marts?).</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l7" data-lesson>
-      <span class="lesson__eyebrow">Lektion 07 · ~15 min</span>
+      <span class="lesson__eyebrow">Lektion 07 · ca. 9 min</span>
       <h2>Discernment for brugeroplevelse</h2>
       <p>Når implementering går hurtigt, bliver oplevelsen det, der gør forskellen, og "få det til at se godt ud" er et ønske, ikke en specifikation. Vurder AI-genererede grænseflader ud fra fire principper:</p>
       <ul>
@@ -306,16 +427,39 @@
         <li><strong>Feedback.</strong> Bliver hver handling synligt anerkendt?</li>
       </ul>
       <p>Endnu en færdighed: en god kritik og en handlingsrettet AI-beskrivelse er to forskellige ting. "Hierarkiet er uklart" er en kritik. "Gør ventetiden til det største element, nedton klinikkens logo, og flyt opdateringshandlingen under folden" er en beskrivelse. Lær at oversætte mellem dem.</p>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>"Det roder, og jeg kan ikke se, hvor man skal trykke." Det er fiskehandlerens dom over den side, hvor kunderne bestiller fisk til næste dag. En AI har bygget den. Nanna, der er designer, skal fra den sætning frem til noget, AI'en kan gå i gang med.</p>
+        <div class="worked__turn"><div class="worked__who">Hvad hun ser</div><div class="worked__said"><p>Butikkens logo fylder den øverste tredjedel af mobilens skærm. Under det er der fire lige store bokse. På knappen "Bestil" er teksten lysegrå på hvidt (#AAAAAA på #FFFFFF). Det er en kontrast på 2,3 til 1, og WCAG, de udbredte retningslinjer for tilgængelige hjemmesider, sætter grænsen ved 4,5 til 1 for almindelig tekst.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad hun skriver</div><div class="worked__said"><p>"Gør 'Bestil inden kl. 18.00' til den største tekst. Logoet må ikke være højere end én linje tekst. Saml de fire bokse i en liste med rødspætter øverst. Lav én knap i fuld bredde, 'Bestil til i morgen', med hvid tekst på mørkeblå baggrund og en kontrast på mindst 4,5 til 1."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad der kommer tilbage</div><div class="worked__said"><p>Siden ser ud, som hun beskrev den. Fiskehandleren finder knappen med det samme.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Uden mus</div><div class="worked__said"><p>På sin bærbare går hun siden igennem med Tab-tasten. Fokus, altså det sted, tastaturet er nået til, springer fra den sidste fisk på listen direkte til telefonnummeret nederst. AI'en har lavet knappen som en farvet boks, der reagerer på et museklik. Browseren ved ikke, at det er en knap, så man kan ikke nå den med tastaturet.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hendes næste besked</div><div class="worked__said"><p>"Lav den om til en rigtig knap, som man kan nå med Tab og trykke på med Enter. Vis tydeligt, hvor på siden man er. Alt andet, man kan klikke på, skal også virke fra tastaturet."</p></div></div>
+        <div class="worked__after">
+          <p>Med en mus i hånden opdager man ikke den slags fejl. Nanna slutter nu hver beskrivelse med to faste linjer, én om kontrast og én om tastaturet.</p>
+        </div>
+      </div>
+      <div class="prac" data-prac="l7" data-kind="write">
+        <span class="furniture">Øvelse</span>
+        <label class="prac__q" for="pw-l7">På en parkeringsplads ved stranden betaler man på en skærm med tre lige store knapper: "Betal", "Gem min bil" og "Hjælp". Prisen kommer først frem, når man har trykket på "Betal". Når man har betalt, går skærmen tilbage til start uden et ord. En testperson siger: "Det føles utrygt." Skriv til AI'en, hvad den skal ændre.</label>
+        <textarea id="pw-l7" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l7"></textarea>
+        <p class="prac__note" id="pn-l7">Det, du skriver, bliver i denne browser og sendes ikke til nogen. Udelad navne og private oplysninger.</p>
+        <p class="prac__sub" id="ps-l7">Læs din tekst igen. Sæt kryds ved det, der passer.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l7"><li><label><input type="checkbox"> <span>Hver sætning nævner noget på skærmen og siger, hvad der skal ske med det</span></label></li><li><label><input type="checkbox"> <span>Der står, hvad man skal se først</span></label></li><li><label><input type="checkbox"> <span>En, der ikke var med, da skærmen blev prøvet af, kan tjekke, om det er gjort</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Vis et godt svar</button><button type="button" class="lbtn" data-prac-clear hidden>Slet</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">Et godt svar</p><p><span class="prac__said">"Vis prisen for de timer, man har valgt, før man trykker på 'Betal', og gør den til den største tekst på skærmen. Gør 'Betal' til den eneste store knap, og skriv beløbet på den: 'Betal 36 kr.' Lav 'Gem min bil' og 'Hjælp' om til links nederst. Når betalingen er gået igennem, står der på den samme skærm: 'Betalt til kl. 16.30.' Går den ikke igennem, siger skærmen det, og de valgte timer er der stadig."</span></p><p>"Utrygt" er testpersonens kritik. Beskeden gør den til en pris, der kommer først, og en skærm, der svarer, og begge dele kan tjekkes.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Klarhed, hierarki, tilgængelighed, feedback: gennemgå alle fire i alt, der er AI-designet.</li>
-        <li>Omsæt kritik til konkrete, handlingsrettede beskrivelser.</li>
+        <li>Læg musen væk efter hver ny udgave, og gå skærmen igennem med Tab-tasten.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l8" data-lesson>
-      <span class="lesson__eyebrow">Lektion 08 · ~15 min</span>
+      <span class="lesson__eyebrow">Lektion 08 · ca. 6 min</span>
       <h2>Stå inde for det, du bygger</h2>
-      <p>Du ejer resultatet, ikke outputtet. "AI skrev det" forklarer ingenting og undskylder ingenting. Diligence for udviklere er en port, du går igennem, før noget bliver sendt ud:</p>
+      <p>Det, du sender ud, er dit ansvar, også når en AI har skrevet det første udkast. Diligence for udviklere er en port, du går igennem, før noget bliver sendt ud:</p>
       <ol>
         <li><strong>Forståelse.</strong> Kan du forklare, hvad det gør, ikke hvad det burde gøre?</li>
         <li><strong>Test.</strong> Er edge cases afprøvet, ikke kun det nemme forløb?</li>
@@ -323,18 +467,62 @@
         <li><strong>Ansvar.</strong> Potentialet for misbrug er overvejet, og AI's rolle er oplyst, hvor det betyder noget.</li>
         <li><strong>Feedback-sløjfe.</strong> Hvordan ved du, at det virker, efter det er sendt ud?</li>
       </ol>
-      <p>Derudover har shipping sit eget tekniske ordforråd: migrations, versionering, rate limits og feature flags, som AI ikke bringer frem, medmindre du beder om det. Lav prototyper frit, men send selektivt ud. Og den undervurderede færdighed, ingen lærer dig: at udfase dit eget arbejde ordentligt.</p>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Klinikkens side med ventetider skal i luften på mandag. Om fredagen går Ulrik igennem porten punkt for punkt og skriver ned, hvad han finder.</p>
+        <div class="worked__turn"><div class="worked__who">Forståelse</div><div class="worked__said"><p>Den skal vise, hvor lang ventetiden er lige nu. Den viser det tal, sekretæren sidst har tastet ind, og mellem kl. 8 og 9, når der er mest travlt, er der ingen, der taster noget.</p><p>Han sætter klokkeslættet på: "25 minutter. Skrevet kl. 7.55."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Test</div><div class="worked__said"><p>En almindelig morgen går godt. Så lader han feltet stå tomt, og siden skriver: "Ventetid: 0 minutter." Koden laver et tomt felt om til tallet 0.</p><p>Nu står der: "Vi kan ikke sige, hvor lang ventetiden er lige nu."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Adgang</div><div class="worked__said"><p>Patienter, der ikke er på nettet, og patienter, der altid ringer.</p><p>Sekretæren læser det samme tal op i telefonen.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Ansvar</div><div class="worked__said"><p>I AI'ens udkast var der også en liste til skærmen i venteværelset med opdigtede patienter på: "M.K., diabeteskontrol, 25 min."</p><p>Listen ryger ud. Kun ventetiden bliver stående.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Feedback-sløjfe</div><div class="worked__said"><p>I to uger noterer sekretæren den virkelige ventetid for fem patienter om dagen, uden navne. Rammer siden mere end ti minutter forkert, bliver den taget ned, indtil fejlen er fundet.</p></div></div>
+        <div class="worked__after">
+          <p>Siden går i luften om onsdagen i stedet.</p>
+          <p>Listen med initialer er også et spørgsmål om jura. Efter artikel 9 i GDPR er oplysninger om en persons helbred særligt beskyttet, og i et venteværelse skal der ikke meget til for at regne ud, hvem M.K. er.</p>
+        </div>
+        <p class="src">Kilde: <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/?uri=CELEX:32016R0679">GDPR, forordning (EU) 2016/679</a>. Tjekket 25. december 2026.</p>
+      </div>
+      <p>Derudover har shipping sit eget tekniske ordforråd: migrations, versionering, rate limits og feature flags, som AI ofte ikke nævner, medmindre du spørger. Lav prototyper frit, men send selektivt ud. Og læg en plan for den dag, dit eget arbejde bliver taget ud af brug, så brugerne får besked i god tid og ved, hvad de skal bruge i stedet.</p>
+      <div class="prac" data-prac="l8" data-kind="sort">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q">Hvilket punkt i porten standser hvert af disse eksempler?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-1">
+          <p class="prac__label" id="pq-l8-1">Et prisværktøj giver en kunde 12% i rabat. Kunden spørger hvorfor, og ingen på holdet kan sige, hvor tallet kommer fra.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Forståelse</button><button type="button" class="prac__opt">Test</button><button type="button" class="prac__opt">Adgang</button><button type="button" class="prac__opt">Ansvar</button><button type="button" class="prac__opt">Feedback-sløjfe</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Holdet ved, hvad værktøjet burde gøre. Før det bliver sendt ud, skal nogen kunne forklare, hvad det gør.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-2">
+          <p class="prac__label" id="pq-l8-2">Chatten på en møbelbutiks hjemmeside præsenterer sig som "Louise fra kundeservice". Louise er en AI.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Forståelse</button><button type="button" class="prac__opt">Test</button><button type="button" class="prac__opt">Adgang</button><button type="button" class="prac__opt" data-right>Ansvar</button><button type="button" class="prac__opt">Feedback-sløjfe</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Kunden tror, at der sidder et menneske i den anden ende, så her betyder AI's rolle noget. Det er også et spørgsmål om jura: Efter artikel 50, stk. 1, i EU's AI-forordning skal et system, der er lavet til at tale direkte med mennesker, bygges, så de får at vide, at det er en AI, medmindre det er åbenlyst. Reglen har gældt siden 2. august 2026.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-3">
+          <p class="prac__label" id="pq-l8-3">En formular til bestilling af vinduespudsning sender bestillingerne videre som e-mail. Hvis e-mailene holdt op med at komme i morgen, ville ingen opdage det, før en kunde ringede.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Forståelse</button><button type="button" class="prac__opt">Test</button><button type="button" class="prac__opt">Adgang</button><button type="button" class="prac__opt">Ansvar</button><button type="button" class="prac__opt" data-right>Feedback-sløjfe</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Formularen kan være godt bygget og grundigt testet og alligevel holde op med at virke en dag. Aftal, hvem der holder øje med hvad, og hvor tit. En prøvebestilling hver mandag er en begyndelse.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-4">
+          <p class="prac__label" id="pq-l8-4">Man kan kun logge ind med en app, der kræver en nogenlunde ny telefon.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Forståelse</button><button type="button" class="prac__opt">Test</button><button type="button" class="prac__opt" data-right>Adgang</button><button type="button" class="prac__opt">Ansvar</button><button type="button" class="prac__opt">Feedback-sløjfe</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Nogen har regnet med, at alle har sådan en. Find ud af, hvem der ikke har en, og giv dem en anden vej ind, før du kalder noget sendt ud.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8-5">
+          <p class="prac__label" id="pq-l8-5">En lagerliste er prøvet af med ti varer og én person. Butikken har 4.000 varer og tre personer, der bruger listen på samme tid.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Forståelse</button><button type="button" class="prac__opt" data-right>Test</button><button type="button" class="prac__opt">Adgang</button><button type="button" class="prac__opt">Ansvar</button><button type="button" class="prac__opt">Feedback-sløjfe</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Ti varer og én person er det nemme forløb. Store mængder og flere personer på én gang er to af de blinde vinkler fra lektion 6.</p></div>
+        </div>
+        <p class="src">Kilde: <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/?uri=CELEX:32024R1689">AI-forordningen, forordning (EU) 2024/1689</a>. Tjekket 25. december 2026.</p>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Porten før deploy: forståelse, test, adgang, ansvar og feedback-sløjfe.</li>
-        <li>Lav prototyper frit, men send selektivt ud.</li>
+        <li>Skriv dit svar på hvert af de fem punkter ned, før du sender noget ud. Mangler der et svar, er du ikke igennem porten.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l9" data-lesson>
-      <span class="lesson__eyebrow">Lektion 09 · ~10 min</span>
+      <span class="lesson__eyebrow">Lektion 09 · ca. 2 min</span>
       <h2>Afslutning</h2>
-      <p>AI er stærkest midt i værktøjskassen. Uddeleger første udkast til implementering ud fra test, du selv har fastlagt først. Behold empati, dømmekraft og shipping i dine egne hænder. Og husk, at de 4D'er er dynamiske, ikke en rækkefølge: at bevæge sig frit mellem dem, mens du bygger, er sådan fluency ser ud i praksis.</p>
-      <div class="exercise"><span class="furniture">Den rigtige</span>
+      <p>AI er stærkest midt i værktøjskassen. Uddeleger første udkast til implementering ud fra test, du selv har fastlagt først. Behold empati, dømmekraft og shipping i dine egne hænder. De fire D'er har ingen fast rækkefølge: En test, der fejler, kan sende dig tilbage til Description, og en utilfreds bruger kan sende dig helt tilbage til Delegation.</p>
+      <div class="exercise"><span class="furniture">Den rigtige · ca. 45 min i dit eget AI-værktøj</span>
         <p>Vælg en opgave, der har ventet: en feature request, du har undgået, brugerfeedback, du ikke har sammenfattet, en specifikation, du ikke har skrevet, eller et hjørne af kodebasen, du er bange for at teste. Kør den gennem alle fire D'er i denne uge.</p>
       </div>
     </section>
@@ -346,68 +534,68 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 1</span>Hvilken form for Delegation siger kurset, at der typisk er gevinst ved?</legend>
-            <label class="opt"><input type="radio" name="q1"><span>At beslutte, om noget skal sendes ud</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>Implementeringskode som første udkast, kontrolleret mod test, du selv definerede først</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>At afgøre, hvad brugere faktisk har brug for</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>At vurdere problemmatch</span></label>
-            <p class="q-why">Implementering er AI's stærkeste evne. Brugerbehov, problemmatch og beslutninger om shipping er dømmekraft, og den bliver hos dig.</p>
+            <legend><span class="q-n">Spørgsmål 1 af 8</span>Sidst kunne du og boligforeningen ikke blive enige om, hvorvidt siden var færdig. Denne gang skal en AI skrive det første udkast til koden. Hvad gør du, før du beder den om det?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>Får foreningen til at godkende en tegning af hvert skærmbillede</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Aftaler en leveringsdato, og hvor mange runder rettelser der er med</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>Skriver fem ting, som en fremmed kan prøve og svare ja eller nej til</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Skriver til AI'en, at koden skal være komplet, testet og klar til brug</span></label>
+            <p class="q-why">De fem ting er accepttest: Nu mener du, foreningen og AI'en det samme med "færdig". En tegning er også nyttig, men den viser, hvordan siden ser ud, og siger intet om, hvad der skal ske, når nogen trykker på Send.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 2</span>Flowet virker, men brugerne kalder det forvirrende, og mange giver op halvvejs. Hvilken linse fanger det?</legend>
-            <label class="opt"><input type="radio" name="q2"><span>Funktionel integritet</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>Driftsklarhed</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>Oplevelseskvalitet</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>Versionsstyring</span></label>
-            <p class="q-why">Det byggede fungerer, og det løser det rigtige problem. Det, der svigter, er oplevelsen af at bruge det. Problemmatch ville være linsen, hvis produktet fra starten løste det forkerte problem.</p>
+            <legend><span class="q-n">Spørgsmål 2 af 8</span>Du har set ti personer bestille dagligvarer i din app. Ni af dem sagde, at den var fin, og fire af de ni sukkede, før de betalte. En AI kan hjælpe dig med de næste skridt. Hvilken del beholder du selv?</legend>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>At finde ud af, hvad sukkene handlede om</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>At sortere dine noter efter tema, når navne og private oplysninger er fjernet</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>At skrive det første udkast til en ny betalingsside</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>At samle ideer til, hvordan betalingen kan gøres kortere</span></label>
+            <p class="q-why">Der er en afstand mellem det, de sagde, og det, de mente, og det var kun dig, der var i rummet. Betalingssiden ligner den største opgave, men et første udkast til kode er det, AI er bedst til, når du har besluttet, hvordan korrekt ser ud.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 3</span>Description-kæden går:</legend>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>Brugerstemme → krav → teknisk specifikation → AI-instruktion</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Prompt → output → test → deploy</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Idé → kode → review → ship</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Specifikation → prompt → brugerstemme → krav</span></label>
-            <p class="q-why">Fire led, og udvikleren oversætter i hvert led. Prompt engineering er kun det sidste led.</p>
+            <legend><span class="q-n">Spørgsmål 3 af 8</span>En AI har bygget en lagerliste til en butik, der udlejer kostumer. Den består alle de accepttest, du har skrevet, og alle har fået vist, hvordan den virker. Efter to uger er personalet tilbage ved papir og blyant. Hvad ser du på først?</legend>
+            <label class="opt"><input type="radio" name="q3"><span>Testene: om der er nok af dem, og om de også dækker de sjældne tilfælde</span></label>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>Kravet: om det beskriver det, personalet laver i løbet af en dag</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Prompten: om AI'en har sprunget noget over, som du bad om</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Introduktionen: om personalet har brug for at få vist listen en gang til</span></label>
+            <p class="q-why">Koden gør det, testene beskriver, og dem, den er lavet til, vil ikke bruge den. Altså er det forkerte blevet beskrevet, tæt på toppen af kæden. Flere test er fristende, men test, der bygger på det samme krav, ville også blive bestået.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 4</span>Hvorfor skrive accepttest før kode?</legend>
-            <label class="opt"><input type="radio" name="q4"><span>Fordi test coverage-målinger betyder noget for ledelsen</span></label>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>De giver dig og AI'en en fælles, verificerbar definition af færdig</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>Fordi AI ikke kan skrive test bagefter</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>For bevidst at sænke tempoet i projektet</span></label>
-            <p class="q-why">"Under 30 sekunder uden en konto" er en fælles definition af færdig. "Nem at bruge" er ikke.</p>
+            <legend><span class="q-n">Spørgsmål 4 af 8</span>En købmandsbutik i en landsby vil have færre opkald om sine åbningstider. En AI bygger en app til butikken. Den virker, den er hurtig, og de 30, der har den, er glade for den. Telefonen ringer lige så tit som før. Hvilken linse viser, hvad der er galt?</legend>
+            <label class="opt"><input type="radio" name="q4"><span>Funktionel integritet</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Oplevelseskvalitet</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Driftsklarhed</span></label>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>Problemmatch</span></label>
+            <p class="q-why">Appen er godt lavet, men det er den forkerte løsning: Den, der vil vide, om butikken har åbent, griber telefonen og installerer ikke først en app. Oplevelseskvalitet er fristende, men de, der bruger appen, er tilfredse med den.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 5</span>AI's forudsigelige blinde vinkler i kode omfatter:</legend>
-            <label class="opt"><input type="radio" name="q5"><span>Variabelnavne og kommentarer</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>Samtidighed, sikkerhed og alt, der først går i stykker i stor skala</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Sløjfer og betingelser</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Stringformatering</span></label>
-            <p class="q-why">De tre problemklasser viser sig sjældent i en hurtig kørsel, og netop derfor kræver de bevidst granskning.</p>
+            <legend><span class="q-n">Spørgsmål 5 af 8</span>En AI har skrevet den kode, der sælger billetter til en udendørs koncert. Du har selv købt ti billetter uden en eneste fejl. Du har én time tilbage til at tjekke koden. Hvad bruger du den på?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>At købe ti billetter mere, denne gang i tre forskellige browsere</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>At købe den sidste billet fra to telefoner i samme øjeblik</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>At læse koden igennem for tydelige navne og gode kommentarer</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>At læse alle de tekster igennem, som kunden får at se</span></label>
+            <p class="q-why">Samtidighed, altså flere ting, der sker på én gang, er en af AI's forudsigelige blinde vinkler i kode, og én person alene støder næsten aldrig på det. Andre browsere er også et kig værd, men der er det stadig én kunde ad gangen.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 6</span>"En bestået test med en utilfreds bruger" betyder:</legend>
-            <label class="opt"><input type="radio" name="q6"><span>Brugeren har brug for oplæring</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Testrammeværket er i stykker</span></label>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>Du beskrev den forkerte intention: et led opstrøms i Description-kæden gik i stykker</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>AI'en ignorerede dine instruktioner</span></label>
-            <p class="q-why">Test er den mest præcise form for beskrivelse. Hvis de består, og brugeren er utilfreds, har beskrivelsen indkodet det forkerte.</p>
+            <legend><span class="q-n">Spørgsmål 6 af 8</span>Du vil have en AI til at bygge en kontaktformular, der også virker for folk, som ikke kan bruge en mus. Hvad giver den bedste chance for at få sådan en?</legend>
+            <label class="opt"><input type="radio" name="q6"><span>At bede om en formular, der følger god praksis for brugere uden mus</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>At køre et automatisk tjek af adgangen fra tastaturet og rette de fejl, det finder</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>At lade et andet AI-værktøj gå formularen igennem, som om det kun havde et tastatur</span></label>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>At bede om en formular, der virker fra tastaturet, og prøve Tab og Enter</span></label>
+            <p class="q-why">Du siger, hvad du har brug for, og så tjekker du, hvad du fik. Et automatisk tjek er en god hjælp, men det finder kun en del af fejlene: En formular kan bestå det og stadig føre dig gennem felterne i den forkerte rækkefølge.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 7</span>AI og tilgængelighed:</legend>
-            <label class="opt"><input type="radio" name="q7"><span>Moderne modeller laver tilgængelige grænseflader som standard</span></label>
-            <label class="opt"><input type="radio" name="q7" data-correct><span>Angiv tilgængelighed eksplicit, og gennemgå derefter det, du får tilbage</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Tilgængelighed er kun relevant for offentlige hjemmesider</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Skærmlæsere håndterer alt, hvad AI producerer</span></label>
-            <p class="q-why">AI rammer ikke tilgængelighed rigtigt som standard. Det skal være med i Description og i Discernment.</p>
+            <legend><span class="q-n">Spørgsmål 7 af 8</span>På en side om en fotokonkurrence står temaet, præmierne, fristen og reglerne i én lang tekst. En testperson siger: "Jeg ved ikke, hvor jeg skal kigge hen." Hvad skriver du til AI'en?</legend>
+            <label class="opt"><input type="radio" name="q7"><span>"Gør al teksten større, og sæt mere luft ind mellem linjerne."</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>"Gør hierarkiet bedre, så det bliver nemmere at finde rundt på siden."</span></label>
+            <label class="opt"><input type="radio" name="q7" data-correct><span>"Gør fristen til den største tekst, og saml resten i en liste under den."</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>"Giv hver af de fire dele sin egen farve, så det er nemt at skelne dem fra hinanden."</span></label>
+            <p class="q-why">Det afgør, hvad øjet skal falde på først, og AI'en kan udføre det, som det står. Større tekst er lige så konkret, men når alting vokser, er der ikke noget, der skiller sig ud. "Gør hierarkiet bedre" er testpersonens kritik med andre ord.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 8</span>Diligence-porten før deploy spørger til:</legend>
-            <label class="opt"><input type="radio" name="q8" data-correct><span>Forståelse, test, adgang, ansvar og feedback-sløjfen</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Kun om testene består</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Kun performance og omkostninger</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Om koden blev skrevet af AI eller mennesker</span></label>
-            <p class="q-why">Kan du forklare, hvad det gør, er edge cases testet, hvem udelukkes, er AI's rolle oplyst, og hvordan ved du, at det virker efter shipping.</p>
+            <legend><span class="q-n">Spørgsmål 8 af 8</span>En kollega viser dig en funktion, som en AI har skrevet: "Den sætter de ældste meldinger øverst." Du spørger, hvordan kollegaen ved det. "Fordi det er det, jeg bad om." Hvad mangler der, før den kan sendes ud?</legend>
+            <label class="opt"><input type="radio" name="q8" data-correct><span>At kollegaen har set, hvad koden gør med nogle meldinger</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>At kollegaen har bedt AI'en bekræfte, at funktionen er rigtig</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>At prompten er gemt sammen med koden, så andre kan finde den</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>At der står i en kommentar i koden, at en AI skrev første udkast</span></label>
+            <p class="q-why">Porten spørger, hvad koden gør, og indtil nu har du kun hørt, hvad den burde gøre. En bekræftelse fra AI'en er bare en tekst mere, og den kan sige ja til kode, der gør noget andet. Det er en god vane at gemme prompten, men den viser kun, hvad der blev bedt om.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Indsend svar</button>
@@ -449,7 +637,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Kreditering.</strong> Tilpasset fra AI Fluency-kursusmaterialet, der er udviklet i samarbejde med Anthropic og CodePath, CC BY-NC-SA 4.0. Denne tilpasning © 2026 AI Literacy Foundation, delt under samme licens.</p>
+      <p><strong>Kreditering.</strong> Tilpasset fra AI Fluency-kursusmaterialet, der er udviklet i samarbejde med Anthropic og CodePath, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.da" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. Denne tilpasning © 2026 AI Literacy Foundation, delt under samme licens. Vi har forkortet og omskrevet originalen og tilføjet eksempler, øvelser, testspørgsmål og en dansk udgave.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="../learn.html#editions">← Alle udgaver</a>
         <a class="lbtn lbtn--primary" href="teaching-ai-fluency.html">Trin 3: lær det videre →</a>
