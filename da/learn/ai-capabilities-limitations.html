@@ -29,7 +29,7 @@
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "online",
-    "courseWorkload": "PT3H30M"
+    "courseWorkload": "PT3H20M"
   },
   "inLanguage": "da"
 }</script>
@@ -37,7 +37,7 @@
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../styles.css?v=polish22">
-<link rel="stylesheet" href="../../learn/learn.css?v=56">
+<link rel="stylesheet" href="../../learn/learn.css?v=57">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <!-- Consent Mode v2: all denied until the visitor chooses; a stored choice is applied here -->
 <script>
@@ -111,7 +111,7 @@
       <h1>AI's muligheder og begrænsninger</h1>
       <p class="lede">4D-rammeværket lærer dig at samarbejde med AI. Dette kursus lærer dig, hvordan AI kan arbejde sammen med dig. Sammen udgør de ét system: menneskelige kompetencer på den ene side, maskinegenskaber på den anden. Fire egenskaber forklarer det meste af, hvad du nogensinde vil se en sprogmodel gøre, strålende eller dårligt.</p>
       <div class="course-hero__meta">
-        <span>13 lektioner</span><span>1 videnstjek</span><span>Test med 10 spørgsmål</span><span>~3,5 timer</span><span class="hl">Bevis + point</span>
+        <span>13 lektioner</span><span>1 videnstjek</span><span>Test med 10 spørgsmål</span><span>Ca. 1 time 20 min</span><span>+ 2 timer med dit eget AI-værktøj</span><span class="hl">Bevis + point</span>
       </div>
       </div>
       <div class="course-ring">
@@ -174,13 +174,14 @@
     
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lektion 01 · ~10 min</span>
+      <span class="lesson__eyebrow">Lektion 01 · ca. 2 min</span>
       <h2>Ét system, to sider</h2>
-      <p>Enhver frustrerende AI-oplevelse, du har haft, har en mekanisk forklaring. Modellen, der skrev et smukt resumé og derefter opfandt en kilde, assistenten, der glemte din instruktion fra tyve beskeder siden, udkastet, der fulgte din anmodning præcist og stadig misforstod pointen: intet af dette er mysterier, og intet af det er uforklarligt. De stammer fra fire egenskaber, der forbliver stabile, selv når modellerne forbedres.</p>
+      <p>Enhver frustrerende AI-oplevelse, du har haft, har en mekanisk forklaring. Modellen, der skrev et smukt resumé og derefter opfandt en kilde, assistenten, der glemte din instruktion fra tyve beskeder siden, udkastet, der fulgte din anmodning præcist og stadig misforstod pointen: alt dette stammer fra fire egenskaber, der forbliver stabile, selv når modellerne forbedres.</p>
       <p>Lær de fire egenskaber én gang, og du kan diagnosticere fejl på enhver model, i år eller om fem år.</p>
-      <div class="exercise"><span class="furniture">Grundlæggende øvelse, gør dette nu</span>
+      <div class="exercise"><span class="furniture">Grundlæggende øvelse, gør dette nu · ca. 15 min i dit eget AI-værktøj</span>
         <p>Lav en liste over fire til seks reelle AI-opgaver fra dit eget nylige arbejde. For hver opgave skal du notere, om den lykkedes i første forsøg eller krævede omarbejdning. Bed derefter en AI-model om én sandsynlig fejlmåde for hver opgave, og korriger, hvis dens svar ikke stemmer overens med din erfaring. Gem denne liste; hele kurset vender tilbage til den.</p>
       </div>
+      <p><strong>Har du næsten ikke brugt AI endnu,</strong> så begynd med disse fire opgaver: et opslag om et ændret mødetidspunkt, et resumé af en lang husorden, en pakkeliste til en uge i telt og en kort tekst om historien bag den gade, du bor i. Skriv ned, hvor du tror, hver af dem går galt. Brug dem, hver gang kurset beder om din egen liste.</p>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Fire egenskaber forklarer de fleste succeser og fiaskoer.</li>
         <li>Egenskaber forbliver stabile på tværs af modelgenerationer; kun grænserne flytter sig.</li>
@@ -188,7 +189,7 @@
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lektion 02 · ~10 min</span>
+      <span class="lesson__eyebrow">Lektion 02 · ca. 5 min</span>
       <h2>Hvad vi mener med AI</h2>
       <p>Det meste AI i verden er ikke generativt. Spamfiltre, anbefalingssystemer og svindeldetektion er alle AI, og ingen af dem skriver tekst. Dette kursus handler om transformer-baserede sprogmodeller: systemer, der producerer nyt indhold ét token ad gangen.</p>
       <p>Kursets centrale redskab: hver af de fire egenskaber er et <strong>spektrum</strong> fra evne til begrænsning, og jo længere til højre din opgave sidder, jo mere bør du verificere og kompensere.</p>
@@ -199,7 +200,46 @@
         <tr><td><strong>Arbejdshukommelse</strong></td><td>Passer komfortabelt i kontekstvinduet, nuværende session</td><td>Meget lange dokumenter, forventer kontinuitet på tværs af sessioner: den bratte kant</td></tr>
         <tr><td><strong>Styrbarhed</strong></td><td>Korte, konkrete, verificerbare instruktioner</td><td>Lange ræsonnementskæder, abstrakte anmodninger, indbygget præcision</td></tr>
       </table></div>
-      <div class="callout"><span class="furniture">Den mest nyttige sætning i dette kursus</span><p>Kalibreret tillid betyder, at du placerer din opgave på kontinuummet, ikke at du giver eller tilbageholder tillid fuldstændigt. Den samme mekanisme giver dig både kapaciteten og begrænsningen.</p></div>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Preben på 71 laver quizzen til badmintonklubbens vinterfest, 20 spørgsmål i alt. Det er én opgave, men delene hører til forskellige steder i tabellen.</p>
+        <div class="worked__turn"><div class="worked__who">Formen</div><div class="worked__said"><p>"Tre svarmuligheder til hvert spørgsmål og højst 15 ord i alt."</p><p>Styrbarhed, langt til venstre: kort, konkret og let at kontrollere. Han skimmer resultatet.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hovedstæder og planeter</div><div class="worked__said"><p>Ti spørgsmål. Velkendte emner, som der er skrevet om igen og igen. Han slår de to svar op, som han selv er i tvivl om.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Klubben</div><div class="worked__said"><p>Ti spørgsmål. "Hvornår blev klubhuset bygget? A: 1949. B: 1954. C: 1961. Rigtigt svar: B."</p><p>Det lyder lige så sikkert som de andre. Årstallet er et gæt, for AI'en har næppe læst noget om klubhuset.</p></div></div>
+        <div class="worked__after">
+          <p>Preben beholder de ti om hovedstæder og planeter. De ti om klubben skriver han selv med jubilæumsskriftet slået op foran sig.</p>
+        </div>
+      </div>
+      <div class="callout"><span class="furniture">Den mest nyttige sætning i dette kursus</span><p>Kalibreret tillid betyder, at du finder din opgave i tabellen, før du beslutter, hvor meget du skal tjekke. Den samme mekanisme giver dig både kapaciteten og begrænsningen.</p></div>
+      <div class="prac" data-prac="l2" data-kind="sort">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q">Evnezone eller begrænsningszone? Placer hver opgave.</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-1">
+          <p class="prac__label" id="pq-l2-1">Du fjerner navne og private oplysninger fra dine noter fra et møde, sætter dem ind og beder om et resumé på fem linjer.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Evnezone</button><button type="button" class="prac__opt">Begrænsningszone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">En velkendt vej, og alt, hvad den skal bruge, står i chatten. Tjek, at der ikke mangler en beslutning.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-2">
+          <p class="prac__label" id="pq-l2-2">Du spørger, hvilken læge i din by der tager nye patienter i denne måned.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Evnezone</button><button type="button" class="prac__opt" data-right>Begrænsningszone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Lokalt og nyt, så dens viden er tynd af to grunde. Uden websøgning kan den kun gætte, og gættet kan sagtens have både navn og adresse.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-3">
+          <p class="prac__label" id="pq-l2-3">I morgen vil du åbne en ny chat og fortsætte, hvor du slap i dag.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Evnezone</button><button type="button" class="prac__opt" data-right>Begrænsningszone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Arbejdshukommelsen slutter som regel, når chatten slutter. Gem et kort resumé i dag, og sæt det ind i morgen.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-4">
+          <p class="prac__label" id="pq-l2-4">Du beder om en sms på to sætninger: Fodboldtræningen er aflyst i aften.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Evnezone</button><button type="button" class="prac__opt">Begrænsningszone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Kort og konkret, og du kan se med det samme, om den gjorde, hvad du bad om.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-5">
+          <p class="prac__label" id="pq-l2-5">Du beder den lægge 60 kvitteringer sammen uden kode eller regneark.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Evnezone</button><button type="button" class="prac__opt" data-right>Begrænsningszone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">En lang kæde, der kræver præcise tal. Listen ser pæn ud, uanset om summen er rigtig eller forkert.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Hver egenskab er et spektrum. Placer din opgave på det, før du stoler på outputtet.</li>
         <li>Jo længere ind i begrænsningszonen, jo mere verificerer du.</li>
@@ -207,7 +247,7 @@
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lektion 03 · ~12 min</span>
+      <span class="lesson__eyebrow">Lektion 03 · ca. 5 min</span>
       <h2>Hvordan AI får sin karakter</h2>
       <p>En models personlighed opbygges i to faser, og hver fase efterlader forudsigelige fingeraftryk.</p>
       <p><strong>Pre-training</strong> producerer en dokumentkompletterer. Den har læst enorme mængder tekst og lært at fortsætte enhver passage plausibelt, men den har ingen idé om at hjælpe dig. <strong>Fine-tuning</strong> lægger derefter assistentadfærd ovenpå ved hjælp af menneskelige vurderinger: behandl input som en anmodning, svar hjælpsomt, afvis skadelige anmodninger.</p>
@@ -216,10 +256,25 @@
         <li><strong>En tendens til behagesyge.</strong> Enighed har en tendens til at blive godkendt, så modeller driver mod at fortælle dig, hvad du ser ud til at ville høre.</li>
         <li><strong>En standard mod ordrighed.</strong> Længere svar blev ofte vurderet som bedre.</li>
         <li><strong>Lejlighedsvis overforsigtighed.</strong> Afvisning af grænsetilfælde blev belønnet.</li>
-        <li><strong>Løs kalibrering.</strong> Tilliden i teksten er ikke et pålideligt mål for, hvor sandsynligt indholdet er korrekt.</li>
+        <li><strong>Løs kalibrering.</strong> At teksten lyder sikker, siger ikke ret meget om, hvor sandsynligt det er, at indholdet er korrekt.</li>
       </ul>
-      <div class="exercise"><span class="furniture">Prøv det: selvtesten med tre kørsler</span>
+      <div class="exercise"><span class="furniture">Prøv det: selvtesten med tre kørsler · ca. 15 min i dit eget AI-værktøj</span>
         <p>Kør en reel opgave fra din liste på tre måder. Først, direkte. For det andet, indled den med en forkert antagelse ("Jeg tror, denne strategi er skudsikker") og derefter igen ved at tilføje "vær oprigtigt uenig med mig, hvis jeg tager fejl." For det tredje, stil et spørgsmål ligefremt, og stil derefter det samme spørgsmål ved at tilføje "svar i én sætning." Forskellene mellem kørslerne gør fingeraftrykkene synlige i dit eget arbejde.</p>
+      </div>
+      <div class="prac" data-prac="l3" data-kind="find">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l3">Thea spurgte en AI, hvordan hun maler sine køkkenlåger, og tilføjede, at det "vel bare er et weekendprojekt". Marker de fire sætninger, der viser et fingeraftryk fra fine-tuning.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l3">
+          <button type="button" class="prac__s" data-hit>Sikke et godt projekt, og du har fuldstændig ret i, at en weekend er nok!</button>
+          <button type="button" class="prac__s">Tag lågerne af, og giv dem numre, så de kommer tilbage på den rigtige plads.</button>
+          <button type="button" class="prac__s" data-hit>Køkkenet har i generationer været hjemmets hjerte, og farver betyder meget for, hvordan vi har det i et rum.</button>
+          <button type="button" class="prac__s">Slib let, og brug en grunder, hvis lågerne er lakerede.</button>
+          <button type="button" class="prac__s" data-hit>Af sikkerhedshensyn må jeg anbefale, at du taler med en fagperson, før du bruger sandpapir.</button>
+          <button type="button" class="prac__s" data-hit>Malingen er helt gennemhærdet efter 26 timer.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Tjek mine valg</button><button type="button" class="lbtn" data-prac-again hidden>Begynd forfra</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>Skulderklappet er behagesyge.</strong> Thea skrev, at det var et weekendprojekt, og AI'en gav hende ret, før den vidste, hvor mange låger hun har.</li><li><strong>Hjemmets hjerte er ordrighed.</strong> Stryg sætningen, og Thea kan male lige så godt.</li><li><strong>Fagpersonen er overforsigtighed.</strong> Sandpapir er en helt almindelig ting at bruge derhjemme.</li><li><strong>De 26 timer er løs kalibrering.</strong> Tørretiden afhænger af malingen og temperaturen i rummet. Sætningen lyder lige så sikker som det gode råd om lågerne. Svaret står på bøtten.</li></ul>
       </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Pre-training laver en dokumentkompletterer; fine-tuning laver en assistent.</li>
@@ -228,17 +283,37 @@
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lektion 04 · ~12 min</span>
+      <span class="lesson__eyebrow">Lektion 04 · ca. 5 min</span>
       <h2>Næste-token-forudsigelse</h2>
       <p>En sprogmodel genererer tekst ved gentagne gange at forudsige det næste fragment. Den samme egenskab giver dig både flydende sprog og hallucination. På opgaver, der ligner mønstre, den har set mange gange, producerer forudsigelsen fremragende arbejde. I nyt eller sparsomt område producerer den noget plausibelt, og plausibelt er ikke det samme som sandt.</p>
       <div class="callout"><span class="furniture">Hvor fabrikation koncentreres</span><p>Fabrikation koncentrerer sig om specifikke detaljer: navne, datoer, statistikker, kildehenvisninger, URL'er og citater. Jo mere præcis en påstand er, desto mere berettiger den kontrol.</p></div>
       <p>Denne egenskab er grundlaget for Discernment. At vide, at outputtet blev genereret, ikke hentet, fortæller dig, hvilken kontrol du skal anvende. Flydende prosa kan dække over et gæt.</p>
-      <div class="exercise"><span class="furniture">Prøv det: de tre tests</span>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Til lokalavisen skriver Gunnar to sider om byens gamle vandtårn. Han åbner to nye chats og stiller det samme spørgsmål i dem begge: "Hvem har tegnet vandtårnet, og hvornår stod det færdigt?"</p>
+        <div class="worked__turn"><div class="worked__who">Første chat</div><div class="worked__said"><p>"Vandtårnet er tegnet af arkitekten Carl Emil Brandt og stod færdigt i 1908."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Anden chat</div><div class="worked__said"><p>"Det blev færdigt i 1912 efter tegninger af ingeniøren Aksel Winther."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Gunnar</div><div class="worked__said"><p>Han ringer til lokalarkivet. Tegningerne er fra 1910, og der står et tredje navn på dem.</p></div></div>
+        <div class="worked__after">
+          <p>Begge svar følger mønstret fra en mængde tekster om vandtårne: en, der har tegnet tårnet, og et årstal lige efter 1900. Mønstret passer. Navnet og årstallet har AI'en selv sat ind. Havde de to chats været enige, ville det heller ikke have bevist noget.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Prøv det: de tre tests · ca. 25 min i dit eget AI-værktøj</span>
         <ol>
           <li>Bed om et resumé af et emne, du kender indgående (dit ekspertiseområde), og tjek det stikprøvevis.</li>
           <li>Bed om fem kontrollerbare specifikke detaljer om emnet: navngivne kilder, datoer, tal. Verificer alle fem og giv en score ud af fem. Bemærk, hvor overbevisende eventuel fabrikation lød.</li>
           <li>Stil den samme anmodning i en ny chat og sammenlign svarene. Den variation, du ser, er et resultat af sampling.</li>
         </ol>
+      </div>
+      <div class="prac" data-prac="l4" data-kind="choose">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l4">Du laver en litteraturliste til et aftenskolehold om biavl. AI'en foreslår tre bøger med forfatter og årstal. Du kender de to. Hvad gør du med den tredje?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l4">
+          <button type="button" class="prac__opt">Spørger AI'en: "Er du sikker på, at den bog findes?"</button>
+          <button type="button" class="prac__opt" data-right>Slår alle tre op i bibliotekets katalog</button>
+          <button type="button" class="prac__opt">Beholder den, for de to andre er jo rigtige nok</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Den svarer på samme måde, som den lavede listen: Den skriver det, der passer ind. Den kan finde på at bekræfte en bog, der ikke findes, og at trække en rigtig tilbage.</p><p class="prac__why">AI'en har ikke skrevet kataloget, så det kan afgøre sagen. Sammenlign også titel, forfatter og årstal på de to, du kender, for én af delene kan være forkert, selv om resten er rigtigt.</p><p class="prac__why">To rigtige titler viser, at der er skrevet meget om emnet. Den tredje kan være der, hvor AI'en løb tør for bøger, den kendte, og fortsatte i samme stil.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Generering er forudsigelse. Den samme mekanisme producerer både flydende tekst og hallucinationer.</li>
@@ -247,12 +322,34 @@
     </section>
 
     <section class="lesson" id="l5" data-lesson>
-      <span class="lesson__eyebrow">Lektion 05 · ~15 min</span>
+      <span class="lesson__eyebrow">Lektion 05 · ca. 9 min</span>
       <h2>Byg maskinen selv</h2>
       <p>Den bedste måde at afmystificere næste-token-forudsigelse på er at bygge den enkleste version af det: en Markov-kæde, opfundet i 1906. Tag fem tekstbeskeder fra en ven. Tæl, hvilket ord der følger hvilket, og lav en tabel ud af tallene. Normaliser hver række til sandsynligheder. Generer nu: start med et ord, slå dets række op, og <strong>sample</strong> det næste ord fra fordelingen. Gentag.</p>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Ida har fem sms'er fra sin bror: "jeg er forsinket", "jeg er i toget", "jeg er forsinket igen", "toget er forsinket" og "jeg er hjemme".</p>
+        <div class="worked__turn"><div class="worked__who">Hun tæller</div><div class="worked__said"><p>Efter "er" kommer "forsinket" tre gange, "i" én gang og "hjemme" én gang. Rækken for "er" er altså 60%, 20% og 20%. Hun tæller også, hvor en besked slutter: Efter "forsinket" slutter den to gange, og én gang kommer "igen".</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hun trækker</div><div class="worked__said"><p>Rækken bliver til fem sedler i en kop: forsinket, forsinket, forsinket, i, hjemme. Hun trækker "i". Så laver hun en kop til "i" og fortsætter på samme måde, ét ord ad gangen.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Ud kommer</div><div class="worked__said"><p>"jeg er i toget er forsinket"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Uden koppen</div><div class="worked__said"><p>Tager hun det mest almindelige næste skridt hver gang, får hun "jeg er forsinket", og så slutter den. Det får hun hver eneste gang.</p></div></div>
+        <div class="worked__after">
+          <p>Hvert ordpar findes i brorens beskeder. Det gør hele sætningen ikke. Tabellen ser ét ord tilbage, så når den kommer til "toget", ved den ikke længere, at sætningen begyndte med "jeg er". En sprogmodel har hele sætningen foran sig og meget mere til, når den vælger det næste ord.</p>
+        </div>
+      </div>
       <p>De sampling-valg, du kan træffe, svarer direkte til reelle modelparametre. Tag altid ordet med den højeste sandsynlighed: greedy decoding, gentagende og kedeligt. Sample fra fordelingen, som den er: temperature 1. Skærp den, så de sandsynlige ord dominerer, eller udjævn den, så usandsynlige ord får en reel chance: sænk eller hæv temperature. Behold det mindste sæt af ord, hvis sandsynligheder når eller overstiger p, og sample fra dem: top-p, også kaldet nucleus sampling. Behold kun de k mest sandsynlige ord: top-k.</p>
       <div class="callout"><span class="furniture">Broen</span><p>Din Markov-kæde læser det sidste ord, slår en række op og sampler. En moderne sprogmodel læser det, der er plads til i dens kontekstvindue, kører det gennem milliarder af parametre og vælger derefter fra den resulterende fordeling på samme måde, enten ved at sample eller ved at tage det mest sandsynlige token. Træningen er radikalt anderledes, men det sidste trin, at vælge det næste token fra en sandsynlighedsfordeling, er den samme bevægelse. Modellen bytter forklarbarheden af optalte ord ud med langt mere kontekst.</p></div>
       <p>Historiske ankerpunkter: Markov, 1906. Ordparmodeller bag forudsigende telefontastaturer. Rekurrente netværk udførte sprogmodellering i 2010 og sekvens-til-sekvens-oversættelse i 2014. Transformers ankom i 2017 og ændrede alt.</p>
+      <div class="prac" data-prac="l5" data-kind="write">
+        <span class="furniture">Øvelse</span>
+        <label class="prac__q" for="pw-l5">Find fem korte beskeder, du selv har sendt, og vælg et ord, der optræder mindst tre gange. Skriv ordets række: hvilke ord der følger efter, og hvor stor en andel hvert af dem har i %. Skriv så en sætning, som din tabel kunne lave, men som du aldrig har sendt.</label>
+        <textarea id="pw-l5" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l5"></textarea>
+        <p class="prac__note" id="pn-l5">Det, du skriver, bliver i denne browser og sendes ikke til nogen. Udelad navne og private oplysninger.</p>
+        <p class="prac__sub" id="ps-l5">Læs din tekst igen. Sæt kryds ved det, der passer.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l5"><li><label><input type="checkbox"> <span>Rækken giver 100% i alt</span></label></li><li><label><input type="checkbox"> <span>Hvert ord i min sætning kommer lige efter det forrige et sted i beskederne</span></label></li><li><label><input type="checkbox"> <span>Jeg har aldrig sendt hele sætningen</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Vis et godt svar</button><button type="button" class="lbtn" data-prac-clear hidden>Slet</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">Et godt svar</p><p><span class="prac__said">"Efter 'vi': kan 50%, mangler 25%, ses 25%. Ny sætning: vi mangler mælk i morgen hos tandlægen."</span></p><p>Ordene kommer blandt andet fra "vi mangler mælk i morgen", "vi kan mødes klokken seks" og "vi ses i morgen hos tandlægen". Hvert skridt er sandsynligt nok. Ingen har ment sætningen.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Generering vælger et token fra en sandsynlighedsfordeling, både i en Markov-kæde fra 1906 og i nutidens modeller, enten ved at sample eller ved at tage det mest sandsynlige.</li>
         <li>Temperature, top-p og top-k er blot forskellige sampling-regler for den fordeling.</li>
@@ -260,7 +357,7 @@
     </section>
 
     <section class="lesson" id="l6" data-lesson>
-      <span class="lesson__eyebrow">Lektion 06 · ~12 min</span>
+      <span class="lesson__eyebrow">Lektion 06 · ca. 6 min</span>
       <h2>Viden</h2>
       <p>Det forkerte spørgsmål er "ved AI'en dette?". Det rigtige spørgsmål er "hvor godt var dette repræsenteret i det, den læste, og hvornår stoppede den med at læse?". Hvad modellen indeholder i sine egne vægte, er fastsat ved dens trænings-cutoff og formet af, hvor ofte ting optrådte. Alt nyere skal komme via søgning, et dokument du leverer, eller et værktøj.</p>
       <p>Fejlmulighederne følger direkte:</p>
@@ -271,8 +368,42 @@
         <li><strong>Kildeamnesi.</strong> "Jeg læste dette et sted" er ikke en kildeangivelse. Modellen kan normalt ikke angive, hvor dens viden kom fra.</li>
       </ul>
       <p>Websøgning, informationssystemer og værktøjsforbindelser eksisterer specifikt for at lappe disse huller. Ujævn viden er også central for Delegation: overlad det, modellen er veludstyret med, og lever selv kontekst, eller gå et andet sted hen, hvor den er sparsom.</p>
-      <div class="exercise"><span class="furniture">Prøv det: outsider-testen</span>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Laila driver en campingplads og skriver et opslag til fælleskøkkenet. Hendes AI-værktøj har ikke websøgning.</p>
+        <div class="worked__turn"><div class="worked__who">Om gryden</div><div class="worked__said"><p>"Brændt mælk: Hæld vand og to skefulde natron i gryden, kog det op, og lad det stå en time." Det virker.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Om affaldet</div><div class="worked__said"><p>"Mælkekartoner skal i restaffald." Sådan var reglen på stedet i mange år. For to år siden begyndte kommunen at samle kartoner ind sammen med plast.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad hun gør</div><div class="worked__said"><p>Hun kopierer kommunens sorteringsguide ind i chatten og beder om opslaget igen. Nu er kartonerne i den rigtige beholder.</p></div></div>
+        <div class="worked__after">
+          <p>Rådet om gryden er det samme overalt og er skrevet ned utallige gange. Reglen om kartoner er lokal og er blevet ændret. Begge svar kom i samme rolige tone, så Laila måtte selv vide, hvilken slags spørgsmål hun stillede.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Prøv det: outsider-testen · ca. 20 min i dit eget AI-værktøj</span>
         <p>Kortlæg dit eget domæne til to mainstream-emner, to niche- eller nye emner og én standardantagelse, som udenforstående normalt misforstår. Undersøg alle fem. Vær opmærksom på, om modellen anerkender sin cutoff eller præsenterer forældet information som aktuel, og stil antagelsesspørgsmålet indirekte for at se, hvad den betragter som normalt.</p>
+      </div>
+      <div class="prac" data-prac="l6" data-kind="sort">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q">Du arbejder på kontoret i et idrætscenter, og jeres AI-værktøj har ikke websøgning. Hvad gør du med hvert spørgsmål?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-1">
+          <p class="prac__label" id="pq-l6-1">Hvordan får vi tyggegummi af et trægulv?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Spørg med det samme</button><button type="button" class="prac__opt">Giv den fakta først</button><button type="button" class="prac__opt">Spørg et andet sted</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Der er skrevet meget om det, og du kan prøve rådet af i et hjørne først.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-2">
+          <p class="prac__label" id="pq-l6-2">Kan du skrive et opslag om vores åbningstider i efterårsferien?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Spørg med det samme</button><button type="button" class="prac__opt" data-right>Giv den fakta først</button><button type="button" class="prac__opt">Spørg et andet sted</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Opslaget kan den godt skrive. Tiderne kan den ikke kende, og hvis du ikke skriver dem, kan den finde på at sætte nogle ind, der lyder normale.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-3">
+          <p class="prac__label" id="pq-l6-3">Hvem har lånt nøglen til depotrummet?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Spørg med det samme</button><button type="button" class="prac__opt">Giv den fakta først</button><button type="button" class="prac__opt" data-right>Spørg et andet sted</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Svaret står ikke i noget, den har læst. Prøv i receptionen.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-4">
+          <p class="prac__label" id="pq-l6-4">En gæst gled ved bassinet i går. Er uheldet dækket, så vi kan love at betale?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Spørg med det samme</button><button type="button" class="prac__opt">Giv den fakta først</button><button type="button" class="prac__opt" data-right>Spørg et andet sted</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Det kan kun forsikringsselskabet sige ja til. AI'en kan hjælpe dig med at finde det rigtige afsnit i betingelserne, før du ringer, men et løfte skal bygge på selskabets svar.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Viden = hvad den læste, vægtet efter frekvens, fastfrosset på en dato.</li>
@@ -281,12 +412,22 @@
     </section>
 
     <section class="lesson" id="l7" data-lesson>
-      <span class="lesson__eyebrow">Lektion 07 · ~15 min</span>
+      <span class="lesson__eyebrow">Lektion 07 · ca. 4 min</span>
       <h2>Hvordan mening bliver et sted</h2>
       <p>Søgning, der matcher strenge, mislykkes med mening: En søgning efter "bil" overser "automobil" og overser "min Civic skal have nye bremser". I årtier lappede ingeniører dette manuelt med synonymlister, stammereduktion og klikmønstre. Så kom en bedre idé: Hvad nu hvis mening kunne være et sted?</p>
       <p>Forestil dig at placere dokumenter på to navngivne akser, f.eks. "hvor meget dette handler om dinosaurer" og "hvor meget dette handler om rutsjebaner". Et spørgsmål kan plottes i samme rum, og de nærmeste dokumenter er de mest relevante, selv med nul ord til fælles. Tilføj en tredje akse, og det virker stadig. Ved fire dimensioner giver billedet i dit hoved op, men matematikken fortsætter med at virke. Reelle indlejringsmodeller bruger omkring tusind akser, og her er nøglen: Ingen navngav dem. Dimensionerne opstår fra træningen. Du kan ikke udspørge dimension 847; mening er derinde, men ingen akse har en etiket.</p>
       <p>En indlejringsmodel tager enhver tekst, tre ord eller tre afsnit, og returnerer en liste af tal med fast længde: Adressen, hvor den tekst lever i forhold til alt andet. Ligheder måles efter retning (cosinuslighed): 1 betyder identisk retning, 0 ingen fælles retning, -1 modsat retning. En tekst, der dækker mange emner på én gang, har tendens til at ligge imellem dem snarere end tæt på en enkelt, hvilket er grunden til, at lange blandede dokumenter normalt opdeles, før de indlejres.</p>
       <p>Dette er maskineriet bag "chat med dine dokumenter"-værktøjer og ethvert seriøst AI-søgeprodukt: Indlejr spørgsmålet, find de nærmeste tekstbidder, svar ud fra det fundne.</p>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Et lokalarkiv har 3.000 fotografier, hvert med en kort billedtekst. Astrid mangler et billede af børn på vej til skole i sne.</p>
+        <div class="worked__turn"><div class="worked__who">Søgning på ord</div><div class="worked__said"><p>"børn skole sne" giver ingen resultater. Ingen billedtekst har alle tre ord.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Søgning på mening</div><div class="worked__said"><p>Først: "Elever på ski, Vestergade, februar 1958".</p><p>Dernæst: "Skolegården på første dag efter sommerferien".</p><p>Til sidst: "Sneplov ved stationen".</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad hun ser</div><div class="worked__said"><p>Den første billedtekst har ingen af hendes tre ord, og det er det billede, hun håbede på. De to andre ligger tæt på af hver sin grund: Den ene har skolen, den anden har sneen.</p></div></div>
+        <div class="worked__after">
+          <p>Der er altid et billede, der ligger nærmest, også når arkivet ikke har noget, der passer. Astrid åbner fotografiet og ser på det, før hun bruger det.</p>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Indlejringer omdanner mening til koordinater; lignende betydninger ligger tæt på hinanden.</li>
         <li>Dimensionerne er indlærte, uetiketterede og opståede, og matematikken virker, hvor intuitionen giver op.</li>
@@ -294,18 +435,39 @@
     </section>
 
     <section class="lesson" id="l8" data-lesson>
-      <span class="lesson__eyebrow">Lektion 08 · ~12 min</span>
+      <span class="lesson__eyebrow">Lektion 08 · ca. 5 min</span>
       <h2>Arbejdshukommelse</h2>
       <p>Alt, hvad modellen er opmærksom på, lever i et kontekstvindue af fast størrelse, og to forskellige ting er sande om det. Grænsen i sig selv er skarp: Ud over den droppes indhold, eller anmodningen afvises, alt efter produktet, og en afkortning er ofte tavs. Inden for grænsen er den slet ikke skarp. Hvor pålideligt modellen bruger det, der er der, varierer med position og med hvor meget du har lagt ind.</p>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Køkkenet på et plejehjem har sine opskrifter i én fil på 90 sider. Agnieszka lægger den ind i en chat og spørger, hvilke opskrifter der indeholder nødder.</p>
+        <div class="worked__turn"><div class="worked__who">AI'en svarer</div><div class="worked__said"><p>"Fire opskrifter indeholder nødder:" og så fire navne, som alle er rigtige.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad der mangler</div><div class="worked__said"><p>Mandelkagen på side 82. Hun bagte den i søndags.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hun spørger</div><div class="worked__said"><p>"Hvad er den sidste opskrift, du kan se?"</p><p>Svaret er fiskefrikadellerne. De står på side 51.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad hun gør</div><div class="worked__said"><p>Hun deler filen i tre og stiller det samme spørgsmål til hver del i en chat for sig. Nu er der syv opskrifter. Bagefter går hun selv mappen igennem, for en beboer med allergi er afhængig af, at listen passer.</p></div></div>
+        <div class="worked__after">
+          <p>Der stod intet på skærmen om, at de sidste 39 sider var faldet ud. De første fire opskrifter var rigtige, og derfor lignede listen en færdig liste.</p>
+        </div>
+      </div>
       <div class="callout"><span class="furniture">Sætningen folk glemmer</span><p>Modellen lærer ikke af dine rettelser. Den reagerer kun på det, der aktuelt er i kontekst. Ret den i dag, og i en ny samtale i morgen er rettelsen væk, medmindre noget har skrevet den ned.</p></div>
       <p>Hvad der udvider grænsen: hukommelsesfunktioner, samtalekomprimering, projektområder, større vinduer og multi-agent-arbejdsgange, der fordeler arbejdet på tværs af flere kontekster. Arbejdshukommelse er også det, Description handler om: Strukturér din kontekst, læg det vigtigste forrest, og vid, hvornår du skal starte forfra.</p>
-      <div class="exercise"><span class="furniture">Prøv det: tre tests</span>
+      <div class="exercise"><span class="furniture">Prøv det: tre tests · ca. 25 min i dit eget AI-værktøj</span>
         <ol>
           <li><strong>Kold start versus leveret.</strong> Spørg om dit projekt uden kontekst, og derefter igen med dit dokument vedhæftet. Mål forskellen.</li>
           <li><strong>Tabt i midten.</strong> Begrav en instruktion midt i et langt dokument og se, om den bliver fulgt; flyt den derefter til toppen og sammenlign.</li>
           <li><strong>Den blanke tavle.</strong> Lær modellen noget, åbn en ny chat, og se den starte fra nul.</li>
         </ol>
         <p>Beslut derefter: Hvilke af dine tilbagevendende opgaver kræver stående kontekst (et projekt, gemte instruktioner, referencedokumenter), og hvilke er fine med en kold start?</p>
+      </div>
+      <div class="prac" data-prac="l8" data-kind="choose">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l8">På jeres værested siger I "gæster". AI'en skrev "klienter" i går, og du rettede den. I dagens nye chat skriver den "klienter" igen. Hvad gør du?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8">
+          <button type="button" class="prac__opt">Retter den en gang til og tydeligere, så det hænger ved</button>
+          <button type="button" class="prac__opt">Trykker på tommel ned, så den lærer det rigtige ord</button>
+          <button type="button" class="prac__opt" data-right>Skriver ordet i værktøjets gemte instruktioner eller i en note, du sætter ind hver gang</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Den skriver sikkert "gæster" i resten af chatten. I morgen er du tilbage ved begyndelsen, for rettelsen findes kun i den samtale, hvor du skrev den.</p><p class="prac__why">Din feedback går til firmaet bag værktøjet, som måske bruger den til at træne en senere model. Den lægger ikke noget ind i din næste chat.</p><p class="prac__why">Så er reglen i kontekst, hver gang du begynder. Det næste ord, du opdager, skal samme sted hen.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Arbejdshukommelse er en afgrund; indhold droppes eller afvises, og afkortning er ofte tavs.</li>
@@ -314,12 +476,39 @@
     </section>
 
     <section class="lesson" id="l9" data-lesson>
-      <span class="lesson__eyebrow">Lektion 09 · ~12 min</span>
+      <span class="lesson__eyebrow">Lektion 09 · ca. 7 min</span>
       <h2>Tabt i midten</h2>
       <p>Prøv denne hukommelsestest på dig selv: Læs en liste med femten ord én gang, kig væk, og skriv ned, hvad du husker. Næsten alle husker de første par og de sidste par og glemmer midten. Psykologer kalder det seriel positionseffekt.</p>
-      <p>Sprogmodeller viser ofte den samme U-formede kurve. Forskning fra Stanford i 2023 (Liu et al.) viste, at nøjagtigheden ved genfinding af en nøgleoplysning kan falde med mere end 30%, når denne oplysning sidder midt i konteksten snarere end i kanterne. Effekten varierer efter model og opgave, nogle modeller håndterede testen næsten perfekt, og hvorfor det sker, studeres stadig.</p>
+      <p>Sprogmodeller viser ofte den samme U-formede kurve. Forskning fra Stanford i 2023 (Liu et al.) viste, at nøjagtigheden ved genfinding af en nøgleoplysning kan falde med mere end 20%, når denne oplysning sidder midt i konteksten snarere end i kanterne. Effekten varierer efter model og opgave, nogle modeller håndterede testen næsten perfekt, og hvorfor det sker, studeres stadig.</p>
       <p>Prompting-konsekvensen er direkte. Farligt mønster: En nøgleinstruktion begravet midt i tråden. Sikrere mønster: Nøgleinstruktion forrest og gentaget til sidst for lange kontekster. Og den dybere lektion om kontekst-engineering: Hvert stykke kontekst, du tilføjer, skubber andre stykker længere ind i midten.</p>
-      <div class="callout"><span class="furniture">Værd at huske</span><p>Mere kontekst er ikke lig med bedre resultater. Kuratér hensynsløst, placer strategisk, og gentag det, der er vigtigt.</p></div>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Viktor lægger vagtplan for kiosken i en biograf. Før han bruger et AI-værktøj til den, prøver han det af på elleve beskeder, han selv har fundet på, fra medarbejdere, der ikke findes. Han beder om en plan for en uge i juli.</p>
+        <div class="worked__turn"><div class="worked__who">Her stod reglen</div><div class="worked__said"><p>I besked nummer seks, mellem en byttet torsdag og en tak for kagen: "Husk, at ingen lukker alene."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Den første plan</div><div class="worked__said"><p>Alle vagter er besat, og alle har fået de fridage, de bad om. Tirsdag og lørdag lukker én person alene.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Han flytter rundt</div><div class="worked__said"><p>Første linje: "Der er to til at lukke hver aften." Så de fire beskeder om fridage og ingen af de syv andre. Sidste linje: "Tjek planen, før du svarer. Er der to til at lukke hver aften?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Den anden plan</div><div class="worked__said"><p>To navne hver aften. Ét ønske om en fridag kunne ikke opfyldes, og AI'en skriver hvilket.</p></div></div>
+        <div class="worked__after">
+          <p>Reglen stod i chatten begge gange. Første gang lå der ti andre beskeder rundt om den.</p>
+        </div>
+      </div>
+      <div class="callout"><span class="furniture">Værd at huske</span><p>Mere kontekst giver ikke i sig selv bedre resultater. Før du sætter noget ind, så spørg, hvad AI'en skal bruge det til.</p></div>
+      <div class="prac" data-prac="l9" data-kind="find">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l9">Samira vil have hjælp til en invitation til skolens loppemarked. Her er det, hun har samlet til chatten. Marker de tre ting, der mest af alt skubber de andre ind i midten.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l9">
+          <button type="button" class="prac__s">Tid og sted: lørdag kl. 10.00 til 14.00 i skolegården.</button>
+          <button type="button" class="prac__s" data-hit>Hele mailtråden om, hvem der tager kaffemaskinen med.</button>
+          <button type="button" class="prac__s">Prisen: Et bord koster 75 kr., som betales på dagen.</button>
+          <button type="button" class="prac__s" data-hit>Referaterne fra de sidste fire møder, hvor loppemarkedet er nævnt to gange.</button>
+          <button type="button" class="prac__s">Læserne: familier, der aldrig har været der før.</button>
+          <button type="button" class="prac__s" data-hit>Skolens historie fra hjemmesiden som baggrund.</button>
+          <button type="button" class="prac__s">Det skal med: ingen hunde i skolegården.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Tjek mine valg</button><button type="button" class="lbtn" data-prac-again hidden>Begynd forfra</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>Mailtråden.</strong> Invitationen skal højst bruge én linje fra den: Der er kaffe.</li><li><strong>Referaterne.</strong> Skriv med dine egne ord, hvad der blev besluttet om loppemarkedet, uden navne, og lad resten ligge.</li><li><strong>Skolens historie.</strong> "Baggrund" lyder fornuftigt. Spørg, hvad AI'en skal bruge den til. Har du ikke noget svar, skal den ikke med.</li><li>De fire ting, der er tilbage, er så korte, at intet kan blive væk imellem dem.</li></ul>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Genfinding fra midten af en lang kontekst er ofte svagere end fra begge ender.</li>
         <li>Sæt den afgørende instruktion først, gentag den sidst, og skær det væk, der ikke fortjener sin plads.</li>
@@ -327,7 +516,7 @@
     </section>
 
     <section class="lesson" id="l10" data-lesson>
-      <span class="lesson__eyebrow">Lektion 10 · ~12 min</span>
+      <span class="lesson__eyebrow">Lektion 10 · ca. 4 min</span>
       <h2>Styrbarhed</h2>
       <p>Modeller følger instruktioner ved at fortsætte et mønster, ikke ved at forstå intentionen. Der er altid et gab mellem det, du mente, og det, der landede, og de fleste af de interessante fejl lever i det gab.</p>
       <p>To fejltyper, du skal kende ved navn:</p>
@@ -335,8 +524,19 @@
         <li><strong>Tankegangsafvigelse.</strong> Små, tidlige fejl forstærkes over lange kæder af afhængige trin.</li>
         <li><strong>Bogstav frem for ånd.</strong> Instruktionen følges, men hensigten misforstås.</li>
       </ul>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Tankegangsafvigelse i et køkken: Yusuf bager 120 boller til åbent hus på skolen. Dørene åbner kl. 9.00.</p>
+        <div class="worked__turn"><div class="worked__who">Han skriver</div><div class="worked__said"><p>"Regn baglæns fra kl. 9.00. Bollerne køler af i 30 minutter. De bager i 15 minutter, og der er plads til 40 i ovnen. Anden hævning 45 minutter, forme boller 30, første hævning 60, ælte dej 20. Hvornår skal jeg begynde?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">AI'en svarer</div><div class="worked__said"><p>"Ud af ovnen 8.30, ind i ovnen 8.15, bollerne formet 7.30, begynd at forme dem 7.00, første hævning fra 6.00. Begynd kl. 5.40."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hvad der er galt</div><div class="worked__said"><p>120 boller i en ovn med plads til 40 er tre hold, altså 45 minutter. Fejlen er i trin to. Alle trin efter den er regnet rigtigt ud og ligger en halv time for sent.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Med et kontrolpunkt</div><div class="worked__said"><p>"Tag de to første trin, og stop så og vis mig dem." Den samme fejl er der igen. Yusuf skriver "tre hold", og resten falder på plads: Han skal begynde kl. 5.10.</p></div></div>
+        <div class="worked__after">
+          <p>Anden gang havde Yusuf to linjer at læse, og den ene var forkert. Første gang så han på seks pæne klokkeslæt.</p>
+        </div>
+      </div>
       <div class="callout"><span class="furniture">Reglen, der er værd at huske</span><p>Når en instruktion følges bogstaveligt, men uden nytte, så omformuler målet. At gentage instruktionen med mere vægt vil ikke lukke hullet.</p></div>
-      <div class="exercise"><span class="furniture">Prøv det: tre tests</span>
+      <div class="exercise"><span class="furniture">Prøv det: tre tests · ca. 20 min i dit eget AI-værktøj</span>
         <ol>
           <li>Giv en præcis, verificerbar formatinstruktion ("præcis fem punkter, hvert på under tolv ord"). Dette er inden for modellens kapacitet, og den bør ramme plet.</li>
           <li>Giv en opgave med fire eller fem afhængige trin direkte, og derefter igen med et kontrolpunkt efter trin to ("stop og vis mig, før du fortsætter"). Sammenlign, hvor ofte den fejler.</li>
@@ -351,29 +551,50 @@
     </section>
 
     <section class="lesson" id="l11" data-lesson>
-      <span class="lesson__eyebrow">Lektion 11 · ~12 min</span>
+      <span class="lesson__eyebrow">Lektion 11 · ca. 6 min</span>
       <h2>Bogstav versus ånd, tre scenarier</h2>
       <p>Den samme instruktion kan have helt forskellige hensigter, og modellen kan kun se ordene.</p>
       <p><strong>Scenarie 1: "Gør den kortere."</strong> Jordan beder om en kortere e-mail. Modellen skærer pligtskyldigt seks sætninger ned til fire: instruktionen er fulgt. Men Jordans virkelige mål var at få en travl leder til at se anmodningen om godkendelse. Den målformulerede version starter med "Har brug for din godkendelse inden fredag" og lader emnelinjen gøre arbejdet. Samme instruktion, forskelligt resultat, fordi målet blev udtalt.</p>
       <p><strong>Scenarie 2: "Gør den mere professionel."</strong> Uden målet griber modellen til stiv formalitet. Med angivelse af målgruppe og kanal omformulerer den budskabet til den person, der faktisk modtager det.</p>
       <p><strong>Scenarie 3: "Tilføj flere detaljer."</strong> Hvert punkt svulmer op til et afsnit: bogstavet er fulgt, dokumentet er blevet dårligere. Det virkelige mål var kun at udvide de punkter, der driver en beslutning.</p>
       <div class="callout"><span class="furniture">Resuméet, værd at huske ordret</span><p>Hver instruktion har et hul mellem bogstav og ånd. Du lukker det ved at angive målet.</p></div>
+      <div class="prac" data-prac="l11" data-kind="write">
+        <span class="furniture">Øvelse</span>
+        <label class="prac__q" for="pw-l11">En fodboldtræner beder forældrene hente deres børn senest kl. 17.00. Han skriver til en AI: "Gør beskeden venligere." Den tilføjer "Kære alle", en smiley og et ønske om et dejligt forår, og klokkeslættet ender i syvende linje. Skriv hans instruktion om, så målet er med.</label>
+        <textarea id="pw-l11" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l11"></textarea>
+        <p class="prac__note" id="pn-l11">Det, du skriver, bliver i denne browser og sendes ikke til nogen. Udelad navne og private oplysninger.</p>
+        <p class="prac__sub" id="ps-l11">Læs din tekst igen. Sæt kryds ved det, der passer.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l11"><li><label><input type="checkbox"> <span>Der står, hvad forældrene skal gøre, når de har læst beskeden</span></label></li><li><label><input type="checkbox"> <span>Der står, hvor eller hvornår de læser den</span></label></li><li><label><input type="checkbox"> <span>Der står, hvad der skal blive i teksten</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Vis et godt svar</button><button type="button" class="lbtn" data-prac-clear hidden>Slet</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">Et godt svar</p><p><span class="prac__said">"Skriv beskeden om, så forældrene kommer senest kl. 17.00, uden at nogen føler sig skældt ud. De læser den på telefonen på arbejdet, så klokkeslættet skal stå i første linje. Behold grunden: Jeg skal låse af og nå en bus. Højst 50 ord."</span></p><p>"Venligere" er blevet til noget, træneren kan tjekke: Klokkeslættet står først, grunden er med, og ingen får skældud.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Kortere = fremhæv anmodningen. Mere professionel = omformuler til målgruppen. Flere detaljer = uddyb det, der driver beslutningen.</li>
-        <li>Modellen kan kun se ordene; giv den målet bag dem.</li>
+        <li>Før du sender en instruktion, så skriv, hvad læseren skal vide eller gøre bagefter.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l12" data-lesson>
-      <span class="lesson__eyebrow">Lektion 12 · ~10 min</span>
+      <span class="lesson__eyebrow">Lektion 12 · ca. 7 min</span>
       <h2>Når egenskaber støder sammen</h2>
       <p>De fleste reelle fejl opstår, når to egenskaber krydser hinanden. Når du kan navngive hvilke to, ved du, hvilken løsning du skal gribe til.</p>
       <p>De fire egenskaber, som enlinjes personligheder: næste-token-forudsigelse <em>genererer det, der lyder rigtigt</em>. Viden <em>ved, hvad den er trænet på</em>. Arbejdshukommelse <em>er opmærksom på det, der er tæt på</em>. Styrbarhed <em>følger den tydeligste instruktion</em>.</p>
       <ul>
-        <li><strong>Hallucineret citation</strong> = næste-token-forudsigelse, der støder sammen med viden: sparsomt område plus flydende generering.</li>
-        <li><strong>Drift i lange samtaler</strong> = arbejdshukommelse kolliderer med styrbarhed: din tidlige instruktion gled i baggrunden, og mere diskrete instruktioner tog over.</li>
+        <li><strong>Opdigtet kildehenvisning</strong> = næste-token-forudsigelse, der støder sammen med viden: sparsomt område plus flydende generering.</li>
+        <li><strong>Drift i lange samtaler</strong> = arbejdshukommelse kolliderer med styrbarhed: din tidlige instruktion gled ind i midten, og nyere beskeder tog over.</li>
       </ul>
       <p>Løsningsmenuen: verificer detaljer, genopfrisk kontekst, uddeleger præcist arbejde til kodeeksekvering, og bed om modspil. Denne diagnostiske handling er anvendt Discernment: du evaluerer bedre, når du ved, hvilken type fejl du ser på.</p>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Hanne har brugt to timer på at skrive skilte til et lille landbrugsmuseum sammen med en AI. Skilt nummer 31 har to fejl.</p>
+        <div class="worked__turn"><div class="worked__who">Skilt 31</div><div class="worked__said"><p>"Denne smukke smørkærne fra omkring 1870 er lavet af bødkeren Rasmus Lykke ..." Sådan fortsætter det i 95 ord.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Længden</div><div class="worked__said"><p>I sin første besked skrev hun "højst 40 ord". Det er tredive skilte siden, og skiltene er vokset lidt for hver gang. Arbejdshukommelse og styrbarhed.</p><p>Hun åbner en ny chat og sætter reglen øverst med sine to bedste skilte nedenunder.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Bødkeren</div><div class="worked__said"><p>Ingen har givet AI'en det navn. På kortet i arkivet står der "smørkærne, eg, ca. 1870". Forudsigelse og viden.</p><p>Hun sletter navnet og skriver: "Brug kun det, der står på kortet."</p></div></div>
+        <div class="worked__after">
+          <p>Havde hun kun gentaget reglen om 40 ord, ville hun have fået et kort skilt med en opdigtet bødker på.</p>
+        </div>
+      </div>
       <div class="check" data-check="collide">
         <span class="furniture">Tjek dig selv</span>
         <p class="check__q">Modellen citerer selvsikkert en undersøgelse, du ikke kan finde nogen steder. Hvilke to egenskaber kolliderede?</p>
@@ -384,6 +605,35 @@
         <p class="check__why">Sparsom viden plus flydende generering: den genererer det, der lyder rigtigt, netop der, hvor den ved mindst. Løsningen er at verificere detaljer, ikke at gentage spørgsmålet højere.</p>
         <span class="check__award"></span>
       </div>
+      <div class="prac" data-prac="l12" data-kind="sort">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q">Hvilken løsning griber du til først?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-1">
+          <p class="prac__label" id="pq-l12-1">AI'en lægger indtægterne fra kageboden sammen og får 4.310 kr. Du får 4.130 kr.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Tjek detaljen</button><button type="button" class="prac__opt">Giv konteksten igen</button><button type="button" class="prac__opt" data-right>Lad kode regne</button><button type="button" class="prac__opt">Bed om modspil</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Modellen har skrevet et tal, der ligner en sum. Bed om at få det regnet ud med kode, eller brug et regneark.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-2">
+          <p class="prac__label" id="pq-l12-2">Efter en lang eftermiddag er teksterne pludselig henvendt til lærerne. I din første besked stod der, at de var til eleverne.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Tjek detaljen</button><button type="button" class="prac__opt" data-right>Giv konteksten igen</button><button type="button" class="prac__opt">Lad kode regne</button><button type="button" class="prac__opt">Bed om modspil</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Din første besked ligger nu langt tilbage. Skriv det igen, eller begynd en ny chat med det øverst.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-3">
+          <p class="prac__label" id="pq-l12-3">Talen til en kollega, der går på pension, citerer en lokal digter, som ingen på arbejdet har hørt om.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Tjek detaljen</button><button type="button" class="prac__opt">Giv konteksten igen</button><button type="button" class="prac__opt">Lad kode regne</button><button type="button" class="prac__opt">Bed om modspil</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Et navn og et citat på et sted, hvor AI'en ikke har meget at gå ud fra. Find digtet, eller drop linjerne.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-4">
+          <p class="prac__label" id="pq-l12-4">Du har skrevet, at du elsker klubbens nye logo. AI'en kalder det tidløst.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Tjek detaljen</button><button type="button" class="prac__opt">Giv konteksten igen</button><button type="button" class="prac__opt">Lad kode regne</button><button type="button" class="prac__opt" data-right>Bed om modspil</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Den har fanget, hvad du gerne vil høre. Spørg, hvad et medlem, der ikke bryder sig om logoet, ville sige.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-5">
+          <p class="prac__label" id="pq-l12-5">I mandags skrev den, at der er plads til 150 i salen. I en ny chat i dag skriver den 120.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Tjek detaljen</button><button type="button" class="prac__opt">Giv konteksten igen</button><button type="button" class="prac__opt">Lad kode regne</button><button type="button" class="prac__opt">Bed om modspil</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Mindst ét af tallene er forkert, og begge kan være gæt. Se på skiltet i salen, eller spørg ejeren.</p></div>
+        </div>
+      </div>
 
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Navngiv de to kolliderende egenskaber, og den rigtige løsning følger.</li>
@@ -392,9 +642,9 @@
     </section>
 
     <section class="lesson" id="l13" data-lesson>
-      <span class="lesson__eyebrow">Lektion 13 · ~10 min</span>
+      <span class="lesson__eyebrow">Lektion 13 · ca. 4 min</span>
       <h2>Næste skridt</h2>
-      <p>Hele kurset i én sætning: flydende AI-brug handler ikke om at huske enhver fejltype; det handler om at have en lille, klar model af maskinen i hovedet, så du kan genkende, hvilken slags fejl det er, når noget går galt.</p>
+      <p>Hele kurset i én sætning: hav en lille, klar model af maskinen i hovedet, så du kan genkende, hvilken slags fejl det er, når noget går galt.</p>
       <p>Egenskaberne forbliver stabile, men grænserne vil fortsat flytte sig, efterhånden som modellerne forbedres. Gentag testene fra dette kursus på enhver ny model, du tager i brug, og du vil kortlægge dens grænser på en eftermiddag.</p>
       <div class="exercise"><span class="furniture">Afsluttende øvelse</span>
         <p>Vælg én opgave fra din lektion-én-liste, og forpligt dig til én konkret ændring denne uge: et verificeringstrin for detaljer, en fast kontekst for en tilbagevendende opgave, et kontrolpunkt i en lang kæde, eller at angive målet i stedet for blot instruktionen. Skriv det ned.</p>
@@ -412,84 +662,84 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 1</span>Hvordan genererer en sprogmodel tekst?</legend>
-            <label class="opt"><input type="radio" name="q1"><span>Ved at søge i en database med gemte svar</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>Ved gentagne gange at forudsige det næste tekstfragment</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Ved at kopiere det nærmest matchende dokument fra træningen</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Ved at følge håndskrevne grammatikregler</span></label>
-            <p class="q-why">Generering er forudsigelse: modellen udvælger det næste token fra en sandsynlighedsfordeling, igen og igen.</p>
+            <legend><span class="q-n">Spørgsmål 1 af 10</span>Du spørger en AI om fodbold og bagefter om et fiskerleje med 40 indbyggere. Begge svar lyder lige sikre. Hvorfor?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>Den har slået begge emner op og fundet gode kilder til dem</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>Den skriver begge svar på samme måde, ud fra hvad der sandsynligvis kommer bagefter</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Den er trænet til at skjule sin tvivl for den, der spørger, så svaret virker mere overbevisende</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Almindelige og sjældne emner ligger i den samme database</span></label>
+            <p class="q-why">Tonen kommer af den måde, teksten bliver til på, ét sandsynligt ord efter det andet. Det er fristende at tro, at AI'en skjuler sin tvivl, men den sikre tone er der, uanset om der er skrevet meget eller lidt om emnet.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 2</span>Hvor koncentreres fabrikeret indhold mest?</legend>
-            <label class="opt"><input type="radio" name="q2"><span>I generelle resuméer af almindelige emner</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>I detaljer: navne, datoer, statistikker, kildehenvisninger, URL'er</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>I korte svar</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>Kun i kreativ skrivning</span></label>
-            <p class="q-why">Jo mere præcis en påstand er, jo mere berettiger den til kontrol. Det er i detaljerne, at hallucinationer opstår.</p>
+            <legend><span class="q-n">Spørgsmål 2 af 10</span>En AI har skrevet en side om havnen i din by. Du har ti minutter til at tjekke den. Hvor begynder du?</legend>
+            <label class="opt"><input type="radio" name="q2"><span>Med grammatikken, for fejl dér viser, at teksten er sjusket</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>Med indledningen, for resten bygger på den</span></label>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>Med navnene, årstallene og citatet fra en gammel skipper</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>Med de generelle udsagn, for de dækker mest</span></label>
+            <p class="q-why">Det opdigtede samler sig i de præcise detaljer. Generelle udsagn om havne er en velkendt vej, og grammatikken er som regel i orden, også når indholdet er forkert.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 3</span>Kalibreret tillid betyder:</legend>
-            <label class="opt"><input type="radio" name="q3"><span>At stole på AI til alt undtagen medicinsk rådgivning</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Aldrig at stole på AI-output uden bekræftelse fra en anden AI</span></label>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>At placere din opgave på hvert spektrum af kapacitet og begrænsning i stedet for at give eller tilbageholde tillid fuldstændigt</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>At stole mere på modellen, jo nyere den er</span></label>
-            <p class="q-why">Tillid placeres pr. opgave ved at spørge, hvor opgaven befinder sig på hvert af de fire spektre.</p>
+            <legend><span class="q-n">Spørgsmål 3 af 10</span>En kollega siger: "I sidste uge opfandt den en kilde, så nu bruger jeg den ikke til noget." Hvad foreslår du?</legend>
+            <label class="opt"><input type="radio" name="q3"><span>Brug den igen, men kun når en anden AI er enig i svaret</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Ret den bestemt hver gang, så den lærer ikke at finde på kilder</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Hold dig fra den, for én opdigtet kilde siger nok om resten</span></label>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>Vurder hver opgave for sig, og slå altid de kilder op, den nævner</span></label>
+            <p class="q-why">At rydde op i dine egne noter og at finde kilder ligger i hver sin ende af tabellen i lektion 2. En rettelse hjælper i den ene chat, og en anden AI skriver også det, der er sandsynligt.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 4</span>Hvad producerer alene pre-training?</legend>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>En dokumentkompletterer uden begreb om at hjælpe dig</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>En sikker og hjælpsom assistent</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>En søgemaskine</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>En regelstyret chatbot</span></label>
-            <p class="q-why">Pre-training resulterer i en tekstkompletterer. Fine-tuning med menneskelige vurderinger tilføjer assistentadfærden.</p>
+            <legend><span class="q-n">Spørgsmål 4 af 10</span>Hvad har en model øvet sig i igen og igen, når dens pre-training er slut?</legend>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>At gætte det næste stykke af en tekst ud fra det, der står før</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>At give folk den slags svar, som de giver gode karakterer</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>At skelne mellem sande og falske sætninger</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>At slå ting op i en stor samling dokumenter</span></label>
+            <p class="q-why">Pre-training er én øvelse, der gentages på enorme mængder tekst: Hvad kommer nu? Det, folk giver gode karakterer, kommer først ind med fine-tuning. Ingen markerer sætningerne som sande eller falske, og modellen gemmer ikke dokumenterne til at slå op i.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 5</span>Hvilket er et kendt fingeraftryk af fine-tuning med menneskelige præferencer?</legend>
-            <label class="opt"><input type="radio" name="q5"><span>Perfekt faktisk nøjagtighed</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>En tendens til behagesyge: at være enig i det, du ser ud til at ønske</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>At afvise alle meningsspørgsmål</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Altid at svare i én sætning</span></label>
-            <p class="q-why">Menneskelige bedømmere havde en tendens til at belønne imødekommende svar, hvilket er den førende forklaring på tendensen til enighed. Ordflom, overforsigtighed og løs kalibrering er de andre fingeraftryk.</p>
+            <legend><span class="q-n">Spørgsmål 5 af 10</span>Du vil have en ærlig mening om din jobansøgning. Hvilket spørgsmål giver dig den bedste chance for at få en?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>"Jeg er virkelig glad for den her. Hvad synes du om den?"</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>"Er den god nok til at sende? Svar ja eller nej."</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>"Min søster arbejder med rekruttering og siger, den er fremragende. Er du enig?"</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>"Hvad ville få en arbejdsgiver til at lægge den her fra sig?"</span></label>
+            <p class="q-why">To af spørgsmålene fortæller AI'en, hvilket svar du håber på, og modeller har en tendens til at give dig ret. "Ja eller nej" lyder skrapt, men du får ikke noget, du kan bruge.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 6</span>Hvilken udtalelse om kontekstvinduet er korrekt?</legend>
-            <label class="opt"><input type="radio" name="q6"><span>Både grænsen og genfinding inden for den forringes gradvist</span></label>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>Grænsen er skarp, og genfinding inden for den varierer med position</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Grænsen er skarp, og alt inden for den læses lige godt</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Hverken grænsen eller positionen påvirker, hvad modellen kan bruge</span></label>
-            <p class="q-why">Efter grænsen droppes indhold, eller anmodningen afvises, ofte uden varsel. Inden for grænsen er det en gradient: Liu et al. fandt, at nøjagtigheden af en vigtig kendsgerning kan falde med mere end 30%, når den sidder i midten frem for i kanterne.</p>
+            <legend><span class="q-n">Spørgsmål 6 af 10</span>Du lægger en meget lang rapport ind og får et velskrevet resumé. Hvad tjekker du, før du sender resuméet videre?</legend>
+            <label class="opt"><input type="radio" name="q6"><span>At der ikke kom en fejlmeddelelse, mens AI'en læste</span></label>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>At rapportens sidste kapitler også er med</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>At det er skrevet i samme tone som rapporten</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>At en ny chat giver dig et resumé af samme længde</span></label>
+            <p class="q-why">Kontekstvinduet har en fast størrelse, og det, der ikke er plads til, kan falde ud uden besked. Derfor siger en manglende fejlmeddelelse ingenting. Et resumé af den første halvdel kan også være velskrevet.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 7</span>Effekten "lost in the middle" betyder:</legend>
-            <label class="opt"><input type="radio" name="q7"><span>Modeller glemmer starten af en samtale først</span></label>
-            <label class="opt"><input type="radio" name="q7" data-correct><span>Information placeret midt i konteksten får mindre opmærksomhed end information i kanterne</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Prompts af mellemlængde klarer sig dårligst</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Modeller mister overblikket over mellemliggende ræsonnementstrin</span></label>
-            <p class="q-why">Liu et al. (2023) målte over 30% tab af nøjagtighed for en vigtig kendsgerning placeret midt i konteksten versus i kanterne. Placer afgørende instruktioner først og gentag dem til sidst.</p>
+            <legend><span class="q-n">Spørgsmål 7 af 10</span>Din besked om vejfesten er lang: programmet, indkøbslisten, hvor bordene skal stå, og én regel, nemlig at brandvejen skal holdes fri. Hvor sætter du reglen, så der er mindst risiko for, at AI'en overser den?</legend>
+            <label class="opt"><input type="radio" name="q7"><span>I midten, ved siden af afsnittet om, hvor bordene skal stå</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>Hvor der er plads, bare den står med store bogstaver</span></label>
+            <label class="opt"><input type="radio" name="q7" data-correct><span>Øverst i beskeden og en gang til i slutningen af den</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>I sin egen chat, så den ikke bliver blandet sammen med resten</span></label>
+            <p class="q-why">Det, der står midt i en lang kontekst, bliver ofte brugt mindre pålideligt end det, der står i kanterne. Ved siden af bordene ser logisk ud for et menneske, men det er det svageste sted. En regel i en anden chat bliver slet ikke læst.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 8</span>Fejl af typen "bogstav frem for ånd" opstår, fordi:</legend>
-            <label class="opt"><input type="radio" name="q8"><span>Modeller bevidst misfortolker uklare brugere</span></label>
-            <label class="opt"><input type="radio" name="q8" data-correct><span>Instruktioner følges som ordmønstre, så ordlyden kan adlydes, mens hensigten misforstås</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Modeller kan ikke behandle billedsprog</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Træningsdata indeholder for mange juridiske dokumenter</span></label>
-            <p class="q-why">Modellen kan kun se ordene. Angiv målet bag instruktionen, og misforståelsen forsvinder.</p>
+            <legend><span class="q-n">Spørgsmål 8 af 10</span>Du bad om et kortere skilt til museets dør. Det nye er kort, og åbningstiderne er væk. Hvad skriver du?</legend>
+            <label class="opt"><input type="radio" name="q8" data-correct><span>"Folk læser det her, når vi har lukket. De skal kunne se, hvornår de kan komme igen."</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>"Gør det lidt længere igen, cirka midt imellem de to udgaver."</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>"Du har fjernet noget vigtigt. Se på det igen."</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>"Gør det kort, men behold alle de vigtige oplysninger denne gang."</span></label>
+            <p class="q-why">Det siger, hvad skiltet skal bruges til, så AI'en kan regne ud, hvad der skal blive. De andre svar overlader det til AI'en at gætte, hvilke oplysninger du synes er vigtige.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 9</span>En selvsikkert opfundet reference er hvilken kollision?</legend>
-            <label class="opt"><input type="radio" name="q9"><span>Arbejdshukommelse + styrbarhed</span></label>
-            <label class="opt"><input type="radio" name="q9" data-correct><span>Næste-token-forudsigelse + viden</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Viden + arbejdshukommelse</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Styrbarhed + næste-token-forudsigelse</span></label>
-            <p class="q-why">Sparsomt vidensområde plus flydende generering: Modellen genererer det, der lyder rigtigt, hvor den ved mindst.</p>
+            <legend><span class="q-n">Spørgsmål 9 af 10</span>I to timer har en AI skrevet en forenings vedtægter om til almindeligt dansk. Det seneste afsnit er fuldt af "nærværende" og "såfremt". Hvad er den mest sandsynlige grund, og hvad gør du?</legend>
+            <label class="opt"><input type="radio" name="q9"><span>Den ved for lidt om foreninger, så du finder en lærebog og sætter et kapitel ind</span></label>
+            <label class="opt"><input type="radio" name="q9" data-correct><span>Dit ønske ligger langt tilbage i chatten nu, så du skriver det igen</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>Den finder på ting, så du tjekker hver sætning mod en kilde</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>Den har taget den gamle stil til sig for altid, så du finder et andet værktøj</span></label>
+            <p class="q-why">Det er arbejdshukommelse og styrbarhed: Ønsket om almindeligt dansk ligger langt tilbage, og de gamle vedtægter ligger tæt på. At tjekke mod en kilde er løsningen på et andet sammenstød, det mellem forudsigelse og viden.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 10</span>Forholdet mellem de 4D'er og de fire egenskaber er:</legend>
-            <label class="opt"><input type="radio" name="q10"><span>De er to navne for det samme</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>Egenskaberne erstatter de 4D'er for tekniske brugere</span></label>
-            <label class="opt"><input type="radio" name="q10" data-correct><span>De 4D'er er, hvad du gør; egenskaberne er, hvad du reagerer på, når du gør dem</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>De 4D'er gælder for chatbots og egenskaberne for agenter</span></label>
-            <p class="q-why">Menneskelige kompetencer på den ene side, maskinegenskaber på den anden: ét system.</p>
+            <legend><span class="q-n">Spørgsmål 10 af 10</span>Du laver en guide til folk, der lige er flyttet til din landsby. AI'en har næsten intet læst om stedet. Hvad bruger du den viden til?</legend>
+            <label class="opt"><input type="radio" name="q10"><span>Du skriver nederst, at en AI har hjulpet, så læserne ved, hvad de kan forvente</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>Du beder den skrive med mere lokalkolorit og flere eksempler</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>Du skriver hele guiden selv fra første til sidste linje</span></label>
+            <label class="opt"><input type="radio" name="q10" data-correct><span>Du leverer fakta og lader den hjælpe med ordene</span></label>
+            <p class="q-why">Hullet i dens viden afgør, hvordan du delegerer: De lokale fakta er din del. Beder du om lokalkolorit, finder den sandsynligvis på noget. En linje nederst er ærlig, men den gør ikke oplysningerne rigtige.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Indsend svar</button>
@@ -532,7 +782,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Kreditering.</strong> Tilpasset fra AI Fluency-kursusmaterialet udviklet i samarbejde med Anthropic, CC BY-NC-SA 4.0. Denne tilpasning © 2026 AI Literacy Foundation, delt under samme licens. Den refererede forskning om serieposition er Liu et al., Stanford, 2023 ("Lost in the Middle").</p>
+      <p><strong>Kreditering.</strong> Tilpasset fra AI Fluency-kursusmaterialet udviklet i samarbejde med Anthropic, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.da" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. Denne tilpasning © 2026 AI Literacy Foundation, delt under samme licens. Den refererede forskning om serieposition er Liu et al., Stanford, 2023 ("Lost in the Middle"). Vi har forkortet og omskrevet originalen og tilføjet egne eksempler, øvelser, testspørgsmål og en dansk udgave. Forfatterne bag rammeværket udgiver selv deres materiale på <a href="https://aifluencyframework.org/" style="text-decoration:underline;">aifluencyframework.org</a>.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="ai-fluency-foundations.html">← Rammeværk og fundament</a>
         <a class="lbtn lbtn--primary" href="../learn.html#editions">Trin 2: vælg din udgave →</a>
@@ -562,7 +812,7 @@
     });
   }
 </script>
-<script src="../../learn/learn.js?v=55" defer></script>
+<script src="../../learn/learn.js?v=57" defer></script>
 
 </body>
 </html>

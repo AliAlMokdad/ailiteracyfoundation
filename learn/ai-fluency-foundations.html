@@ -25,14 +25,14 @@
   "provider": { "@id": "https://ailiteracyfoundation.eu/#organization" },
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT4H" }
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT2H45M" }
 }
 </script>
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=polish22">
-<link rel="stylesheet" href="learn.css?v=56">
+<link rel="stylesheet" href="learn.css?v=57">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <!-- Consent Mode v2: all denied until the visitor chooses; a stored choice is applied here -->
 <script>
@@ -106,7 +106,7 @@
       <h1>AI Fluency: Framework &amp; Foundations</h1>
       <p class="lede">AI fluency is the ability to collaborate with AI effectively, efficiently, ethically, and safely. Those four adverbs are the whole definition. This course teaches collaboration as a durable skill, so what you learn outlasts any model generation.</p>
       <div class="course-hero__meta">
-        <span>13 lessons</span><span>3 knowledge checks</span><span>10-question quiz</span><span>~4 hours</span><span class="hl">Certificate + points</span>
+        <span>13 lessons</span><span>3 knowledge checks</span><span>10-question quiz</span><span>About 1 hour 15 min</span><span>+ 1 hour 30 min with your own AI tool</span><span class="hl">Certificate + points</span>
       </div>
       </div>
       <div class="course-ring">
@@ -167,21 +167,31 @@
     </div>
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lesson 01 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 01 · about 6 min</span>
       <h2>Introduction to AI fluency</h2>
       <p>Most advice about AI tells you what to type. This course teaches something sturdier: how to think about working with AI at all. Models keep changing; a prompt trick that works today may be pointless next year. The skill of collaborating well, deciding what to hand over, communicating what you need, judging what you get, and standing behind what you use, does not expire.</p>
+      <div class="prac" data-prac="l1" data-kind="write">
+        <span class="furniture">Start here · 5 minutes</span>
+        <label class="prac__q" for="pw-l1">Think of something you have to write this week: an email, a notice, a plan. Write what you would ask an AI to do, in the words you would use today.</label>
+        <textarea id="pw-l1" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l1"></textarea>
+        <p class="prac__note" id="pn-l1">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l1">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l1"><li><label><input type="checkbox"> <span>It says what I want</span></label></li><li><label><input type="checkbox"> <span>It says who will read it</span></label></li><li><label><input type="checkbox"> <span>It says what the AI cannot know unless I tell it</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Compare with a typical first try</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">What most people write first</p><p><span class="prac__said">"Write an email to the parents about the trip."</span></p><p>It says who will read it and what it is about, and nothing more: no date, no place, nothing the parents need to do. If yours looks like this, that is normal. Leave it as it is. In lesson 9 you get it back and improve it.</p></div>
+      </div>
       <div class="callout"><span class="furniture">The definition</span><p>AI fluency is the ability to collaborate with AI <strong>effectively</strong> (it achieves your goal), <strong>efficiently</strong> (it is worth the time), <strong>ethically</strong> (it aligns with your values and obligations), and <strong>safely</strong> (it protects you and others from harm).</p></div>
       <p>By the end you will have four things: a framework for thoughtful interaction, confidence about when and how to use AI, collaboration skill you have actually exercised, and the habits to responsibly evaluate and share AI-assisted work.</p>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>AI fluency = effective, efficient, ethical, safe collaboration</li>
-        <li>A durable framework, not a bag of prompt tricks</li>
         <li>Four competencies: Delegation, Description, Discernment, Diligence</li>
       </ul></div>
       <p class="upnext">Up next: <b>the three ways people engage with AI</b>, and why mixing them up causes most confusion about "using AI well".</p>
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lesson 02 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 02 · about 6 min</span>
       <h2>Why we need AI fluency</h2>
       <p>Fluency combines practical skills, knowledge, insights, and values. To see why it matters, start with the three fundamentally different ways people engage with AI:</p>
       <div class="concept-grid">
@@ -193,6 +203,30 @@
       <div class="exercise"><span class="furniture">Try it</span>
         <p>Label your last three AI uses: Automation, Augmentation, or Agency. Did you bring the right kind of attention to each? The common failure is treating Augmentation like Automation: one message sent, whatever comes back accepted.</p>
       </div>
+      <div class="prac" data-prac="l2" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Which of the three is it?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-1">
+          <p class="prac__label" id="pq-l2-1">You ask for a table of contents for a 40-page handbook.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Automation</button><button type="button" class="prac__opt">Augmentation</button><button type="button" class="prac__opt">Agency</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">One clear task with one clear result. Check that no chapter is missing, and you are done.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-2">
+          <p class="prac__label" id="pq-l2-2">You spend half an hour with an AI on whether the café should close on Mondays.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Automation</button><button type="button" class="prac__opt" data-right>Augmentation</button><button type="button" class="prac__opt">Agency</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">You are thinking together. It can raise things you missed, and you know the café. If you accept its first answer, you lose the point of the conversation.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-3">
+          <p class="prac__label" id="pq-l2-3">A chatbot on the library's website answers questions about opening hours at night. You wrote its instructions.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Automation</button><button type="button" class="prac__opt">Augmentation</button><button type="button" class="prac__opt" data-right>Agency</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Nobody from the library is there when it answers. Your instructions and your regular checks are the only control.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-4">
+          <p class="prac__label" id="pq-l2-4">Every morning an assistant sorts the sports club's inbox and leaves draft replies.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Automation</button><button type="button" class="prac__opt">Augmentation</button><button type="button" class="prac__opt" data-right>Agency</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It looks like a simple task, but it runs without being asked. Someone has to read a sample of what it does, every week.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Automation executes, Augmentation thinks with you, Agency acts for you</li>
         <li>The mode changes what fluency requires</li>
@@ -201,7 +235,7 @@
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lesson 03 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 03 · about 5 min</span>
       <h2>The 4D framework</h2>
       <p>Everything else in this course unpacks these four definitions:</p>
       <div class="concept-grid">
@@ -219,13 +253,24 @@
         <li>How will I verify what comes back? <em>(Discernment)</em></li>
         <li>What do I owe the people who receive this work? <em>(Diligence)</em></li>
       </ol>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Karen is treasurer of an allotment association with 48 gardens. The yearly fee is going up, and she has to tell the members. Here are the four questions with her answers.</p>
+        <div class="worked__turn"><div class="worked__who">What she keeps</div><div class="worked__said"><p>The amount and the reason. The board decided both, and she is the one people will ask.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she tells the AI</div><div class="worked__said"><p>"Write a half-page letter to 48 garden owners. From 1 January the fee goes from 1,800 to 2,050 kr. a year, because the water pipe has to be replaced. Friendly and direct. Do not apologise."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she checks</div><div class="worked__said"><p>The draft says the fee rises "by 12%". She works it out: 250 of 1,800 is almost 14%. She corrects it, and deletes a line about "exciting improvements".</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she owes the members</div><div class="worked__said"><p>Her own name under the letter, and a phone number that works. Another board member reads it before it goes out.</p></div></div>
+        <div class="worked__after">
+          <p>The AI wrote most of the words. Karen did the four things that make the letter safe to send.</p>
+        </div>
+      </div>
       <div class="check" data-check="fw">
         <span class="furniture">Check yourself</span>
         <p class="check__q">A colleague says a report "looks finished" and sends it out unreviewed. Which competency did they skip?</p>
         <button type="button" class="opt">Delegation</button>
         <button type="button" class="opt">Description</button>
         <button type="button" class="opt" data-correct>Discernment</button>
-        <button type="button" class="opt">Diligence, only</button>
+        <button type="button" class="opt">Diligence</button>
         <p class="check__why">Discernment is the evaluating competency, and it is the one research shows people skip most, especially when output looks polished. (Diligence fails too, but the skipped step was the evaluation.)</p>
         <span class="check__award"></span>
       </div>
@@ -237,12 +282,31 @@
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lesson 04 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 04 · about 4 min</span>
       <h2>Generative AI fundamentals</h2>
       <p>You do not need to be an engineer to be fluent, but you need a working model of the machine. Generative AI creates new content rather than only analyzing existing data. Three ingredients made modern language models possible: the transformer architecture, vast training data, and large-scale compute. Learning happens in two stages: <strong>pre-training</strong> (the model reads enormous amounts of text and learns the patterns of language and the world) and <strong>fine-tuning</strong> (that raw capability is shaped into assistant behavior).</p>
       <div class="duo">
         <div class="cc"><b>The context window</b><p>Everything the model is currently paying attention to lives in a fixed-size working memory. Anything outside it has to reach the model another way: through what its weights already hold, or through search, memory features and tools.</p></div>
         <div class="cc"><b>Emergent capabilities</b><p>Abilities nobody explicitly programmed appeared as models scaled: translation, reasoning steps, style imitation. This is why capability maps date quickly and testing beats assuming.</p></div>
+      </div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Jonas leads a choir. On Monday he pasted the concert programme into a chat and got help with the order of the songs. On Wednesday he opens a new chat.</p>
+        <div class="worked__turn"><div class="worked__who">Jonas writes</div><div class="worked__said"><p>"Swap song two and song five in the programme."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"Here is the updated programme:" followed by nine songs. The choir has never sung four of them.</p></div></div>
+        <div class="worked__after">
+          <p>The programme was never in Wednesday's chat. In most tools a new chat starts empty, and this one filled the gap with songs that sounded likely. Jonas pastes the real programme in again and asks once more. Now the swap is correct.</p>
+        </div>
+      </div>
+      <div class="prac" data-prac="l4" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l4">You have used the same chat for three weeks. On the first day you wrote "always use metres". Now the answers come in feet. What do you do first?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l4">
+          <button type="button" class="prac__opt">Wait until tomorrow, the service must be having a bad day</button>
+          <button type="button" class="prac__opt" data-right>Start a new chat with a short summary and the rule about metres</button>
+          <button type="button" class="prac__opt">Conclude that it has learned from your work and now prefers feet</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The service is fine. The conversation has grown so long that your first message no longer counts for much, or is no longer read at all.</p><p class="prac__why">A fresh chat with the few things that matter works better than a long one where they are buried. Repeating the rule in the old chat can also help for a while.</p><p class="prac__why">It has no preference, and your chat does not retrain it while you write. The rule has only become hard to find among three weeks of text.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Transformers + data + compute; pre-training then fine-tuning</li>
@@ -251,7 +315,7 @@
     </section>
 
     <section class="lesson" id="l5" data-lesson>
-      <span class="lesson__eyebrow">Lesson 05 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 05 · about 4 min</span>
       <h2>Capabilities and limitations</h2>
       <div class="duo">
         <div class="cc"><b>What current systems do well</b><p>Versatility across language tasks, conversational awareness, switching between tasks without retraining, connecting to external tools.</p></div>
@@ -259,11 +323,26 @@
       </div>
       <div class="callout"><span class="furniture">The standing claim</span><p>The best applications combine strengths: AI supplies speed, breadth, and drafting power; the human supplies critical thinking, judgment, creativity, and ethical oversight. Neither alone matches the pair.</p></div>
       <p>The field moves fast, so treat any capability map, including this one, as dated the day it is written. The durable move is knowing how to probe: give it a task you can verify, and look.</p>
+      <div class="prac" data-prac="l5" data-kind="find">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l5">A seniors' club asked an AI for a short text about a day trip to Ribe. Mark the three sentences somebody must check before it is printed.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l5">
+          <button type="button" class="prac__s">Ribe is an old town, and you can see most of it on foot.</button>
+          <button type="button" class="prac__s" data-hit>The cathedral tower is open until 17:00 all September.</button>
+          <button type="button" class="prac__s">Wear good shoes, because many of the streets are cobbled.</button>
+          <button type="button" class="prac__s" data-hit>Lunch for 23 people at 95 kr. comes to 2,285 kr.</button>
+          <button type="button" class="prac__s" data-hit>As the tourist office puts it, "nobody leaves Ribe unchanged".</button>
+          <button type="button" class="prac__s">Agree on a meeting point, so nobody is left behind.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Check my choices</button><button type="button" class="lbtn" data-prac-again hidden>Start again</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>The opening hours.</strong> They change from year to year, and the AI may be repeating an old page or guessing. Look on the cathedral's own website.</li><li><strong>The sum.</strong> 23 times 95 is 2,185. Language models write numbers that look right. Use a calculator.</li><li><strong>The quotation.</strong> Ask where it comes from. If nobody can find it, it does not go in the text.</li></ul>
+      </div>
       <p class="upnext">Up next: <b>Delegation</b>, the deciding competency, in depth.</p>
     </section>
 
     <section class="lesson" id="l6" data-lesson>
-      <span class="lesson__eyebrow">Lesson 06 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 06 · about 6 min</span>
       <h2>A closer look at Delegation</h2>
       <p>Delegation is deciding what to do yourself, what to do with AI, what AI handles alone, and how to distribute the work. Three components:</p>
       <div class="concept-grid">
@@ -272,9 +351,44 @@
         <div class="cc"><b><span class="n">3</span>Task delegation</b><p>Strategically divide the work so each side does what it is genuinely better at.</p></div>
       </div>
       <p>Good delegation needs both domain expertise and AI-capability knowledge. One without the other fails: the domain expert who does not know the tool hands over the wrong things; the tool expert who does not know the domain cannot tell good output from plausible output.</p>
-      <div class="callout"><span class="furniture">The anti-goal</span><p>The goal is not to automate everything. It is the most effective partnership per task. Some work should stay entirely yours, and recognizing that is fluency, not failure.</p></div>
-      <div class="exercise"><span class="furniture">Try it</span>
+      <div class="callout"><span class="furniture">The anti-goal</span><p>The goal is not to automate everything. It is the most effective partnership per task. Some work should stay entirely yours, and seeing which part is a skill in itself.</p></div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Birgit is secretary of a residents' association. The general meeting is in five weeks.</p>
+        <div class="worked__turn"><div class="worked__who">First she writes</div><div class="worked__said"><p>"Plan our general meeting."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>A tidy agenda with a welcome, a report from the chair, a discussion and coffee.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What is missing</div><div class="worked__said"><p>The association's own rules say that the accounts must be approved, that members' proposals must be on the agenda, and that the invitation goes out 14 days before. The AI had never seen the rules and did not say so.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">How she divides it</div><div class="worked__said"><p>Birgit takes the agenda straight from the rules and sets the dates. The AI drafts the invitation and a list of what to bring. Together they work out how to explain the new heating bill in three sentences.</p></div></div>
+        <div class="worked__after">
+          <p>Her first request handed over the one part only she could do. The second plan gives her a little more to do and the association a valid meeting.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Try it · about 10 min in your own AI tool</span>
         <p>Take a real upcoming task and discuss the delegation plan with an AI as a conversation, not a list. Tell it the goal, ask where it would struggle, and push back. You each may see something the other does not.</p>
+      </div>
+      <div class="prac" data-prac="l6" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Lone's father turns 80, and 35 people are coming. Who should do what?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-1">
+          <p class="prac__label" id="pq-l6-1">Decide who sits next to whom</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Lone</button><button type="button" class="prac__opt">Lone with AI</button><button type="button" class="prac__opt">AI, and a quick look</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It depends on forty years of family history. Explaining it would take longer than doing it.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-2">
+          <p class="prac__label" id="pq-l6-2">Sort the finished shopping list by department in the shop</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Lone</button><button type="button" class="prac__opt">Lone with AI</button><button type="button" class="prac__opt" data-right>AI, and a quick look</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Clear, boring and easy to check. If the butter ends up under vegetables, nothing is lost.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-3">
+          <p class="prac__label" id="pq-l6-3">Work out how much coffee and bread to buy</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Lone</button><button type="button" class="prac__opt" data-right>Lone with AI</button><button type="button" class="prac__opt">AI, and a quick look</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The AI can suggest amounts per person. Lone knows that her family drinks twice as much coffee as anyone else.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-4">
+          <p class="prac__label" id="pq-l6-4">Find a good order for the five stories she has written down for her speech</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Lone</button><button type="button" class="prac__opt" data-right>Lone with AI</button><button type="button" class="prac__opt">AI, and a quick look</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The stories are hers. The AI can suggest two or three orders, and she picks the one that sounds like her.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Delegation = problem awareness + platform awareness + task delegation</li>
@@ -283,10 +397,11 @@
     </section>
 
     <section class="lesson" id="l7" data-lesson>
-      <span class="lesson__eyebrow">Lesson 07 · practice · ~30 min</span>
+      <span class="lesson__eyebrow">Lesson 07 · practice · about 6 min</span>
       <h2>Practice: project planning with Delegation</h2>
       <p>This course threads one real project through everything that follows. Pick it now: something multi-step you could complete in about an hour. An event to plan, a purchase to research, a proposal to draft, a study plan to build.</p>
-      <div class="exercise"><span class="furniture">The practice</span>
+      <p><strong>Nothing in mind? Borrow this project.</strong> Your building holds a summer party in the courtyard on a Saturday in June. About 60 people come, 15 of them children. The budget is 6,000 kr., and it may rain. Everything in the course works with it.</p>
+      <div class="exercise"><span class="furniture">The practice · about 30 min in your own AI tool</span>
         <ol>
           <li><strong>Define the vision with the AI.</strong> Describe your project and invite the AI to ask questions until the success criteria are genuinely clear. Its questions will expose what you had not decided.</li>
           <li><strong>Break the project into tasks.</strong> Every step, however small.</li>
@@ -294,34 +409,56 @@
           <li><strong>Save the plan.</strong> Later lessons return to this project.</li>
         </ol>
       </div>
+      <div class="prac" data-prac="l7" data-kind="write">
+        <span class="furniture">Practice</span>
+        <label class="prac__q" for="pw-l7">Write your project in three lines: what it is, who it is for, and how you will know that it went well.</label>
+        <textarea id="pw-l7" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l7"></textarea>
+        <p class="prac__note" id="pn-l7">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l7">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l7"><li><label><input type="checkbox"> <span>Somebody else could tell whether it went well</span></label></li><li><label><input type="checkbox"> <span>It fits into about an hour of work with AI</span></label></li><li><label><input type="checkbox"> <span>I know which part I want to do myself</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"A plan for the summer party in our courtyard. For the 60 people who live here, including those who have just moved in. It went well if everyone got food by 18:30, we stayed under 6,000 kr., and at least ten people I do not know said hello."</span></p><p>The last line is the useful one. It tells the AI that the party is about neighbours meeting, so its suggestions become different.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Define success first, with the AI asking questions until it is clear</li>
-        <li>Delegate task by task, with reasons, not wholesale</li>
+        <li>Delegate one task at a time, and know why</li>
       </ul></div>
       <p class="upnext">Up next: <b>Description</b>, and why it is more than prompting.</p>
     </section>
 
     <section class="lesson" id="l8" data-lesson>
-      <span class="lesson__eyebrow">Lesson 08 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 08 · about 3 min</span>
       <h2>A closer look at Description</h2>
-      <p>Description is more than prompting: it is creating a collaborative environment. AI systems are interactive partners, not databases or vending machines, and they cannot read your mind. Three parts:</p>
+      <p>Description is more than prompting: it is creating a collaborative environment. An AI system answers what you wrote. It cannot read your mind. Three parts:</p>
       <div class="concept-grid">
         <div class="cc"><b><span class="n">1</span>Product</b><p>What you want: the output, its format, its audience, its style.</p></div>
         <div class="cc"><b><span class="n">2</span>Process</b><p>How the AI should approach the request. The path can matter as much as the destination.</p></div>
         <div class="cc"><b><span class="n">3</span>Performance</b><p>How the AI should behave in the collaboration: concise or detailed, challenging or supportive.</p></div>
       </div>
       <p>Most people only ever describe the product. The other two thirds are where collaborations turn from adequate to excellent.</p>
-      <div class="exercise"><span class="furniture">Try it: the bad prompt makeover</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Fatima cooks dinner for her neighbours every second Thursday and needs a notice for the stairwell.</p>
+        <div class="worked__turn"><div class="worked__who">First request</div><div class="worked__said"><p>"Write a notice about our community dinner."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"Join us for an unforgettable evening of delicious food and wonderful company!"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Second request</div><div class="worked__said"><p>"Write a notice for the stairwell, at most 60 words. Dinner on Thursday at 18:00 in the common room, 40 kr., children eat free, sign up on the list by Tuesday.</p><p>Before you write, ask me what somebody who has just moved in would want to know.</p><p>Write like a neighbour, without exclamation marks."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI asks</div><div class="worked__said"><p>"What do people with allergies do, and who do they tell?"</p></div></div>
+        <div class="worked__after">
+          <p>The three paragraphs of the second request are product, process and performance. The middle one did the most. Nobody had thought of the allergies.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Try it: the bad prompt makeover · about 10 min in your own AI tool</span>
         <p>Write the laziest version of a request you actually need ("write me a newsletter"). Improve it yourself using all three descriptions. Then give the AI the lazy version and ask it to improve the prompt. Compare what information it added and how it organized it. Run this both ways a few times and you will internalize what good description contains.</p>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Describe the product, the process, and the performance</li>
-        <li>A partner, not a vending machine, and it cannot read your mind</li>
+        <li>What you leave out, the AI fills in with a guess</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l9" data-lesson>
-      <span class="lesson__eyebrow">Lesson 09 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 09 · about 9 min</span>
       <h2>Effective prompting techniques</h2>
       <p>Prompt engineering, plainly: designing effective instructions, using ordinary communication principles plus a few AI-specific considerations. Six techniques cover most of the craft:</p>
       <div class="concept-grid">
@@ -331,6 +468,16 @@
         <div class="cc"><b><span class="n">4</span>Break tasks into steps</b><p>Rather than asking for everything at once.</p></div>
         <div class="cc"><b><span class="n">5</span>Ask it to think first</b><p>Give it room to reason before answering, especially on anything analytical.</p></div>
         <div class="cc"><b><span class="n">6</span>Define role and tone</b><p>Who it should be, and how it should sound.</p></div>
+      </div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Technique 2 in use. Poul volunteers at a library and writes the small cards that stand beside the books.</p>
+        <div class="worked__turn"><div class="worked__who">Without an example</div><div class="worked__said"><p>"A gripping and moving story about love, loss and the secrets of a small island."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Poul adds</div><div class="worked__said"><p>"This is a card our readers liked: 'Two sisters inherit a ferry. Neither of them can sail. 212 pages, large print.' Write one in the same way. The book is about a postman on Bornholm in 1962 who starts to read the letters. 180 pages."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"A postman on Bornholm opens one letter, then all of them. 1962. 180 pages."</p></div></div>
+        <div class="worked__after">
+          <p>He never explained what "short and dry" means. One card showed it.</p>
+        </div>
       </div>
       <div class="callout"><span class="furniture">The secret weapon</span><p>Ask the AI itself to improve your prompt. It will name the gaps it notices and the questions it would need answered. It cannot know the purpose you never stated, so you decide which of those gaps actually matter.</p></div>
       <div class="check" data-check="prompt">
@@ -344,15 +491,27 @@
         <span class="check__award"></span>
       </div>
       <p>The first response is a starting point. Refinement based on results is the actual work, and research finds every other fluency behavior is more common in conversations that iterate.</p>
+      <div class="prac" data-prac="l9" data-kind="write">
+        <span class="furniture">Practice</span>
+        <div class="prac__from" data-from="l1" hidden><span class="prac__sub">What you wrote in lesson 1</span><p class="prac__said"></p></div>
+        <label class="prac__q" for="pw-l9">Now write the request from lesson 1 again. Use at least three of the six techniques.</label>
+        <textarea id="pw-l9" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l9"></textarea>
+        <p class="prac__note" id="pn-l9">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l9">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l9"><li><label><input type="checkbox"> <span>It gives the background a new colleague would need</span></label></li><li><label><input type="checkbox"> <span>It says how long the text should be and what form it should have</span></label></li><li><label><input type="checkbox"> <span>It shows an example, or says what to avoid</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"Write an email to the parents in a class of nine-year-olds. We are going to the forest on Wednesday 8:30 to 13:30, in all weather. They must remember rubber boots, a packed lunch and a water bottle. Some parents read Danish slowly, so use short sentences and put the three things in a list. At most 100 words. Ask me if something is missing."</span></p><p>It took two minutes longer to write than "an email about the trip". It will probably save two rounds of corrections.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Context, examples, constraints, steps, thinking room, role</li>
-        <li>Iterate: the first response is a draft of the conversation, not the end</li>
+        <li>Treat the first response as a draft</li>
       </ul></div>
       <p class="upnext">Up next: <b>Discernment</b>, the flip side of Description.</p>
     </section>
 
     <section class="lesson" id="l10" data-lesson>
-      <span class="lesson__eyebrow">Lesson 10 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 10 · about 5 min</span>
       <h2>A closer look at Discernment</h2>
       <p>Discernment evaluates what the AI produces, how it produced it, and how it behaves. It mirrors Description exactly:</p>
       <div class="concept-grid">
@@ -361,8 +520,28 @@
         <div class="cc"><b><span class="n">3</span>Performance</b><p>How it behaved: is the style, length, and manner working for you?</p></div>
       </div>
       <p>Description and Discernment form a continuous feedback loop: what you notice while evaluating becomes what you describe better next time. And a plain truth: even the most advanced AI systems benefit from human judgment. Research behind this framework found discernment behaviors are the least practiced of all, and they drop further exactly when outputs look most polished.</p>
-      <div class="exercise"><span class="furniture">Try it: expert discernment</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Nadia has a flower shop. She put up a new sign in April and asked an AI to look at her sales figures.</p>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"Sales rose 18% in the four weeks after the sign went up. The sign works. Consider putting one up in the next street as well."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Nadia checks</div><div class="worked__said"><p>The 18% is correct. She has the figures.</p><p>"The sign works" does not follow. Mother's Day fell inside those four weeks, and it does every year.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">She writes back</div><div class="worked__said"><p>"What else could explain the rise? Compare with the same weeks last year."</p></div></div>
+        <div class="worked__after">
+          <p>The product was fine: right number, clear language. The process had a hole in it, a step from "after" to "because". She found it since she knows what May looks like in a flower shop.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Try it: expert discernment · about 15 min in your own AI tool</span>
         <p>Pick something you know deeply. Ask the AI for three different explanations of it. Grade them with your expertise: what is right, what is subtly off, what is missing. Feed back specifics and co-create an improved version. The lesson underneath: domain knowledge powers discernment, and novices struggle to evaluate outputs precisely where they most need to.</p>
+      </div>
+      <div class="prac" data-prac="l10" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l10">You asked for criticism of your plan for new opening hours. The AI answers "A really strong plan!" and suggests three small changes. What do you write back?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l10">
+          <button type="button" class="prac__opt" data-right>"Name the two most likely reasons this plan fails, and what you would need to know to judge them."</button>
+          <button type="button" class="prac__opt">"Are you sure?"</button>
+          <button type="button" class="prac__opt">"Great, write the announcement."</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">You ask for something it cannot answer with praise, and you find out what it is missing. This is performance discernment: it was agreeable when you needed it to be critical.</p><p class="prac__why">Many models give way when you doubt them, whether they were right or wrong. You learn little from the answer.</p><p class="prac__why">The plan has not been tested yet. A friendly tone says nothing about whether customers will come at eight in the morning.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Evaluate product, process, and performance, the same three lenses</li>
@@ -371,7 +550,7 @@
     </section>
 
     <section class="lesson" id="l11" data-lesson>
-      <span class="lesson__eyebrow">Lesson 11 · practice · ~25 min</span>
+      <span class="lesson__eyebrow">Lesson 11 · practice · about 3 min</span>
       <h2>The Description-Discernment loop</h2>
       <p>This four-beat loop is the operating rhythm of augmentation, the engine you run for every real task:</p>
       <div class="concept-grid">
@@ -380,7 +559,18 @@
         <div class="cc"><b><span class="n">3</span>Refine</b><p>Feedback, adjusted description, iterate.</p></div>
         <div class="cc"><b><span class="n">4</span>Integrate</b><p>Add your expertise, make final decisions, take responsibility.</p></div>
       </div>
-      <div class="exercise"><span class="furniture">The practice</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Ahmed looks after a building where the lift will be out of order for nine days. This is his whole loop.</p>
+        <div class="worked__turn"><div class="worked__who">Describe</div><div class="worked__said"><p>"A notice for the entrance. The lift is being repaired from 3 to 11 March. Half a page, large type, no technical words."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Discern</div><div class="worked__said"><p>Clear and correct. But it says "we apologise for any inconvenience" and nothing about the people on the fifth floor who cannot carry their shopping up.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Refine</div><div class="worked__said"><p>"Take the apology out. Add that anyone who needs help with shopping can ring me between 8 and 10, and leave room for my number."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Integrate</div><div class="worked__said"><p>He hangs up the notice. Then he knocks on two doors on the fifth floor, because he knows who lives there.</p></div></div>
+        <div class="worked__after">
+          <p>Two rounds were enough. The last step was never the AI's to do.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">The practice · about 25 min in your own AI tool</span>
         <p>Return to your project from lesson 7. Pick its most substantial task and run the full loop until you have something you would genuinely use. Then reflect: which side cost more effort, describing or discerning? What description patterns produced the best outcomes? Those answers are your personal fluency profile.</p>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
@@ -391,13 +581,21 @@
     </section>
 
     <section class="lesson" id="l12" data-lesson>
-      <span class="lesson__eyebrow">Lesson 12 · ~14 min</span>
+      <span class="lesson__eyebrow">Lesson 12 · about 8 min</span>
       <h2>A closer look at Diligence</h2>
       <p>The first three Ds cover effectiveness and efficiency. Diligence covers the ethical and safety half. Three components:</p>
       <div class="concept-grid">
         <div class="cc"><b><span class="n">1</span>Creation</b><p>Thoughtful choice of AI systems and engagement: what data you share, and the privacy, security, and ethics of the choice itself.</p></div>
         <div class="cc"><b><span class="n">2</span>Transparency</b><p>Honesty about AI's role with everyone who needs to know: colleagues, clients, readers, examiners.</p></div>
         <div class="cc"><b><span class="n">3</span>Deployment</b><p>Ownership: you verify, and you vouch for, the outputs you share.</p></div>
+      </div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Sofie works for a small theatre. An AI helped her with the programme for the spring season. This is what she put at the bottom of the last page.</p>
+        <div class="worked__turn"><div class="worked__who">Her statement</div><div class="worked__said"><p>"The descriptions of the plays were drafted with an AI tool from our own notes. Sofie Lind has checked every name and date and rewritten the texts about the two new plays. Mistakes are ours. Write to us if you find one."</p></div></div>
+        <div class="worked__after">
+          <p>Four sentences: what the AI did, what a person did, who is responsible, and what the reader can do. The longer model below has the same parts and suits a report or an exam paper.</p>
+        </div>
       </div>
       <p>Diligence is context-sensitive: personal, academic, and professional settings carry different disclosure and verification expectations, and your job is to know and meet the ones that apply to you.</p>
       <div class="callout"><span class="furniture">The diligence statement</span><p>"In creating this document, I collaborated with [AI tool] to assist with [specific tasks]. I affirm all AI-generated and co-created content underwent thorough review, and I revised [what you changed] where my judgment differed. The final output accurately reflects my understanding, expertise, and intended meaning. While AI assistance was instrumental, I maintain full responsibility for the content, its accuracy, and its presentation."</p></div>
@@ -412,6 +610,24 @@
         <p class="check__why">Transparency diligence is honesty with the people who receive your work, calibrated to the setting. A short statement covers it; hiding it fails the competency, and dumping raw logs is not disclosure either.</p>
         <span class="check__award"></span>
       </div>
+      <div class="prac" data-prac="l12" data-kind="find">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l12">A choir's treasurer is about to paste this into an AI tool. Mark the three lines that must come out first.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l12">
+          <button type="button" class="prac__s">We need a kind letter to a member who has not paid.</button>
+          <button type="button" class="prac__s" data-hit>Her name is Kirsten Holm, and she lives at Møllevej 12.</button>
+          <button type="button" class="prac__s" data-hit>She has been on sick leave with depression since August.</button>
+          <button type="button" class="prac__s">The fee is 900 kr. and was due on 1 October.</button>
+          <button type="button" class="prac__s" data-hit>Her CPR number is on the form I have pasted in below.</button>
+          <button type="button" class="prac__s">Let her know that she can pay in two parts.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Check my choices</button><button type="button" class="lbtn" data-prac-again hidden>Start again</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>Name and address.</strong> The AI can write "Dear member". The treasurer adds the name afterwards.</li><li><strong>Her illness.</strong> Health information has extra protection in the GDPR (Article 9). It has no place in the letter or in the chat.</li><li><strong>The CPR number.</strong> Never paste one into an AI tool. Take the whole form out.</li><li>What is left is still enough for a good letter.</li></ul>
+        <p class="src">Source: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">the GDPR, Regulation (EU) 2016/679</a>. Checked on 25 December 2026.</p>
+      </div>
+      <p><strong>If you use AI at work.</strong> Your employer has a duty as well. Article 4 of the EU's AI Act says that organisations which provide or use AI systems must take measures to support the AI literacy of their staff. The rule does not ask for a certificate, and yours from this course is a record of what you have learned, nothing more.</p>
+      <p class="src">Source: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regulation (EU) 2024/1689</a>, Article 4, as changed by <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Regulation (EU) 2026/1744</a>. Checked on 25 December 2026.</p>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Creation, transparency, deployment: choose responsibly, disclose honestly, own what you ship</li>
         <li>Disclosure norms differ by context; meeting them is part of the competency</li>
@@ -419,9 +635,9 @@
     </section>
 
     <section class="lesson" id="l13" data-lesson>
-      <span class="lesson__eyebrow">Lesson 13 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 13 · about 2 min</span>
       <h2>Conclusion, and keeping the practice alive</h2>
-      <p>The whole frame in one paragraph: four competencies, exercised across three engagement modes. Fluency develops through practice, not overnight mastery. AI systems are powerful but not magical; they are only as useful and safe as we enable them to be through thoughtful engagement.</p>
+      <p>The whole frame in one paragraph: four competencies, exercised across three engagement modes. Fluency grows with practice. How useful and how safe an AI system is depends a great deal on the person using it.</p>
       <h3>Three ways to keep practicing</h3>
       <div class="concept-grid">
         <div class="cc"><b><span class="n">1</span>A personal fluency plan</b><p>Rate yourself novice, developing, or confident per D. Pick one or two priorities. Plan practice with a timeline and success markers.</p></div>
@@ -438,84 +654,84 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Question 1 of 10</span>AI fluency is best defined as the ability to collaborate with AI in ways that are:</legend>
-            <label class="opt"><input type="radio" name="q1"><span>Fast, cheap, scalable, and automated</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>Effective, efficient, ethical, and safe</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Creative, technical, advanced, and modern</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Simple, reliable, private, and free</span></label>
-            <p class="q-why">The four adverbs are the definition: collaborating effectively, efficiently, ethically, and safely.</p>
+            <legend><span class="q-n">Question 1 of 10</span>A neighbour says: "I use AI well. I get answers in ten seconds." Which part of the definition of AI fluency is she describing?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>Effective</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>Efficient</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Ethical</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Safe</span></label>
+            <p class="q-why">Speed belongs to efficiency. Whether the answers reached her goal, were fair to others and protected people's data is still open.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 2 of 10</span>The four competencies of the 4D framework are:</legend>
-            <label class="opt"><input type="radio" name="q2"><span>Design, Development, Deployment, Debugging</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>Data, Direction, Detection, Documentation</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>Delegation, Description, Discernment, Diligence</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>Decision, Dialogue, Diagnosis, Disclosure</span></label>
-            <p class="q-why">Delegation decides, Description communicates, Discernment evaluates, Diligence takes responsibility.</p>
+            <legend><span class="q-n">Question 2 of 10</span>You need the agenda for a board meeting, a long talk about whether to merge with another club, and a chatbot for the website. Which one needs your checks for as long as it is in use?</legend>
+            <label class="opt"><input type="radio" name="q2"><span>The agenda, because the board will read it closely</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>The talk about the merger, because the topic is sensitive</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>None of them, if the instructions are good</span></label>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>The chatbot, because it answers people while you are away</span></label>
+            <p class="q-why">That is agency. Nobody reads the chatbot's answers before the visitor does, so you have to look at them regularly.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 3 of 10</span>Delegation is best described as:</legend>
-            <label class="opt"><input type="radio" name="q3"><span>Handing every routine task to AI so you can focus on strategy</span></label>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>Thoughtfully deciding what work to do with AI and what to do yourself</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Assigning AI tasks in order of difficulty</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Letting the AI choose which tasks it wants</span></label>
-            <p class="q-why">Delegation is the deciding competency; the goal is the best partnership per task, not maximum automation.</p>
+            <legend><span class="q-n">Question 3 of 10</span>Which question belongs to Delegation?</legend>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>Which part of this should I do myself?</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>What does the AI need to know?</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Is this answer correct, and how do I know?</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Who should be told that I used AI?</span></label>
+            <p class="q-why">Delegation decides who does what. The other three belong to Description, Discernment and Diligence.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 4 of 10</span>Problem awareness, a component of Delegation, means:</legend>
-            <label class="opt"><input type="radio" name="q4"><span>Knowing which AI model is newest</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>Being able to detect errors in AI output</span></label>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>Having clear goals and understanding the work before involving AI</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>Awareness of AI's societal risks</span></label>
-            <p class="q-why">If you cannot say what success looks like, no tool can help you reach it.</p>
+            <legend><span class="q-n">Question 4 of 10</span>You are about to ask an AI to plan a course evening. You notice that you cannot say what a good evening would look like. What do you do?</legend>
+            <label class="opt"><input type="radio" name="q4"><span>Ask for ten different plans and pick the nicest one</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Switch to a newer model, which will understand better what you have in mind</span></label>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>Settle the goal first, perhaps by having the AI ask you questions</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Start anyway and see where the conversation goes</span></label>
+            <p class="q-why">This is problem awareness. Without a goal you cannot judge any of the ten plans.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 5 of 10</span>Description involves communicating:</legend>
-            <label class="opt"><input type="radio" name="q5"><span>Only the exact output you want</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>What you want, how the AI should approach it, and how it should behave in the collaboration</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Your credentials, so the AI trusts you</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>As few words as possible</span></label>
-            <p class="q-why">Product, process, and performance. Most people stop at product.</p>
+            <legend><span class="q-n">Question 5 of 10</span>"Before you write, list the three weakest points in my argument." What does this sentence describe?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>The product</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>The process</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>The performance</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>The platform</span></label>
+            <p class="q-why">It says what to do on the way to the result. "Be blunt with me" would be performance, and "one page for the board" would be product.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 6 of 10</span>Product description means:</legend>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>Clearly defining what the AI should create: output, format, audience, style</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Describing a commercial product for marketing</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Telling the AI how it should reason</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Setting the AI's personality</span></label>
-            <p class="q-why">Product = the what. Process = the how. Performance = the behavior during collaboration.</p>
+            <legend><span class="q-n">Question 6 of 10</span>The AI writes a job advertisement for your workshop. It is well written and could be for any workshop in the country. What was missing from the request?</legend>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>Facts about your workshop and the job</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>A polite tone, so that the AI makes an effort</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>A clear instruction to be original and avoid all clichés</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>A longer text, with room for more detail</span></label>
+            <p class="q-why">The AI only has what you give it. Without details about your workshop you get the average of all workshops.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 7 of 10</span>Discernment is:</legend>
-            <label class="opt"><input type="radio" name="q7"><span>Accepting output when it looks professional</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Only checking spelling and formatting</span></label>
-            <label class="opt"><input type="radio" name="q7" data-correct><span>Critically evaluating AI outputs, processes, and behavior</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Choosing which AI tool to buy</span></label>
-            <p class="q-why">Discernment evaluates the product, the process that produced it, and the performance of the collaboration.</p>
+            <legend><span class="q-n">Question 7 of 10</span>An AI answers a question about your lease. The text is well organised, polite and has no spelling mistakes. What does that tell you?</legend>
+            <label class="opt"><input type="radio" name="q7"><span>That the facts are probably right, since careless answers look careless</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>That it found good sources on this topic</span></label>
+            <label class="opt"><input type="radio" name="q7" data-correct><span>That it writes well, and nothing about the facts</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>That you only need to check the parts that sound uncertain</span></label>
+            <p class="q-why">Form and content are separate. Language models write fluently when they are wrong too, and a wrong sentence can sound as sure as a right one.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 8 of 10</span>Process discernment specifically means:</legend>
-            <label class="opt"><input type="radio" name="q8"><span>Checking whether the final text has typos</span></label>
-            <label class="opt"><input type="radio" name="q8" data-correct><span>Assessing how the AI approached the task: its reasoning, logic, and attention</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Timing how long the AI takes</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Reviewing the AI's terms of service</span></label>
-            <p class="q-why">Process discernment looks at how the AI got there: logical errors, attention gaps, unsupported leaps.</p>
+            <legend><span class="q-n">Question 8 of 10</span>An AI compares two insurance offers and recommends the cheaper one. You ask a question, and it turns out that it compared the yearly price and left out the excess. What did you look at?</legend>
+            <label class="opt"><input type="radio" name="q8"><span>The product: how good the finished text is</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>The performance: how the AI behaves towards you</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>The platform: whether this is the right tool</span></label>
+            <label class="opt"><input type="radio" name="q8" data-correct><span>The process: the steps behind the recommendation</span></label>
+            <p class="q-why">The recommendation may read well, but the way to it had a hole. Looking only at the finished text, you would have missed what was left out.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 9 of 10</span>Diligence, as the framework defines it, covers:</legend>
-            <label class="opt"><input type="radio" name="q9"><span>Working hard and long hours</span></label>
-            <label class="opt"><input type="radio" name="q9" data-correct><span>Responsible use: thoughtful system choice, transparency, and accountability for outputs</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Double-checking grammar</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Keeping AI use secret to protect your advantage</span></label>
-            <p class="q-why">Creation, transparency, and deployment diligence: choose responsibly, disclose honestly, own what you ship.</p>
+            <legend><span class="q-n">Question 9 of 10</span>You want help with a reply to a difficult email from a customer. All you have is a free chatbot on your phone. What do you do first?</legend>
+            <label class="opt"><input type="radio" name="q9" data-correct><span>Explain the problem in your own words, without names or private details</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>Paste in the whole thread, so that the AI has all the context</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>Delete the customer's name and paste in the rest of the thread</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>Let the AI write to the customer directly, to save time</span></label>
+            <p class="q-why">Choosing what you share is part of Diligence. Without the name, the rest of a thread can still show who the customer is. The AI can help you just as well with "a customer who is unhappy about a late delivery".</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 10 of 10</span>Transparency diligence means:</legend>
-            <label class="opt"><input type="radio" name="q10"><span>Publishing your full chat logs</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>Using only open-source models</span></label>
-            <label class="opt"><input type="radio" name="q10" data-correct><span>Being open about AI's role in your work with those who need to know</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>Telling the AI the truth about yourself</span></label>
-            <p class="q-why">Honesty with the people who receive your work, calibrated to the norms of the context.</p>
+            <legend><span class="q-n">Question 10 of 10</span>You used AI for the first draft of a report and have checked and changed a lot. Your manager asks who wrote it. What is the best answer?</legend>
+            <label class="opt"><input type="radio" name="q10"><span>"I did. I only used AI the way other people use a spell checker."</span></label>
+            <label class="opt"><input type="radio" name="q10" data-correct><span>"AI helped with the draft. I checked it, and I stand by it."</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>"Mostly the AI, so read it with some caution."</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>"I can send you the whole chat, then you can judge for yourself."</span></label>
+            <p class="q-why">It says what the AI did and who is responsible. The spell checker makes the AI's part smaller than it was, and the warning passes the checking on to your manager.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Submit answers</button>
@@ -558,7 +774,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork), developed in collaboration with Anthropic. CC BY-NC-SA 4.0. This adaptation © 2026 AI Literacy Foundation, shared under the same license.</p>
+      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork), developed in collaboration with Anthropic. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. This adaptation © 2026 AI Literacy Foundation, shared under the same license. We shortened and rewrote the original, and added our own examples, practice, quiz questions and Danish edition. The authors of the framework publish their own material at <a href="https://aifluencyframework.org/" style="text-decoration:underline;">aifluencyframework.org</a>.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="../learn.html">← All courses</a>
         <a class="lbtn lbtn--primary" href="ai-capabilities-limitations.html">Next: AI Capabilities and Limitations →</a>
@@ -588,7 +804,7 @@
     });
   }
 </script>
-<script src="learn.js?v=55" defer></script>
+<script src="learn.js?v=57" defer></script>
 
 </body>
 </html>

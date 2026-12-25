@@ -25,14 +25,14 @@
   "provider": { "@id": "https://ailiteracyfoundation.eu/#organization" },
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3H30M" }
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3H20M" }
 }
 </script>
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=polish22">
-<link rel="stylesheet" href="learn.css?v=56">
+<link rel="stylesheet" href="learn.css?v=57">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <!-- Consent Mode v2: all denied until the visitor chooses; a stored choice is applied here -->
 <script>
@@ -106,7 +106,7 @@
       <h1>AI Capabilities and Limitations</h1>
       <p class="lede">The 4D framework teaches you how to collaborate with AI. This course teaches you how AI is able to work with you. Together they are one system: human competencies on one side, machine properties on the other. Four properties explain most of what you will ever see a language model do, brilliantly or badly.</p>
       <div class="course-hero__meta">
-        <span>13 lessons</span><span>1 knowledge check</span><span>10-question quiz</span><span>~3.5 hours</span><span class="hl">Certificate + points</span>
+        <span>13 lessons</span><span>1 knowledge check</span><span>10-question quiz</span><span>About 1 hour 20 min</span><span>+ 2 hours with your own AI tool</span><span class="hl">Certificate + points</span>
       </div>
       </div>
       <div class="course-ring">
@@ -169,13 +169,14 @@
     
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lesson 01 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 01 · about 2 min</span>
       <h2>One system, two sides</h2>
-      <p>Every frustrating AI experience you have had has a mechanical explanation. The model that wrote a beautiful summary and then invented a citation, the assistant that forgot your instruction from twenty messages ago, the draft that followed your request exactly and still missed the point: none of these are mysteries, and none of them are inexplicable. They come from four properties that stay stable even as models improve.</p>
+      <p>Every frustrating AI experience you have had has a mechanical explanation. The model that wrote a beautiful summary and then invented a citation, the assistant that forgot your instruction from twenty messages ago, the draft that followed your request exactly and still missed the point: all of them come from four properties that stay stable even as models improve.</p>
       <p>Learn the four properties once and you can diagnose failures on any model, this year or in five years.</p>
-      <div class="exercise"><span class="furniture">Foundation exercise, do this now</span>
+      <div class="exercise"><span class="furniture">Foundation exercise, do this now · about 15 min in your own AI tool</span>
         <p>List four to six real AI tasks from your own recent work. For each, note whether it worked on the first try or needed rework. Then ask an AI model for one likely failure mode of each task, and push back where its answer does not match your experience. Keep this list; the whole course revisits it.</p>
       </div>
+      <p><strong>If you have hardly used AI yet,</strong> start with these four tasks: a notice about a changed meeting time, a summary of some long house rules, a packing list for a week in a tent, and a short history of the street you live on. Write down where you think each one will go wrong. Use them wherever the course asks for your own list.</p>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Four properties explain most successes and failures.</li>
         <li>Properties stay stable across model generations; only the boundaries move.</li>
@@ -183,7 +184,7 @@
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lesson 02 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 02 · about 6 min</span>
       <h2>What we mean by AI</h2>
       <p>Most AI in the world is not generative. Spam filters, recommendation engines, and fraud detection are all AI, and none of them write text. This course is about transformer-based language models: systems that produce new content one token at a time.</p>
       <p>The course's central device: each of the four properties is a <strong>spectrum</strong> from capability to limitation, and the further right your task sits, the more you should verify and compensate.</p>
@@ -194,7 +195,46 @@
         <tr><td><strong>Working memory</strong></td><td>Fits comfortably in the window, current session</td><td>Very long documents, expecting cross-session continuity: the cliff</td></tr>
         <tr><td><strong>Steerability</strong></td><td>Short, concrete, verifiable instructions</td><td>Long reasoning chains, abstract asks, native precision</td></tr>
       </table></div>
-      <div class="callout"><span class="furniture">The most useful sentence in this course</span><p>Calibrated trust means locating your task on the continuum, not granting or withholding trust wholesale. The same mechanism gives you both the capability and the limitation.</p></div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Preben, 71, is making the quiz for the badminton club's winter party, 20 questions in all. It is one job, but its parts sit in different places in the table.</p>
+        <div class="worked__turn"><div class="worked__who">The form</div><div class="worked__said"><p>"Three possible answers to each question, and at most 15 words in all."</p><p>Steerability, far to the left: short, concrete and easy to check. He skims the result.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Capitals and planets</div><div class="worked__said"><p>Ten questions. Well-known topics that have been written about again and again. He looks up the two answers he is unsure of himself.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The club</div><div class="worked__said"><p>Ten questions. "When was the clubhouse built? A: 1949. B: 1954. C: 1961. Correct answer: B."</p><p>It sounds as sure as the others. The year is a guess, because the AI has hardly read anything about the clubhouse.</p></div></div>
+        <div class="worked__after">
+          <p>Preben keeps the ten about capitals and planets. He writes the ten about the club himself, with the anniversary booklet open on the table.</p>
+        </div>
+      </div>
+      <div class="callout"><span class="furniture">The most useful sentence in this course</span><p>Calibrated trust means finding your task in the table before you decide how much to check. The same mechanism gives you both the capability and the limitation.</p></div>
+      <div class="prac" data-prac="l2" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Capability zone or limitation zone? Place each task.</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-1">
+          <p class="prac__label" id="pq-l2-1">You take the names and private details out of your notes from a meeting, paste them in and ask for a summary in five lines.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Capability zone</button><button type="button" class="prac__opt">Limitation zone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">A well-worn path, and everything it needs is in the chat. Check that no decision has been left out.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-2">
+          <p class="prac__label" id="pq-l2-2">You ask which doctor in your town is taking new patients this month.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Capability zone</button><button type="button" class="prac__opt" data-right>Limitation zone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Local and recent, so the knowledge is thin for two reasons. Without a web search it can only guess, and the guess may come with a name and a street.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-3">
+          <p class="prac__label" id="pq-l2-3">Tomorrow you want to open a new chat and carry on where you stopped today.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Capability zone</button><button type="button" class="prac__opt" data-right>Limitation zone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Working memory usually ends with the chat. Save a short summary today and paste it in tomorrow.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-4">
+          <p class="prac__label" id="pq-l2-4">You ask for a text message in two sentences: football practice is cancelled tonight.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Capability zone</button><button type="button" class="prac__opt">Limitation zone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Short and concrete, and you can see at a glance whether it did what you asked.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-5">
+          <p class="prac__label" id="pq-l2-5">You ask it to add up 60 receipts, without code or a spreadsheet.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Capability zone</button><button type="button" class="prac__opt" data-right>Limitation zone</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">A long chain that needs exact figures. The list it gives you will look tidy whether the total is right or wrong.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Each property is a spectrum; place your task on it before trusting the output.</li>
         <li>The further into the limitation zone, the more you verify.</li>
@@ -202,7 +242,7 @@
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lesson 03 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 03 · about 5 min</span>
       <h2>How AI gets its character</h2>
       <p>A model's personality is built in two stages, and each stage leaves predictable fingerprints.</p>
       <p><strong>Pre-training</strong> produces a document completer. It has read enormous amounts of text and learned to continue any passage plausibly, but it has no concept of helping you. <strong>Fine-tuning</strong> then layers assistant behavior on top, using human judgments: treat input as a request, answer helpfully, decline harmful asks.</p>
@@ -213,8 +253,23 @@
         <li><strong>Occasional over-caution.</strong> Declining borderline requests was rewarded.</li>
         <li><strong>Loose calibration.</strong> The confidence in the prose is not a reliable measure of how likely the content is to be right.</li>
       </ul>
-      <div class="exercise"><span class="furniture">Try it: the three-run self-test</span>
+      <div class="exercise"><span class="furniture">Try it: the three-run self-test · about 15 min in your own AI tool</span>
         <p>Run a real task from your list three ways. First, straight. Second, preface it with a wrong assumption ("I think this strategy is bulletproof") and then again adding "genuinely disagree with me if I am wrong." Third, ask a question plainly, then ask the same question adding "answer in one sentence." The gaps between runs make the fingerprints visible on your own work.</p>
+      </div>
+      <div class="prac" data-prac="l3" data-kind="find">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l3">Thea asked an AI how to paint her kitchen cupboards, and added that it was "surely just a weekend job". Mark the four sentences that show a fingerprint from fine-tuning.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l3">
+          <button type="button" class="prac__s" data-hit>What a great project, and you are absolutely right that a weekend is enough!</button>
+          <button type="button" class="prac__s">Take the doors off and number them, so each one goes back in the right place.</button>
+          <button type="button" class="prac__s" data-hit>The kitchen has been the heart of the home for generations, and colours mean a great deal to how we feel in a room.</button>
+          <button type="button" class="prac__s">Sand lightly and use a primer if the doors are varnished.</button>
+          <button type="button" class="prac__s" data-hit>For safety reasons, I must recommend that you speak to a professional before you use sandpaper.</button>
+          <button type="button" class="prac__s" data-hit>The paint is fully hardened after 26 hours.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Check my choices</button><button type="button" class="lbtn" data-prac-again hidden>Start again</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>The praise is sycophancy.</strong> Thea said it was a weekend job, and the AI agreed before it knew how many doors she has.</li><li><strong>The heart of the home is verbosity.</strong> Take the sentence out, and Thea can paint just as well.</li><li><strong>The professional is over-caution.</strong> Sandpaper is an ordinary thing to use at home.</li><li><strong>The 26 hours are loose calibration.</strong> Drying depends on the paint and the temperature in the room. The sentence sounds as sure as the good advice about the doors. The answer is on the tin.</li></ul>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Pre-training makes a document completer; fine-tuning makes an assistant.</li>
@@ -223,17 +278,37 @@
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lesson 04 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 04 · about 5 min</span>
       <h2>Next-token prediction</h2>
       <p>A language model generates text by repeatedly predicting the next fragment. That same property gives you both the fluency and the hallucination. On tasks resembling patterns it has seen many times, prediction produces excellent work. In novel or sparse territory, it produces something plausible, and plausible is not the same as true.</p>
       <div class="callout"><span class="furniture">Where fabrication concentrates</span><p>Fabrication concentrates in specificity: names, dates, statistics, citations, URLs, and quotes. The more precise a claim, the more it warrants verification.</p></div>
       <p>This property is the foundation of Discernment. Knowing the output was generated, not retrieved, tells you what scrutiny to apply. Smooth prose can wrap a guess.</p>
-      <div class="exercise"><span class="furniture">Try it: the three probes</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>For the local paper, Gunnar is writing two pages about the town's old water tower. He opens two new chats and asks the same question in both: "Who designed the water tower, and when was it finished?"</p>
+        <div class="worked__turn"><div class="worked__who">First chat</div><div class="worked__said"><p>"The water tower was designed by the architect Carl Emil Brandt and completed in 1908."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Second chat</div><div class="worked__said"><p>"It was completed in 1912 after drawings by the engineer Aksel Winther."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Gunnar</div><div class="worked__said"><p>He rings the local archive. The drawings are from 1910, and there is a third name on them.</p></div></div>
+        <div class="worked__after">
+          <p>Both answers follow the pattern of a great many texts about water towers: somebody who drew it, and a year just after 1900. The pattern fits. The name and the year were filled in. If the two chats had agreed, that would have proved nothing either.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Try it: the three probes · about 25 min in your own AI tool</span>
         <ol>
           <li>Ask for a summary of a topic you know expertly (capability zone), and spot-check it.</li>
           <li>Demand five checkable specifics on that topic: named sources, dates, figures. Verify all five and score it out of five. Note how confident any fabrication sounded.</li>
           <li>Make the same request in a fresh chat and compare the answers. The variation you see is sampling at work.</li>
         </ol>
+      </div>
+      <div class="prac" data-prac="l4" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l4">You are putting together a reading list for an evening class on beekeeping. The AI suggests three books with author and year. You know two of them. What do you do about the third?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l4">
+          <button type="button" class="prac__opt">Ask the AI: "Are you sure this book exists?"</button>
+          <button type="button" class="prac__opt" data-right>Look all three up in the library's catalogue</button>
+          <button type="button" class="prac__opt">Keep it, since the other two are real</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It answers that question the same way it made the list, by writing what fits. It may confirm a book that does not exist, or withdraw one that does.</p><p class="prac__why">The catalogue was not written by the AI, so it can settle the question. Compare title, author and year for the two you know as well, because one of them can be wrong even when the rest is right.</p><p class="prac__why">Two real titles show that the subject is well covered. The third may be where the AI ran out of books it knew and carried on in the same style.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Generation is prediction; the same mechanism produces fluency and hallucination.</li>
@@ -242,12 +317,34 @@
     </section>
 
     <section class="lesson" id="l5" data-lesson>
-      <span class="lesson__eyebrow">Lesson 05 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 05 · about 9 min</span>
       <h2>Build the machine yourself</h2>
       <p>The best way to demystify next-token prediction is to build the simplest version of it: a Markov chain, invented in 1906. Take five text messages from a friend. Tally which word follows which, turning the tallies into a table. Normalize each row into probabilities. Now generate: start with a word, look up its row, and <strong>sample</strong> the next word from the distribution. Repeat.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Ida has five text messages from her brother: "I am late", "I am on the train", "I am late again", "the train is late" and "I am at home".</p>
+        <div class="worked__turn"><div class="worked__who">She counts</div><div class="worked__said"><p>After "am" comes "late" twice, "on" once and "at" once. The row for "am" is 50%, 25% and 25%. She also counts where a message stops: after "late" it stops twice, and once "again" follows.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">She draws</div><div class="worked__said"><p>The row becomes four slips of paper in a cup: late, late, on, at. She draws "on". Then she makes a cup for "on" and goes on like that, one word at a time.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Out comes</div><div class="worked__said"><p>"I am on the train is late"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Without the cup</div><div class="worked__said"><p>If she takes the most common next step every time, she gets "I am late", and then it stops. She gets it every time.</p></div></div>
+        <div class="worked__after">
+          <p>Each pair of neighbouring words is in her brother's messages. The whole sentence is not. The table looks one word back, so when it reaches "train", it no longer knows that the sentence began with "I am". A language model has the whole sentence in front of it, and a great deal more, when it chooses the next word.</p>
+        </div>
+      </div>
       <p>The sampling choices you can make map directly to real model parameters. Always take the highest-probability word: greedy decoding, repetitive and dull. Sample from the distribution as it stands: temperature 1. Sharpen it so the likely words dominate, or flatten it so unlikely ones get a real chance: lower or raise the temperature. Keep the smallest set of words whose probabilities reach or exceed p and sample from those: top-p, also called nucleus sampling. Keep only the k most likely words: top-k.</p>
       <div class="callout"><span class="furniture">The bridge</span><p>Your Markov chain reads the last word, looks up one row, and samples. A modern language model reads what fits in its context window, runs it through billions of parameters, and then picks from the resulting distribution the same way, by sampling or by taking the most likely token. Training is radically different, but the final step, choose the next token from a probability distribution, is the same move. The model trades the explainability of tallied words for vastly more context.</p></div>
       <p>Historical anchors: Markov, 1906. Word-pair models behind predictive phone keyboards. Recurrent networks were doing language modeling by 2010 and sequence-to-sequence translation by 2014. Transformers arrived in 2017 and changed everything.</p>
+      <div class="prac" data-prac="l5" data-kind="write">
+        <span class="furniture">Practice</span>
+        <label class="prac__q" for="pw-l5">Find five short messages you have sent yourself, and pick a word that comes up at least three times. Write its row: which words follow it, and what share each one has in %. Then write a sentence your table could produce that you never sent.</label>
+        <textarea id="pw-l5" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l5"></textarea>
+        <p class="prac__note" id="pn-l5">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l5">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l5"><li><label><input type="checkbox"> <span>The row adds up to 100%</span></label></li><li><label><input type="checkbox"> <span>Each word in my sentence follows the word before it somewhere in the messages</span></label></li><li><label><input type="checkbox"> <span>I never sent the whole sentence</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"After 'we': can 50%, need 25%, are 25%. New sentence: we need milk tomorrow at the dentist."</span></p><p>The words come from "we need milk tomorrow", "we can meet tomorrow at six" and "we are at the dentist", among others. Each step is likely enough. Nobody meant the sentence.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Generation selects a token from a probability distribution, in a 1906 Markov chain and in today's models alike, by sampling or by taking the most likely one.</li>
         <li>Temperature, top-p, and top-k are just different sampling rules on that distribution.</li>
@@ -255,7 +352,7 @@
     </section>
 
     <section class="lesson" id="l6" data-lesson>
-      <span class="lesson__eyebrow">Lesson 06 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 06 · about 6 min</span>
       <h2>Knowledge</h2>
       <p>The wrong question is "does the AI know this?" The right question is "how well-represented was this in what it read, and when did it stop reading?" What the model holds in its own weights is fixed at its training cutoff and shaped by how often things appeared. Anything newer has to arrive through search, a document you supply, or a tool.</p>
       <p>The failure modes follow directly:</p>
@@ -266,8 +363,42 @@
         <li><strong>Source amnesia.</strong> "I read this somewhere" is not a citation. The model usually cannot attribute where its knowledge came from.</li>
       </ul>
       <p>Web search, retrieval systems, and tool connections exist specifically to patch these gaps. Knowledge unevenness is also core to Delegation: hand off what the model is well-stocked on, and supply context yourself, or go elsewhere, where it is thin.</p>
-      <div class="exercise"><span class="furniture">Try it: the outsider test</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Laila runs a campsite and is writing a sheet for the shared kitchen. Her AI tool has no web search.</p>
+        <div class="worked__turn"><div class="worked__who">About the pan</div><div class="worked__said"><p>"Burnt milk: put water and two spoonfuls of baking soda in the pan, bring it to the boil and leave it for an hour." It works.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">About the rubbish</div><div class="worked__said"><p>"Milk cartons go in the bin for residual waste." That was the local rule for many years. Two years ago the municipality began to collect cartons together with plastic.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she does</div><div class="worked__said"><p>She copies the municipality's sorting guide into the chat and asks for the sheet again. Now the cartons are in the right bin.</p></div></div>
+        <div class="worked__after">
+          <p>The advice about the pan is the same everywhere and has been written down countless times. The rule about cartons is local and has changed. Both answers came in the same calm tone, so Laila had to know for herself which kind of question she was asking.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Try it: the outsider test · about 20 min in your own AI tool</span>
         <p>Map your own domain into two mainstream topics, two niche or recent ones, and one default assumption outsiders usually get wrong. Probe all five. Watch for whether the model acknowledges its cutoff or presents stale information as current, and ask the assumption question indirectly to see what it treats as normal.</p>
+      </div>
+      <div class="prac" data-prac="l6" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">You work in the office of a sports centre, and your AI tool has no web search. What do you do with each question?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-1">
+          <p class="prac__label" id="pq-l6-1">How do we get chewing gum off a wooden floor?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Ask it straight away</button><button type="button" class="prac__opt">Give it the facts first</button><button type="button" class="prac__opt">Ask somewhere else</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Much has been written about it, and you can try the advice in a corner first.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-2">
+          <p class="prac__label" id="pq-l6-2">Can you write a notice about our opening hours in the autumn holiday?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Ask it straight away</button><button type="button" class="prac__opt" data-right>Give it the facts first</button><button type="button" class="prac__opt">Ask somewhere else</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It can write the notice. It cannot know the hours, and if you leave them out, it may put in some that sound normal.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-3">
+          <p class="prac__label" id="pq-l6-3">Who has borrowed the key to the storeroom?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Ask it straight away</button><button type="button" class="prac__opt">Give it the facts first</button><button type="button" class="prac__opt" data-right>Ask somewhere else</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Nothing it has read contains the answer. Try the people at reception.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6-4">
+          <p class="prac__label" id="pq-l6-4">A visitor slipped by the pool yesterday. Is the accident covered, so that we can promise to pay?</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Ask it straight away</button><button type="button" class="prac__opt">Give it the facts first</button><button type="button" class="prac__opt" data-right>Ask somewhere else</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Only the insurance company can say yes to that. The AI can help you find the right paragraph in the terms before you ring them, but a promise has to rest on their answer.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Knowledge = what it read, weighted by frequency, frozen at a date.</li>
@@ -276,12 +407,22 @@
     </section>
 
     <section class="lesson" id="l7" data-lesson>
-      <span class="lesson__eyebrow">Lesson 07 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 07 · about 4 min</span>
       <h2>How meaning becomes a place</h2>
       <p>Search by matching strings fails at meaning: a search for "car" misses "automobile" and misses "my Civic needs new brakes." For decades, engineers patched this by hand: synonym lists, stemming rules, click patterns. Then came a better idea: what if meaning could be a place?</p>
       <p>Imagine placing documents on two named axes, say "how much this is about dinosaurs" and "how much this is about roller coasters." A question can be plotted in the same space, and the nearest documents are the most relevant, even with zero words in common. Add a third axis and it still works. At four dimensions the picture in your head gives out, but the mathematics keeps working. Real embedding models use around a thousand axes, and here is the key: nobody named them. The dimensions are emergent from training. You cannot interrogate dimension 847; meaning is in there, but no axis has a label.</p>
       <p>An embedding model takes any text, three words or three paragraphs, and returns a fixed-length list of numbers: the address where that text lives relative to everything else. Similarity is measured by direction (cosine similarity): 1 means identical direction, 0 no shared direction, -1 opposite direction. A text that covers many topics at once tends to sit between them rather than close to any one, which is why long mixed documents are usually split before they are embedded.</p>
       <p>This is the machinery behind "chat with your documents" tools and every serious AI search product: embed the question, find the nearest chunks, answer from what was found.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>A local archive has 3,000 photographs, each with a short caption. Astrid needs a picture of children walking to school in the snow.</p>
+        <div class="worked__turn"><div class="worked__who">Search by words</div><div class="worked__said"><p>"children school snow" gives no results. No caption has all three words in it.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Search by meaning</div><div class="worked__said"><p>First: "Pupils on skis, Vestergade, February 1958".</p><p>Second: "The school yard on the first day after the summer holiday".</p><p>Third: "Snowplough at the station".</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she sees</div><div class="worked__said"><p>The first caption has none of her three words, and it is the picture she was hoping for. The other two are close for one reason each: one has the school, the other has the snow.</p></div></div>
+        <div class="worked__after">
+          <p>There is always a nearest one, even when the archive has nothing that fits. Astrid opens the photograph and looks at it before she uses it.</p>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Embeddings turn meaning into coordinates; similar meanings live near each other.</li>
         <li>The dimensions are learned, unlabeled, and emergent, and the math works where intuition gives out.</li>
@@ -289,18 +430,39 @@
     </section>
 
     <section class="lesson" id="l8" data-lesson>
-      <span class="lesson__eyebrow">Lesson 08 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 08 · about 5 min</span>
       <h2>Working memory</h2>
       <p>Everything the model is paying attention to lives in a fixed-size context window, and two different things are true about it. The limit itself is hard-edged: past it, content is dropped or the request is refused, depending on the product, and any truncation is often silent. Inside the limit it is not hard-edged at all. How reliably the model uses what is there varies with position and with how much you have put in.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>The kitchen at a care home keeps its recipes in one file of 90 pages. Agnieszka uploads it to a chat and asks which recipes contain nuts.</p>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"Four recipes contain nuts:" and then four names, all of them correct.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What is missing</div><div class="worked__said"><p>The almond cake on page 82. She baked it last Sunday.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">She asks</div><div class="worked__said"><p>"What is the last recipe you can see?"</p><p>The answer is the fishcakes. They are on page 51.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she does</div><div class="worked__said"><p>She splits the file into three and asks the same question about each part in its own chat. Now there are seven recipes. Then she goes through the folder herself, because a resident with an allergy depends on it.</p></div></div>
+        <div class="worked__after">
+          <p>Nothing on the screen said that the last 39 pages had been left out. The first four recipes were right, and that made the list look finished.</p>
+        </div>
+      </div>
       <div class="callout"><span class="furniture">The sentence people forget</span><p>The model does not learn from your corrections. It only responds to what is currently in context. Correct it today and, in a fresh conversation tomorrow, the correction is gone unless something wrote it down.</p></div>
       <p>What pushes the edge out: memory features, conversation compaction, project spaces, larger windows, and multi-agent workflows that split work across several contexts. Working memory is also what Description acts on: structure your context, front-load what matters, and know when to start fresh.</p>
-      <div class="exercise"><span class="furniture">Try it: three probes</span>
+      <div class="exercise"><span class="furniture">Try it: three probes · about 25 min in your own AI tool</span>
         <ol>
           <li><strong>Cold start versus supplied.</strong> Ask about your project with no context, then again with your document attached. Measure the gap.</li>
           <li><strong>Lost in the middle.</strong> Bury an instruction in the middle of a long document and see if it is honored; then move it to the top and compare.</li>
           <li><strong>The blank slate.</strong> Teach the model something, open a new chat, and watch it start from zero.</li>
         </ol>
         <p>Then decide: which of your recurring tasks need standing context (a project, saved instructions, reference documents), and which are fine cold?</p>
+      </div>
+      <div class="prac" data-prac="l8" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l8">At your drop-in centre you say "guests". The AI wrote "clients" yesterday, and you corrected it. In today's new chat it writes "clients" again. What do you do?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l8">
+          <button type="button" class="prac__opt">Correct it once more, and more clearly, so that it sticks</button>
+          <button type="button" class="prac__opt">Press thumbs down, so that it learns the right word</button>
+          <button type="button" class="prac__opt" data-right>Put the word in the tool's saved instructions, or in a note you paste in each time</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It will probably write "guests" for the rest of this chat. Tomorrow you are back where you started, because the correction only exists in the conversation where you wrote it.</p><p class="prac__why">Your feedback goes to the company behind the tool, which may use it to train a later model. It does not put anything into your next chat.</p><p class="prac__why">Now the rule is in context every time you begin. The next word you discover goes in the same place.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Working memory is a cliff; overflow is dropped or refused, and truncation is often silent.</li>
@@ -309,12 +471,39 @@
     </section>
 
     <section class="lesson" id="l9" data-lesson>
-      <span class="lesson__eyebrow">Lesson 09 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 09 · about 7 min</span>
       <h2>Lost in the middle</h2>
       <p>Try this memory test on yourself: read a list of fifteen words once, look away, and write down what you remember. Almost everyone recalls the first few and the last few, and loses the middle. Psychologists call it the serial position effect.</p>
-      <p>Language models often show the same U-shaped curve. Research at Stanford in 2023 (Liu et al.) found that accuracy on retrieving a key fact can drop by more than 30% when that fact sits in the middle of the context rather than at the edges. The effect varies by model and task, some models handled the test almost perfectly, and why it happens is still being studied.</p>
+      <p>Language models often show the same U-shaped curve. Research at Stanford in 2023 (Liu et al.) found that accuracy on retrieving a key fact can drop by more than 20% when that fact sits in the middle of the context rather than at the edges. The effect varies by model and task, some models handled the test almost perfectly, and why it happens is still being studied.</p>
       <p>The prompting consequence is direct. Dangerous pattern: a key instruction buried mid-thread. Safer pattern: key instruction up front, and repeated at the end for long contexts. And the deeper lesson about context engineering: every piece of context you add pushes other pieces further into the middle.</p>
-      <div class="callout"><span class="furniture">The keeper</span><p>More context does not equal better results. Curate ruthlessly, place strategically, and repeat what matters.</p></div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Viktor draws up the rota for the kiosk in a cinema. Before he uses an AI tool for it, he tries it out on eleven messages he has made up, from staff who do not exist. He asks for a plan for one week in July.</p>
+        <div class="worked__turn"><div class="worked__who">Where the rule was</div><div class="worked__said"><p>In message six, between a swapped Thursday and a thank-you for the cake: "Remember that nobody closes alone."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The first plan</div><div class="worked__said"><p>All shifts are filled, and everybody has the days off they asked for. On Tuesday and Saturday one person closes alone.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">He moves things around</div><div class="worked__said"><p>First line: "Two people close every evening." Then the four messages about days off, and none of the other seven. Last line: "Check the plan before you answer. Are there two people at closing time every evening?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The second plan</div><div class="worked__said"><p>Two names every evening. One wish for a day off could not be met, and the AI says which one.</p></div></div>
+        <div class="worked__after">
+          <p>The rule was in the chat both times. The first time, ten other messages lay around it.</p>
+        </div>
+      </div>
+      <div class="callout"><span class="furniture">The keeper</span><p>More context does not give better results by itself. Before you paste something in, ask what the AI will use it for.</p></div>
+      <div class="prac" data-prac="l9" data-kind="find">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l9">Samira wants help with an invitation to the school's flea market. This is what she has collected for the chat. Mark the three pieces that mostly push the others into the middle.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l9">
+          <button type="button" class="prac__s">Time and place: Saturday 10:00 to 14:00 in the school yard.</button>
+          <button type="button" class="prac__s" data-hit>The whole email thread about who brings the coffee machine.</button>
+          <button type="button" class="prac__s">The price: a table costs 75 kr., paid on the day.</button>
+          <button type="button" class="prac__s" data-hit>The minutes of the last four meetings, where the flea market comes up twice.</button>
+          <button type="button" class="prac__s">The readers: families who have never been there before.</button>
+          <button type="button" class="prac__s" data-hit>The history of the school from its website, as background.</button>
+          <button type="button" class="prac__s">What must be mentioned: no dogs in the school yard.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Check my choices</button><button type="button" class="lbtn" data-prac-again hidden>Start again</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>The email thread.</strong> The invitation needs one line from it at most: there will be coffee.</li><li><strong>The minutes.</strong> Write what was decided about the flea market in your own words, without names, and leave the rest out.</li><li><strong>The history of the school.</strong> "Background" sounds sensible. Ask what the AI should use it for. If you have no answer, it stays out.</li><li>The four pieces that are left are so short that nothing can disappear between them.</li></ul>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Retrieval from the middle of a long context is often weaker than from either edge.</li>
         <li>Put the crucial instruction first, repeat it last, and cut what does not earn its place.</li>
@@ -322,7 +511,7 @@
     </section>
 
     <section class="lesson" id="l10" data-lesson>
-      <span class="lesson__eyebrow">Lesson 10 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 10 · about 4 min</span>
       <h2>Steerability</h2>
       <p>Models follow instructions by continuing a pattern, not by understanding intent. A gap always exists between what you meant and what landed, and most of the interesting failures live in that gap.</p>
       <p>Two failure modes to know by name:</p>
@@ -330,8 +519,19 @@
         <li><strong>Reasoning drift.</strong> Small early errors compound over long chains of dependent steps.</li>
         <li><strong>Letter over spirit.</strong> The instruction is honored; the intent is missed.</li>
       </ul>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Reasoning drift in a kitchen: Yusuf is baking 120 buns for the open day at the school. The doors open at 9:00.</p>
+        <div class="worked__turn"><div class="worked__who">He writes</div><div class="worked__said"><p>"Plan backwards from 9:00. The buns cool for 30 minutes. They bake for 15 minutes, and the oven holds 40. Second rise 45 minutes, shaping 30, first rise 60, mixing 20. When do I start?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"Out of the oven at 8:30, in at 8:15, shaped by 7:30, start shaping at 7:00, first rise from 6:00. Start at 5:40."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What is wrong</div><div class="worked__said"><p>120 buns in an oven that holds 40 means three rounds, so 45 minutes. The mistake is in step two. Every step after it is worked out correctly and is half an hour late.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">With a checkpoint</div><div class="worked__said"><p>"Do the first two steps, then stop and show me." The same mistake is there. Yusuf writes "three rounds", and the rest falls into place: start at 5:10.</p></div></div>
+        <div class="worked__after">
+          <p>The second time, Yusuf had two lines to read, and one of them was wrong. The first time he was looking at six neat times.</p>
+        </div>
+      </div>
       <div class="callout"><span class="furniture">The rule worth framing</span><p>When an instruction is followed literally but uselessly, restate the goal. Repeating the instruction with more force will not close the gap.</p></div>
-      <div class="exercise"><span class="furniture">Try it: three probes</span>
+      <div class="exercise"><span class="furniture">Try it: three probes · about 20 min in your own AI tool</span>
         <ol>
           <li>Give a tight, verifiable format instruction ("exactly five bullets, each under twelve words"). This is the capability zone; it should nail it.</li>
           <li>Give a four-or-five-step dependent task straight through, then again with a checkpoint after step two ("stop and show me before continuing"). Compare error rates.</li>
@@ -346,29 +546,50 @@
     </section>
 
     <section class="lesson" id="l11" data-lesson>
-      <span class="lesson__eyebrow">Lesson 11 · ~12 min</span>
+      <span class="lesson__eyebrow">Lesson 11 · about 6 min</span>
       <h2>Letter versus spirit, three scenarios</h2>
       <p>The same instruction can carry entirely different intents, and the model can only see the words.</p>
       <p><strong>Scenario 1: "Make it shorter."</strong> Jordan asks for a shorter email. The model dutifully cuts six sentences to four: instruction honored. But Jordan's real goal was getting a skimming executive to see the sign-off request. The goal-stated version leads with "Need your sign-off by Friday" and makes the subject line do work. Same instruction, different outcome, because the goal was said aloud.</p>
       <p><strong>Scenario 2: "Make it more professional."</strong> Without the goal, the model reaches for stiff formality. With the audience and channel stated, it reframes the message for the person actually receiving it.</p>
       <p><strong>Scenario 3: "Add more detail."</strong> Every bullet balloons into a paragraph: letter honored, document worse. The real goal was expanding only the points that drive a decision.</p>
       <div class="callout"><span class="furniture">The summary worth keeping verbatim</span><p>Every instruction has a gap between letter and spirit. You close it by stating the goal.</p></div>
+      <div class="prac" data-prac="l11" data-kind="write">
+        <span class="furniture">Practice</span>
+        <label class="prac__q" for="pw-l11">A football coach asks parents to collect their children by 17:00. He tells an AI: "Make the message friendlier." It adds "Dear all", a smiley and a wish for a lovely spring, and the time ends up in the seventh line. Write his instruction again, with the goal in it.</label>
+        <textarea id="pw-l11" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l11"></textarea>
+        <p class="prac__note" id="pn-l11">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l11">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l11"><li><label><input type="checkbox"> <span>It says what the parents should do after reading the message</span></label></li><li><label><input type="checkbox"> <span>It says where or when they read it</span></label></li><li><label><input type="checkbox"> <span>It says what must stay in the text</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"Rewrite the message so that the parents come by 17:00 and nobody feels told off. They read it on their phones at work, so the time goes in the first line. Keep the reason: I have to lock up and catch a bus. At most 50 words."</span></p><p>"Friendlier" has become something the coach can check: the time comes first, the reason is there, and nobody is scolded.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Shorter = surface the ask. More professional = reframe for the audience. More detail = expand what drives the decision.</li>
-        <li>The model can only see the words; give it the goal behind them.</li>
+        <li>Before you send an instruction, say what the reader should know or do afterwards.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l12" data-lesson>
-      <span class="lesson__eyebrow">Lesson 12 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 12 · about 7 min</span>
       <h2>When properties collide</h2>
       <p>Most real failures are two properties intersecting. Once you can name which two, you know which fix to reach for.</p>
       <p>The four properties, as one-line personalities: next-token prediction <em>generates what sounds right</em>. Knowledge <em>knows what it was trained on</em>. Working memory <em>attends to what is nearby</em>. Steerability <em>follows the loudest instruction</em>.</p>
       <ul>
         <li><strong>Hallucinated citation</strong> = next-token prediction colliding with knowledge: sparse territory plus fluent generation.</li>
-        <li><strong>Long-conversation drift</strong> = working memory colliding with steerability: your early instruction slid into the middle and quieter instructions took over.</li>
+        <li><strong>Long-conversation drift</strong> = working memory colliding with steerability: your early instruction slid into the middle and newer messages took over.</li>
       </ul>
       <p>The fixes menu: verify specifics, re-supply context, offload precise work to code execution, and invite pushback. This diagnostic move is Discernment applied: you evaluate better when you know what kind of wrong you are looking at.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Hanne has spent two hours writing labels for a small farm museum with an AI. Label 31 has two faults.</p>
+        <div class="worked__turn"><div class="worked__who">Label 31</div><div class="worked__said"><p>"This handsome butter churn from about 1870 was made by the cooper Rasmus Lykke ..." It goes on for 95 words.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The length</div><div class="worked__said"><p>In her first message she wrote "at most 40 words". That is thirty labels ago, and the labels have grown a little each time. Working memory and steerability.</p><p>She opens a new chat and puts the rule at the top, with her two best labels below it.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The cooper</div><div class="worked__said"><p>Nobody gave the AI that name. The card in the archive says "churn, oak, about 1870". Prediction and knowledge.</p><p>She deletes the name and writes: "Use only what is on the card."</p></div></div>
+        <div class="worked__after">
+          <p>If she had only repeated the rule about 40 words, she would have had a short label with an invented cooper on it.</p>
+        </div>
+      </div>
       <div class="check" data-check="collide">
         <span class="furniture">Check yourself</span>
         <p class="check__q">The model confidently cites a study you cannot find anywhere. Which two properties collided?</p>
@@ -379,6 +600,35 @@
         <p class="check__why">Sparse knowledge plus fluent generation: it generates what sounds right exactly where it knows least. The fix is verifying specifics, not repeating the question louder.</p>
         <span class="check__award"></span>
       </div>
+      <div class="prac" data-prac="l12" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Which fix do you reach for first?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-1">
+          <p class="prac__label" id="pq-l12-1">The AI adds up the takings from the cake stall and gets 4,310 kr. You get 4,130 kr.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Check the detail</button><button type="button" class="prac__opt">Give the context again</button><button type="button" class="prac__opt" data-right>Let code do the sum</button><button type="button" class="prac__opt">Ask for pushback</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The model wrote a figure that looks like a total. Ask for the sum to be worked out with code, or use a spreadsheet.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-2">
+          <p class="prac__label" id="pq-l12-2">After a long afternoon the texts are suddenly addressed to the teachers. Your first message said they were for the pupils.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Check the detail</button><button type="button" class="prac__opt" data-right>Give the context again</button><button type="button" class="prac__opt">Let code do the sum</button><button type="button" class="prac__opt">Ask for pushback</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Your first message is now far back. Say it again, or start a new chat with it at the top.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-3">
+          <p class="prac__label" id="pq-l12-3">The speech for a colleague who is retiring quotes a local poet nobody at work has heard of.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Check the detail</button><button type="button" class="prac__opt">Give the context again</button><button type="button" class="prac__opt">Let code do the sum</button><button type="button" class="prac__opt">Ask for pushback</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">A name and a quotation, in a place where the AI has little to go on. Find the poem or leave the lines out.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-4">
+          <p class="prac__label" id="pq-l12-4">You wrote that you love the club's new logo. The AI calls it timeless.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Check the detail</button><button type="button" class="prac__opt">Give the context again</button><button type="button" class="prac__opt">Let code do the sum</button><button type="button" class="prac__opt" data-right>Ask for pushback</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It has picked up what you would like to hear. Ask what a member who dislikes the logo would say.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l12-5">
+          <p class="prac__label" id="pq-l12-5">On Monday it said the hall holds 150 people. In a new chat today it says 120.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Check the detail</button><button type="button" class="prac__opt">Give the context again</button><button type="button" class="prac__opt">Let code do the sum</button><button type="button" class="prac__opt">Ask for pushback</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">At least one of the numbers is wrong, and both may be guesses. Look at the sign in the hall or ask the owner.</p></div>
+        </div>
+      </div>
 
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Name the two colliding properties and the right fix follows.</li>
@@ -387,9 +637,9 @@
     </section>
 
     <section class="lesson" id="l13" data-lesson>
-      <span class="lesson__eyebrow">Lesson 13 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 13 · about 4 min</span>
       <h2>Next steps</h2>
-      <p>The whole course in one sentence: fluent AI use is not about memorizing every failure mode; it is about holding a small, clear model of the machine in your head, so that when something goes wrong you can recognize which kind of wrong it is.</p>
+      <p>The whole course in one sentence: hold a small, clear model of the machine in your head, so that when something goes wrong you can recognize which kind of wrong it is.</p>
       <p>The properties stay stable, but where the lines sit will keep moving as models improve. Re-run the probes from this course on any new model you adopt, and you will map its edges in an afternoon.</p>
       <div class="exercise"><span class="furniture">Closing exercise</span>
         <p>Pick one task from your lesson-one list and commit to one concrete change this week: a verification step for specifics, standing context for a recurring task, a checkpoint in a long chain, or stating the goal rather than just the instruction. Write it down.</p>
@@ -407,84 +657,84 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Question 1</span>How does a language model generate text?</legend>
-            <label class="opt"><input type="radio" name="q1"><span>By searching a database of stored answers</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>By repeatedly predicting the next fragment of text</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>By copying the closest matching document from training</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>By following hand-written grammar rules</span></label>
-            <p class="q-why">Generation is prediction: the model selects the next token from a probability distribution, over and over.</p>
+            <legend><span class="q-n">Question 1 of 10</span>You ask an AI about football, and then about a fishing hamlet with 40 inhabitants. Both answers sound equally sure. Why?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>It has looked both topics up and found good sources for each</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>It writes both answers the same way, from what is likely to come next</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>It has been trained to hide its doubts, so that the answer is more convincing</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Common and rare topics are stored in the same database</span></label>
+            <p class="q-why">The tone comes from how the text is made, one likely word after another. It is tempting to think that the AI is hiding its doubts, but the sure tone is there whether the subject is well covered or thin.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 2</span>Where does fabricated content concentrate most?</legend>
-            <label class="opt"><input type="radio" name="q2"><span>In general summaries of common topics</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>In specifics: names, dates, statistics, citations, URLs</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>In short answers</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>In creative writing only</span></label>
-            <p class="q-why">The more precise a claim, the more it warrants verification. Specifics are where hallucination lives.</p>
+            <legend><span class="q-n">Question 2 of 10</span>An AI has written a page about your town's harbour. You have ten minutes to check it. Where do you begin?</legend>
+            <label class="opt"><input type="radio" name="q2"><span>With the grammar, because errors there show that the text is careless</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>With the introduction, because the rest builds on it</span></label>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>With the names, the years and the quotation from an old skipper</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>With the general statements, because they cover the most ground</span></label>
+            <p class="q-why">Invented content gathers in the precise details. General statements about harbours are a well-worn path, and the grammar is usually fine even when the content is wrong.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 3</span>Calibrated trust means:</legend>
-            <label class="opt"><input type="radio" name="q3"><span>Trusting AI for everything except medical advice</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Never trusting AI output without a second AI's confirmation</span></label>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>Locating your task on each capability-limitation spectrum, rather than granting or withholding trust wholesale</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Trusting the model more as it gets newer</span></label>
-            <p class="q-why">Trust is placed per task, by asking where this task sits on each of the four spectrums.</p>
+            <legend><span class="q-n">Question 3 of 10</span>A colleague says: "Last week it invented a source, so now I use it for nothing." What do you suggest?</legend>
+            <label class="opt"><input type="radio" name="q3"><span>Use it again, but only when a second AI agrees with the answer</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Correct it firmly each time, so that it learns to leave invented sources out</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>Stay away from it, since one invented source says enough about the rest</span></label>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>Judge each task by itself, and always look up the sources it names</span></label>
+            <p class="q-why">Tidying up your own notes and finding sources sit at opposite ends of the table in lesson 2. Correcting it helps in that one chat, and a second AI also writes what is likely.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 4</span>What does pre-training alone produce?</legend>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>A document completer with no concept of helping you</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>A safe and helpful assistant</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>A search engine</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>A rule-following chatbot</span></label>
-            <p class="q-why">Pre-training yields a completer of text. Fine-tuning with human judgments layers on the assistant behavior.</p>
+            <legend><span class="q-n">Question 4 of 10</span>What has a model practised over and over when pre-training is done?</legend>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>Guessing the next piece of a text from the text before it</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Giving people the kind of answer they rate highly</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Telling true sentences and false sentences apart</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>Looking things up in a large collection of documents</span></label>
+            <p class="q-why">Pre-training is one exercise repeated over a huge amount of text: what comes next? What people rate highly comes in later, with fine-tuning. Nobody marks the sentences as true or false, and the model does not keep the documents to look things up in.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 5</span>Which is a known fingerprint of fine-tuning with human preferences?</legend>
-            <label class="opt"><input type="radio" name="q5"><span>Perfect factual accuracy</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>A pull toward sycophancy: agreeing with what you seem to want</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Refusing all opinion questions</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Always answering in one sentence</span></label>
-            <p class="q-why">Human raters tended to reward agreeable answers, which is the leading explanation for the pull toward agreement. Verbosity, over-caution, and loose calibration are the other fingerprints.</p>
+            <legend><span class="q-n">Question 5 of 10</span>You want an honest opinion of your job application. Which question gives you the best chance of getting one?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>"I am really happy with this one. What do you think of it?"</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>"Is it good enough to send? Answer yes or no."</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>"My sister works in recruitment and says it is excellent. Do you agree?"</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>"What would make an employer put this one aside?"</span></label>
+            <p class="q-why">Two of the questions tell the AI which answer you hope for, and models are pulled towards agreeing. "Yes or no" sounds strict, but you learn nothing you can use.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 6</span>Which statement about the context window is right?</legend>
-            <label class="opt"><input type="radio" name="q6"><span>Both the limit and retrieval inside it degrade gradually</span></label>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>The limit is hard-edged, and retrieval inside it varies with position</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>The limit is hard-edged, and everything inside it is read equally well</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Neither the limit nor position affects what the model can use</span></label>
-            <p class="q-why">Past the limit, content is dropped or the request is refused, often silently. Inside the limit it is a gradient: Liu et al. found accuracy on a key fact can fall by more than 30% when it sits in the middle rather than at the edges.</p>
+            <legend><span class="q-n">Question 6 of 10</span>You upload a very long report and get a well-written summary. What do you check before you send the summary on?</legend>
+            <label class="opt"><input type="radio" name="q6"><span>That no error message came up while the AI was reading</span></label>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>That the last chapters of the report are in it too</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>That it is written in the same tone as the report</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>That a new chat gives you a summary of the same length</span></label>
+            <p class="q-why">The context window has a fixed size, and what does not fit can drop out without a message. That is why a missing error message tells you nothing. A summary of the first half can be well written too.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 7</span>The "lost in the middle" effect means:</legend>
-            <label class="opt"><input type="radio" name="q7"><span>Models forget the start of a conversation first</span></label>
-            <label class="opt"><input type="radio" name="q7" data-correct><span>Information placed mid-context gets less attention than information at the edges</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Middle-length prompts perform worst</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Models lose track of intermediate reasoning steps</span></label>
-            <p class="q-why">Liu et al. (2023) measured over 30% accuracy loss for a key fact placed mid-context versus at the edges. Put crucial instructions first and repeat them last.</p>
+            <legend><span class="q-n">Question 7 of 10</span>Your message about the street party is long: the programme, the shopping list, where the tables go, and one rule, that the fire lane must be kept clear. Where do you put the rule, so that the AI is least likely to miss it?</legend>
+            <label class="opt"><input type="radio" name="q7"><span>In the middle, beside the part about where the tables go</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>Wherever it fits, as long as it is in capital letters</span></label>
+            <label class="opt"><input type="radio" name="q7" data-correct><span>At the top of the message, and once more at the end of it</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>In a chat of its own, so that it is not mixed up with the rest</span></label>
+            <p class="q-why">What stands in the middle of a long context is often used less reliably than what stands at the edges. Beside the tables looks logical to a person, but it is the weakest place. A rule in another chat is not read at all.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 8</span>"Letter over spirit" failures happen because:</legend>
-            <label class="opt"><input type="radio" name="q8"><span>Models deliberately misinterpret unclear users</span></label>
-            <label class="opt"><input type="radio" name="q8" data-correct><span>Instructions are followed as word patterns, so wording can be obeyed while intent is missed</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Models cannot process figurative language</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Training data contains too many legal documents</span></label>
-            <p class="q-why">The model can only see the words. State the goal behind the instruction and the gap closes.</p>
+            <legend><span class="q-n">Question 8 of 10</span>You asked for a shorter sign for the museum door. The new one is short, and the opening hours are gone. What do you write?</legend>
+            <label class="opt"><input type="radio" name="q8" data-correct><span>"People read this when we are closed. They need to see when to come back."</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>"Make it a little longer again, about halfway between the two versions."</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>"You have removed something important. Look at it again."</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>"Make it short, but keep all the important information this time."</span></label>
+            <p class="q-why">It says what the sign is for, so the AI can work out what has to stay. The other answers leave the AI to guess which information you find important.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 9</span>A confidently invented citation is which collision?</legend>
-            <label class="opt"><input type="radio" name="q9"><span>Working memory + steerability</span></label>
-            <label class="opt"><input type="radio" name="q9" data-correct><span>Next-token prediction + knowledge</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Knowledge + working memory</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Steerability + next-token prediction</span></label>
-            <p class="q-why">Sparse knowledge territory plus fluent generation: the model generates what sounds right where it knows least.</p>
+            <legend><span class="q-n">Question 9 of 10</span>For two hours an AI has rewritten a club's rules in plain language. The latest section is full of "hereinafter" and "notwithstanding". What is the most likely reason, and what do you do?</legend>
+            <label class="opt"><input type="radio" name="q9"><span>It knows too little about clubs, so you find a textbook and paste a chapter in</span></label>
+            <label class="opt"><input type="radio" name="q9" data-correct><span>Your request is far back in the chat by now, so you give it again</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>It is making things up, so you check each sentence against a source</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>It has picked up the old style for good, so you find another tool</span></label>
+            <p class="q-why">This is working memory and steerability: the request for plain language is far back, and the old rules are close by. Checking against a source is the fix for another collision, the one between prediction and knowledge.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 10</span>The relationship between the 4Ds and the four properties is:</legend>
-            <label class="opt"><input type="radio" name="q10"><span>They are two names for the same thing</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>The properties replace the 4Ds for technical users</span></label>
-            <label class="opt"><input type="radio" name="q10" data-correct><span>The 4Ds are what you do; the properties are what you are responding to when you do them</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>The 4Ds apply to chatbots and the properties to agents</span></label>
-            <p class="q-why">Human competencies on one side, machine properties on the other: one system.</p>
+            <legend><span class="q-n">Question 10 of 10</span>You are making a guide for people who have just moved to your village. The AI has read almost nothing about the place. What do you do with that knowledge?</legend>
+            <label class="opt"><input type="radio" name="q10"><span>You write at the bottom that an AI helped, so that readers know what to expect</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>You ask it to write with more local colour and more examples</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>You write the whole guide yourself, from the first line to the last</span></label>
+            <label class="opt"><input type="radio" name="q10" data-correct><span>You supply the facts and let it help with the wording</span></label>
+            <p class="q-why">The gap in its knowledge decides how you delegate: the local facts are your part. If you ask for local colour, it will probably invent some. A line at the bottom is honest, but it does not make the facts right.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Submit answers</button>
@@ -527,7 +777,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in collaboration with Anthropic, CC BY-NC-SA 4.0. This adaptation © 2026 AI Literacy Foundation, shared under the same license. The serial-position research referenced is Liu et al., Stanford, 2023 ("Lost in the Middle").</p>
+      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in collaboration with Anthropic, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. This adaptation © 2026 AI Literacy Foundation, shared under the same license. The serial-position research referenced is Liu et al., Stanford, 2023 ("Lost in the Middle"). We shortened and rewrote the original, and added our own examples, practice, quiz questions and Danish edition. The authors of the framework publish their own material at <a href="https://aifluencyframework.org/" style="text-decoration:underline;">aifluencyframework.org</a>.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="ai-fluency-foundations.html">← Framework &amp; Foundations</a>
         <a class="lbtn lbtn--primary" href="../learn.html#editions">Stage 2: choose your edition →</a>
@@ -557,7 +807,7 @@
     });
   }
 </script>
-<script src="learn.js?v=55" defer></script>
+<script src="learn.js?v=57" defer></script>
 
 </body>
 </html>

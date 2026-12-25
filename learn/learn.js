@@ -392,6 +392,7 @@
   var state = store(courseId);
   state.read = state.read || [];
   state.checks = state.checks || {};
+  var passedOnArrival = !!(state.quiz && state.quiz.passed);
   /* bring this tab's copy up to date before it decides anything (another tab may have moved on) */
   function refresh() {
     try { fold(state, JSON.parse(localStorage.getItem('ailf_learn_' + courseId))); } catch (e) { /* blocked or corrupt */ }
@@ -886,11 +887,26 @@
       return state.quiz.code;
     }
 
+    /* A course can change its name. A certificate earned before that keeps the title it was
+       issued with: the first visit to the renamed page notes whether a pass was already
+       there, in a record of its own, and that answer never changes afterwards. */
+    function issuedBefore() {
+      var k = 'ailf_title_' + courseId, v = null;
+      try { v = localStorage.getItem(k); } catch (e) { return false; }
+      if (v === null) {
+        v = passedOnArrival ? 'old' : 'new';
+        try { localStorage.setItem(k, v); } catch (e) { /* blocked */ }
+      }
+      return v === 'old';
+    }
+    if (document.querySelector('.cert__title[data-old-title]')) issuedBefore();
+
     renderCert = function () {
       var p = profile();
       var name = p.name || '';
       var el;
       if ((el = document.querySelector('.cert__name'))) el.textContent = name || T('addNameAbove');
+      if ((el = document.querySelector('.cert__title[data-old-title]')) && issuedBefore()) el.textContent = el.getAttribute('data-old-title');
       if ((el = document.querySelector('[data-cert-date]')) && state.quiz) el.textContent = state.quiz.when;
       if ((el = document.querySelector('[data-cert-score]')) && state.quiz) el.textContent = (state.quiz.best || state.quiz.score) + ' / ' + state.quiz.total;
       if ((el = document.querySelector('[data-cert-code]')) && state.quiz) el.textContent = name ? certCode(name, state.quiz.when) : T('needsName');
@@ -967,6 +983,274 @@
 
   greet();
   paint();
+})();
+
+/* ---------------------------------------------------------------------------
+   Practice on the page. Kept apart from the progress code above on purpose:
+   it gives no points, never touches the progress record, and a fault here
+   cannot stop a lesson, the quiz or a certificate.
+   What a learner writes stays in this browser only, under
+   ailf_practice_<course>.<box>.<number>.<random>. The number is the time of the edit,
+   and always higher than what is stored already, whatever the clock says. An edit adds
+   a record of its own and never rewrites one, so two tabs cannot overwrite each other:
+   the highest number is the answer, and older records are removed. A cleared box is an
+   empty record. Without this script the feedback and the sample
+   answers are simply shown as text.
+   --------------------------------------------------------------------------- */
+(function () {
+  'use strict';
+  var shell = document.querySelector('[data-course]');
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.prac'));
+  if (!shell || !blocks.length) return;
+
+  var KEY = 'ailf_practice_' + shell.getAttribute('data-course');
+  var MAX = 2000;
+  var DA = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase() === 'da';
+  var S = DA ? {
+    yes: 'Ja. ', no: 'Ikke helt. ',
+    found: 'Du fandt {n} af {m}.', extra1: ' 1 af dine markeringer er fin, som den er.', extraN: ' {n} af dine markeringer er fine, som de er.',
+    none: 'Marker mindst \u00e9n s\u00e6tning f\u00f8rst.',
+    hide: 'Skjul svaret',
+    saved: 'Gemt i denne browser.', cleared: 'Slettet.',
+    full: 'Browseren kan ikke gemme din tekst. Kopi\u00e9r den, f\u00f8r du forlader siden.',
+    kept: 'Browseren kunne ikke slette teksten. Pr\u00f8v igen.',
+    moved: 'Svaret er \u00e6ndret i en anden fane. Teksten her er ikke gemt. Kopi\u00e9r den, og genindl\u00e6s siden.',
+    left: '{n} tegn tilbage.', sure: 'Tryk igen for at slette'
+  } : {
+    yes: 'Yes. ', no: 'Not quite. ',
+    found: 'You found {n} of {m}.', extra1: ' 1 of the ones you marked is fine as it is.', extraN: ' {n} of the ones you marked are fine as they are.',
+    none: 'Mark at least one sentence first.',
+    hide: 'Hide the answer',
+    saved: 'Saved in this browser.', cleared: 'Cleared.',
+    full: 'Your browser cannot save this text. Copy it before you leave the page.',
+    kept: 'Your browser could not clear the text. Try again.',
+    moved: 'This answer was changed in another tab. The text here is not saved. Copy it, then reload the page.',
+    left: '{n} characters left.', sure: 'Press again to clear'
+  };
+  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+
+  /* ---------- the stored answers ---------- */
+  function stamp(key) { return key.split('.').slice(-2).join('.'); }
+  /* the records of one box, oldest first; throws when the browser blocks storage */
+  function keysOf(id) {
+    var pre = KEY + '.' + id + '.', out = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(pre) === 0 && /^\d{13}\.\w+$/.test(k.slice(pre.length))) out.push(k);
+    }
+    return out.sort(function (x, y) { return stamp(x) < stamp(y) ? -1 : 1; });
+  }
+  function sweep(keys) { keys.slice(0, -1).forEach(function (k) { localStorage.removeItem(k); }); }
+  /* t is the text, k the ticks, at the time of the edit it came from */
+  function readOne(id) {
+    var none = { t: '', k: [], at: 0 };
+    try {
+      var keys = keysOf(id), last = keys[keys.length - 1];
+      if (!last) return none;
+      sweep(keys);
+      none.at = +stamp(last).split('.')[0];
+      var it = JSON.parse(localStorage.getItem(last));
+      if (!it || typeof it !== 'object') return none;
+      return { t: typeof it.t === 'string' ? it.t.slice(0, MAX) : '', k: Array.isArray(it.k) ? it.k : [], at: none.at };
+    } catch (e) { return none; }
+  }
+  /* the number of an edit made now */
+  function next(id, seen) { return Math.max(1e12, Date.now(), seen + 1, readOne(id).at + 1); }
+  /* the record an edit is made on top of: its key, '' when there is none, null when storage is blocked */
+  function baseOf(id) { try { return keysOf(id).pop() || ''; } catch (e) { return null; } }
+  /* 'ok', 'older' when another tab holds a newer edit of the same box, or 'failed'
+     when the browser did not keep it */
+  function writeOne(id, item, at, base) {
+    var mine = KEY + '.' + id + '.' + at + '.r' + Math.random().toString(36).slice(2, 10);
+    try {
+      if ((keysOf(id).pop() || '') !== base) return 'older';
+      localStorage.setItem(mine, JSON.stringify({ t: item.t.slice(0, MAX), k: item.k }));
+      if (localStorage.getItem(mine) === null) return 'failed';
+    } catch (e) { return 'failed'; }
+    try {
+      var keys = keysOf(id);
+      sweep(keys);
+      return keys[keys.length - 1] === mine ? 'ok' : 'older';
+    } catch (e) { return 'ok'; }
+  }
+
+  /* ---------- choose, and sort (several small choices) ---------- */
+  function setupChoice(block) {
+    all(block, '.prac__group').forEach(function (group) {
+      var opts = all(group, '.prac__opt');
+      var whys = all(group, '.prac__why');
+      var say = group.querySelector('.prac__say');
+      opts.forEach(function (opt, i) {
+        opt.setAttribute('aria-pressed', 'false');
+        opt.addEventListener('click', function () {
+          var right = opt.hasAttribute('data-right');
+          opts.forEach(function (o) {
+            var on = o === opt;
+            o.setAttribute('aria-pressed', String(on));
+            o.classList.toggle('is-right', on && right);
+            o.classList.toggle('is-wrong', on && !right);
+          });
+          /* one explanation per option, or one that covers the whole row */
+          var why = whys.length > 1 ? whys[i] : whys[0];
+          whys.forEach(function (w) { w.classList.toggle('is-on', w === why); });
+          if (say) say.textContent = right ? S.yes : S.no;
+          group.classList.add('is-answered');
+        });
+      });
+    });
+  }
+
+  /* ---------- find: mark the sentences that need attention ---------- */
+  function setupFind(block) {
+    var parts = all(block, '.prac__s');
+    var hits = parts.filter(function (p) { return p.hasAttribute('data-hit'); }).length;
+    var check = block.querySelector('[data-prac-check]');
+    var again = block.querySelector('[data-prac-again]');
+    var status = block.querySelector('.prac__status');
+    parts.forEach(function (p) {
+      p.setAttribute('aria-pressed', 'false');
+      p.addEventListener('click', function () {
+        if (block.classList.contains('is-checked')) return;
+        p.setAttribute('aria-pressed', String(p.getAttribute('aria-pressed') !== 'true'));
+      });
+    });
+    check.addEventListener('click', function () {
+      var marked = parts.filter(function (p) { return p.getAttribute('aria-pressed') === 'true'; });
+      if (!marked.length) { status.textContent = S.none; return; }
+      var got = marked.filter(function (p) { return p.hasAttribute('data-hit'); }).length;
+      var extra = marked.length - got;
+      parts.forEach(function (p) {
+        p.classList.toggle('is-hit', p.hasAttribute('data-hit'));
+        p.setAttribute('aria-disabled', 'true');
+      });
+      block.classList.add('is-checked');
+      status.textContent = S.found.replace('{n}', got).replace('{m}', hits) +
+        (extra === 1 ? S.extra1 : extra > 1 ? S.extraN.replace('{n}', extra) : '');
+      again.hidden = false;
+      if (document.activeElement === check) again.focus({ preventScroll: true });
+      check.hidden = true;
+    });
+    again.addEventListener('click', function () {
+      block.classList.remove('is-checked');
+      parts.forEach(function (p) { p.setAttribute('aria-pressed', 'false'); p.removeAttribute('aria-disabled'); p.classList.remove('is-hit'); });
+      status.textContent = '';
+      check.hidden = false;
+      if (document.activeElement === again) check.focus({ preventScroll: true });
+      again.hidden = true;
+    });
+    check.hidden = false;
+  }
+
+  /* a later lesson can show what the learner wrote in an earlier one */
+  function echoes() {
+    all(document, '.prac__from').forEach(function (el) {
+      var t = readOne(el.getAttribute('data-from')).t.trim();
+      el.querySelector('.prac__said').textContent = t;
+      el.hidden = !t;
+    });
+  }
+
+  /* ---------- write ---------- */
+  var writers = {};
+  function setupWrite(block) {
+    var id = block.getAttribute('data-prac');
+    var box = block.querySelector('textarea');
+    var ticks = all(block, '.prac__ticks input');
+    var status = block.querySelector('.prac__status');
+    var show = block.querySelector('[data-prac-show]');
+    var clear = block.querySelector('[data-prac-clear]');
+    var clearText = clear.textContent, showText = show.textContent;
+    var timer = 0, armed = 0, dirty = false, edited = 0, seen = 0, result = '', base = '';
+
+    function fill() {
+      var it = readOne(id);
+      seen = it.at;
+      box.value = it.t;
+      ticks.forEach(function (c, i) { c.checked = !!it.k[i]; });
+      clear.hidden = !it.t && !it.k.some(Boolean);
+    }
+    /* the number is given when the edit is made, not when it reaches the store */
+    function touch() { dirty = true; result = ''; edited = next(id, seen); base = baseOf(id); }
+    /* every edit is stored at once; only the message waits for a pause in the typing */
+    function save() {
+      if (!dirty) return;
+      var k = ticks.map(function (c) { return c.checked ? 1 : 0; });
+      /* a second try goes just above the answer it was made on, never above a later one */
+      if (result === 'failed' && base !== null) edited = base ? +stamp(base).split('.')[0] + 1 : 1e12;
+      result = writeOne(id, { t: box.value, k: k }, edited, base);
+      /* a text that was not stored stays in the box: the browser refused it, or the answer was
+         changed in another tab in the meantime. It never replaces that newer answer by itself */
+      dirty = result !== 'ok';
+      if (result === 'ok') seen = edited;
+      clear.hidden = !box.value && !k.some(Boolean);
+      echoes();
+    }
+    function tell() {
+      clearTimeout(timer); timer = 0;
+      var left = MAX - box.value.length;
+      status.textContent = result === 'failed' ? S.full : result === 'older' ? S.moved : (clear.hidden ? '' : S.saved + (left < 200 ? ' ' + S.left.replace('{n}', left) : ''));
+    }
+    function disarm() { clearTimeout(armed); armed = 0; clear.textContent = clearText; }
+
+    box.setAttribute('maxlength', String(MAX));
+    box.addEventListener('input', function () {
+      if (box.value.length > MAX) box.value = box.value.slice(0, MAX);
+      touch(); save(); disarm();
+      clearTimeout(timer); timer = setTimeout(tell, 500);
+    });
+    box.addEventListener('blur', function () { if (dirty || timer) { save(); tell(); } });
+    ticks.forEach(function (c) { c.addEventListener('change', function () { touch(); save(); tell(); }); });
+
+    show.addEventListener('click', function () {
+      var on = block.classList.toggle('is-shown');
+      show.setAttribute('aria-expanded', String(on));
+      show.textContent = on ? S.hide : showText;
+    });
+    show.setAttribute('aria-expanded', 'false');
+    show.hidden = false;
+
+    /* two presses, so a stray tap does not delete a long answer */
+    clear.addEventListener('click', function () {
+      if (!armed) { clear.textContent = S.sure; armed = setTimeout(disarm, 4000); return; }
+      disarm();
+      clearTimeout(timer); timer = 0;
+      var now = next(id, seen);
+      /* clearing is an edit too: an empty record. Without it nothing is cleared, and we say so */
+      var res = writeOne(id, { t: '', k: [] }, now, baseOf(id));
+      if (res === 'failed') { status.textContent = S.kept; return; }
+      dirty = false;
+      if (res === 'older') { fill(); echoes(); status.textContent = ''; return; }
+      seen = now;
+      box.value = '';
+      ticks.forEach(function (c) { c.checked = false; });
+      status.textContent = S.cleared;
+      echoes();
+      box.focus({ preventScroll: true });
+      clear.hidden = true;
+    });
+
+    fill();
+    writers[id] = { fill: function () { if (!dirty) fill(); }, flush: save };
+  }
+
+  blocks.forEach(function (block) {
+    try {
+      var kind = block.getAttribute('data-kind');
+      if (kind === 'choose' || kind === 'sort') setupChoice(block);
+      else if (kind === 'find') setupFind(block);
+      else if (kind === 'write') setupWrite(block);
+      else return;
+      block.classList.add('is-live');
+    } catch (e) { /* the block stays readable as plain text */ }
+  });
+
+  echoes();
+  function eachWriter(fn) { Object.keys(writers).forEach(function (id) { writers[id][fn](); }); }
+  window.addEventListener('pagehide', function () { eachWriter('flush'); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') eachWriter('flush'); });
+  /* another tab wrote or cleared something: show it here, unless this box has an edit waiting */
+  window.addEventListener('storage', function (e) { if (e.key === null || e.key.indexOf(KEY + '.') === 0) { eachWriter('fill'); echoes(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { eachWriter('fill'); echoes(); } });
 })();
 
 /* ---------------------------------------------------------------------------
