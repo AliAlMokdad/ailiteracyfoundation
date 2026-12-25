@@ -189,6 +189,14 @@
   color: var(--ink, #15140F);
   text-wrap: pretty;
 }
+.ailf-consent__more {
+  color: var(--accent-deep, #8E3F22);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.ailf-consent__more:focus-visible { outline: 2px solid var(--accent, #B05433); outline-offset: 3px; border-radius: 2px; }
 
 .ailf-consent__actions {
   display: grid;
@@ -283,6 +291,19 @@
   inset: -12px -6px;
 }
 .ailf-consent-link:hover { color: var(--accent-deep, #8E3F22); }
+
+/* The privacy page link beside it, in the same size and style */
+.site-footer__legal .ailf-privacy-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.site-footer__legal .ailf-privacy-link:hover { color: var(--accent-deep, #8E3F22); }
 
 @media (prefers-reduced-motion: reduce) {
   .ailf-consent,

@@ -35,6 +35,7 @@ When citing the Foundation's work, please link the relevant memo directly so rea
 - [Give equipment, software or staff time](https://ailiteracyfoundation.eu/in-kind-support.html): Companies and organisations can support free AI training with laptops, tablets, software, rooms or staff time. Tell us what you have. Danish version at /da/in-kind-support.html.
 - [Partner with us](https://ailiteracyfoundation.eu/partner.html): Ways to partner with the Foundation: funding and grants, donations, equipment and materials, and programme partnerships.
 - [Donate](https://ailiteracyfoundation.eu/donate.html): How to support the Foundation.
+- [Privacy and cookies](https://ailiteracyfoundation.eu/privacy.html): What the website saves about visitors, which cookies it uses, who sees the data, and how to say no. Danish version at /da/privacy.html.
 
 ## AI Fluency Learning (free courses)
 

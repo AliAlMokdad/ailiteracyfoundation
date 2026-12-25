@@ -21,12 +21,16 @@
   var T = da ? {
     title: 'Cookies',
     text: 'Vi bruger cookies til at se, hvordan siden bruges, kun hvis du siger ja.',
+    more: 'Læs mere',
+    href: '/da/privacy.html#cookies',
     accept: 'Accepter',
     reject: 'Afvis',
     settings: 'Cookieindstillinger'
   } : {
     title: 'Cookies',
     text: 'We use cookies to see how the site is used, only if you agree.',
+    more: 'Read more',
+    href: '/privacy.html#cookies',
     accept: 'Accept',
     reject: 'Reject',
     settings: 'Cookie settings'
@@ -158,7 +162,7 @@
       '<div class="ailf-consent__head">' + MARK +
         '<p class="ailf-consent__title" id="ailf-consent-title">' + T.title + '</p>' +
       '</div>' +
-      '<p class="ailf-consent__text" id="ailf-consent-text">' + T.text + '</p>' +
+      '<p class="ailf-consent__text" id="ailf-consent-text">' + T.text + ' <a class="ailf-consent__more" href="' + T.href + '">' + T.more + '</a></p>' +
       '<div class="ailf-consent__actions">' +
         '<button type="button" class="ailf-consent__btn" data-choice="denied">' + T.reject + '</button>' +
         '<button type="button" class="ailf-consent__btn" data-choice="granted">' + T.accept + '</button>' +
