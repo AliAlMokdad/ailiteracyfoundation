@@ -29,7 +29,7 @@
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "online",
-    "courseWorkload": "PT2H"
+    "courseWorkload": "PT1H55M"
   },
   "inLanguage": "da"
 }</script>
@@ -111,7 +111,7 @@
       <h1>AI Fluency for undervisere</h1>
       <p class="lede">AI som tænkepartner i kursusdesign, læringsmaterialer og vurdering, mens pædagogiske værdier holdes i centrum. Hvorfor nu: studerende bruger allerede AI, arbejdsgivere forventer fluency, og undervisere har en særlig mulighed for at vise, hvordan gennemtænkt brug ser ud.</p>
       <div class="course-hero__meta">
-        <span>4 lektioner</span><span>1 videnstjek</span><span>Test med 6 spørgsmål</span><span>~2 timer</span><span class="hl">Bevis + point</span>
+        <span>4 lektioner</span><span>1 videnstjek</span><span>Test med 6 spørgsmål</span><span>Ca. 35 min</span><span>+ 1 time 20 min med dit eget AI-værktøj</span><span class="hl">Bevis + point</span>
       </div>
       </div>
       <div class="course-ring">
@@ -165,42 +165,106 @@
     
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lektion 01 · ~30 min</span>
+      <span class="lesson__eyebrow">Lektion 01 · ca. 7 min</span>
       <h2>Introduktion og din undervisningsvision</h2>
       <p>Alt i denne udgave hviler på ét dokument, du bygger først: et skriftligt dokument med undervisningskontekst. Det bliver det første træk i hvert AI-samarbejde, du gennemfører, så AI'en begynder hver session med at vide, hvem du er som underviser, i stedet for at gætte.</p>
-      <div class="exercise"><span class="furniture">Byg en fælles undervisningsvision (~30 min)</span>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>24 voksne mellem 19 og 56 år, to aftener om ugen, de fleste direkte fra arbejde, og "jeg vil gerne have, at de tør prøve". Det er cirka, hvad Mehmet har noteret om sit matematikhold på et VUC. Han giver noterne, en halv side i alt, til en AI og beder den interviewe ham.</p>
+        <div class="worked__turn"><div class="worked__who">AI'en spørger</div><div class="worked__said"><p>"Hvad sker der i din undervisning, når nogen siger et forkert svar højt?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Mehmet skriver</div><div class="worked__said"><p>"Jeg skriver det på tavlen uden at sige, at det er forkert. Så spørger jeg, hvordan man kan nå frem til det tal. Der er som regel to eller tre andre, der har gjort det samme."</p><p>Sådan har han undervist i elleve år. Det stod ikke i hans noter.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">AI'ens udkast</div><div class="worked__said"><p>"Kursisterne har lav motivation og har brug for meget opmuntring."</p><p>Det er et gæt. Der står ikke noget i den retning i noterne.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Det skriver han i stedet</div><div class="worked__said"><p>"De har selv valgt at komme her efter en hel arbejdsdag. Det, de mangler, er tid, så lektierne må højst tage 20 minutter."</p></div></div>
+        <div class="worked__after">
+          <p>Dagen efter åbner han en ny chat, sætter det færdige dokument ind og beder om ti opgaver med brøker. Tre af dem begynder med et forkert svar, som holdet skal forklare. Det kommer fra det, han fortalte om tavlen.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Byg en fælles undervisningsvision · ca. 30 min i dit eget AI-værktøj</span>
         <p>To trin. Først reflekterer du på papir: dine undervisningsværdier, dine rammer (tid, holdstørrelse, krav i studieordningen), din studentprofil og de metoder, du tror på. Dernæst giver du noterne til en AI og lader den interviewe dig: bed den stille spørgsmål, indtil den kan beskrive dit undervisningsrum for en fremmed. Gem dokumentet, der kommer ud af det. Du skal indsætte det i hver arbejdsgang i lektion 3 og 4.</p>
       </div>
+      <div class="prac" data-prac="l1" data-kind="find">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q" id="pq-l1">Ivalu holder førstehjælpskurser på arbejdspladser, og her er den første udgave af hendes dokument med undervisningskontekst. Markér de tre linjer, som næsten enhver underviser kunne have skrevet.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l1">
+          <button type="button" class="prac__s">Et kursus varer én dag, kl. 8.30 til 15.00, med 16 deltagere i en kantine.</button>
+          <button type="button" class="prac__s" data-hit>Jeg bruger varierede metoder og tilpasser dem til holdet.</button>
+          <button type="button" class="prac__s">Jeg taler højst i ti minutter. Så er de nede på gulvet og øver sig.</button>
+          <button type="button" class="prac__s" data-hit>En god stemning er vigtig for mig.</button>
+          <button type="button" class="prac__s">Nogle af dem har stået i det i virkeligheden. Det spørger jeg til i pausen og aldrig foran de andre.</button>
+          <button type="button" class="prac__s" data-hit>Deltagerne er forskellige og har forskellige behov.</button>
+          <button type="button" class="prac__s">Når vi kommer i tidsnød, dropper jeg mine slides og beholder øvelserne.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Tjek mine valg</button><button type="button" class="lbtn" data-prac-again hidden>Begynd forfra</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>Varierede metoder.</strong> Hvilke? Linjen om de ti minutter og gulvet siger mere, for den kan man bygge en plan på.</li><li><strong>En god stemning.</strong> Hvad gør hun for at få den? At hun i pausen spørger til de alvorlige oplevelser, er en del af svaret.</li><li><strong>Forskellige behov.</strong> Hvem er de? Folk, der arbejder ved maskiner, eller folk, der ikke kan tåle at se blod? Én linje om, hvem der plejer at komme, hjælper mere.</li><li>I hver af de andre linjer er der et tal, en vane eller et valg. Led efter de samme tre ting i dit eget dokument.</li></ul>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
-        <li>Et genbrugeligt dokument med undervisningskontekst er grundlaget for ethvert godt AI-samarbejde i uddannelse.</li>
+        <li>Begynd hver ny chat med dit dokument med undervisningskontekst. Regn ikke med, at værktøjet husker det.</li>
         <li>Lad AI'en interviewe dig. Dens spørgsmål viser, hvad du endnu ikke har formuleret.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lektion 02 · ~15 min</span>
+      <span class="lesson__eyebrow">Lektion 02 · ca. 3 min</span>
       <h2>Rammeværket til undervisning</h2>
       <p>De 4D'er gennemgås fuldt ud i <a href="ai-fluency-foundations.html" style="text-decoration:underline;">Rammeværk og fundament</a>. Den uddannelsesspecifikke vægt er denne: i læringssammenhænge handler AI Fluency om <strong>Augmentation</strong>, at føje noget til dit arbejde som tænkepartner, frem for Automation. Den forskel betyder mere i uddannelse end næsten alle andre steder, fordi det, der produceres, ikke er et dokument. Det er en studerendes udvikling, og genveje i produktionen kan i det stille fjerne udviklingen.</p>
       <p>Du begynder også længere fremme, end du tror. Description ligger tæt på lektionsplanlægning: at definere mål, trin og succeskriterier. Discernment ligger tæt på at vurdere studerendes arbejde. De færdigheder kan overføres direkte, bare med en ny samarbejdspartner.</p>
+      <div class="prac" data-prac="l2" data-kind="sort">
+        <span class="furniture">Øvelse</span>
+        <p class="prac__q">Du underviser på sygeplejerskeuddannelsen og overvejer at lade en AI klare hver af disse opgaver alene. Hvad ville gå tabt?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-1">
+          <p class="prac__label" id="pq-l2-1">Sætte de 40 titler på litteraturlisten i alfabetisk rækkefølge.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Intet af betydning</button><button type="button" class="prac__opt">Din dømmekraft</button><button type="button" class="prac__opt">De studerendes træning</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Ingen bliver en bedre sygeplejerske af at sortere titler. Tæl efter, om der stadig er 40. Her er Automation helt i orden.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-2">
+          <p class="prac__label" id="pq-l2-2">Skrive de spørgsmål, de studerende skal stille patienten i et rollespil.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Intet af betydning</button><button type="button" class="prac__opt">Din dømmekraft</button><button type="button" class="prac__opt" data-right>De studerendes træning</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">At finde det næste spørgsmål er selve øvelsen. Med en færdig liste i hånden vil de sandsynligvis læse op og lytte mindre.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-3">
+          <p class="prac__label" id="pq-l2-3">Vælge, hvilke to af de ti undervisningsgange der skal udgå.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Intet af betydning</button><button type="button" class="prac__opt" data-right>Din dømmekraft</button><button type="button" class="prac__opt">De studerendes træning</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Du har set, hvad de studerende stadig ikke kan, når de kommer tilbage fra klinisk undervisning. AI'en kan give grunde for og imod hver gang, og så er det dig, der bestemmer.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-4">
+          <p class="prac__label" id="pq-l2-4">Give de studerende en kort udgave af den artikel, de skulle have skrevet et resumé af.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Intet af betydning</button><button type="button" class="prac__opt">Din dømmekraft</button><button type="button" class="prac__opt" data-right>De studerendes træning</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Det ligner en hjælp. Men de skulle lære at finde det vigtige i en tekst, og det er netop den del, der forsvinder.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
-        <li>I uddannelse er Augmentation frem for Automation den faste standard.</li>
+        <li>Før du giver en opgave fra dig, så spørg, hvem der ville have lært noget af at løse den.</li>
         <li>Lektionsplanlægning og bedømmelse er allerede Description og Discernment i dine hænder.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lektion 03 · ~50 min</span>
+      <span class="lesson__eyebrow">Lektion 03 · ca. 6 min</span>
       <h2>Kursusdesign og læringsmål</h2>
       <p>Tre designopgaver, alle gennemført med AI som en reel kognitiv partner: at identificere det væsentlige indhold, kortlægge læringsrejsen og formulere mål. Målet er forbedring, ikke kun effektivitet: bedre undervisning, ikke bare hurtigere planlægning.</p>
       <h3>De greb, der får arbejdsgangen på 50 minutter til at virke</h3>
       <ul>
         <li><strong>Begynd med dit dokument med undervisningskontekst</strong> fra lektion 1, hver gang.</li>
-        <li><strong>Forklar altid din begrundelse tilbage til AI'en.</strong> Når du accepterer eller afviser et forslag, så sig hvorfor. Dine forklaringer lærer den din pædagogik og skærper samtidig din egen tænkning.</li>
+        <li><strong>Forklar altid din begrundelse tilbage til AI'en.</strong> Når du accepterer eller afviser et forslag, så sig hvorfor. Så kan den bygge videre på din måde at undervise på i resten af chatten, og du får selv tænkt tanken til ende.</li>
         <li><strong>Bed AI'en indtage de studerendes perspektiv</strong> ved overgange: "hvad kan forvirre de studerende her?" er en af de mest værdifulde prompts i uddannelse.</li>
         <li><strong>Dokumentér afviste forslag og hvorfor.</strong> Filen med afvisninger er din pædagogik gjort eksplicit.</li>
         <li><strong>Afslut med en erklæring om AI's rolle</strong> i det færdige design.</li>
       </ul>
-      <div class="exercise"><span class="furniture">Prøv det</span>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Én undervisningsgang på to timer for studerende på andet semester: hvordan man laver et forskningsinterview. Henrik, der underviser på et universitet, har sat sit dokument med undervisningskontekst ind og bedt om en plan.</p>
+        <div class="worked__turn"><div class="worked__who">AI'en foreslår</div><div class="worked__said"><p>"Begynd med 40 minutter om strukturerede, semistrukturerede og ustrukturerede interview. Lad derefter de studerende interviewe hinanden to og to."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Henrik siger nej</div><div class="worked__said"><p>"Omvendt. Mine studerende kan nævne de tre typer og stiller alligevel spørgsmål, man kan svare ja eller nej til. Jeg lader dem interviewe først. Når samtalen går i stå efter to minutter, vil de vide hvorfor, og så kan jeg bruge teorien."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Set fra de studerendes side</div><div class="worked__said"><p>Henrik: "Du er en af de studerende. Hvad kan forvirre dig, når vi går fra interviewene til teorien?"</p><p>AI'en: "Jeg ville tro, at jeg havde lavet øvelsen forkert, og at teorien var der for at rette på mig."</p><p>Det havde han ikke tænkt på. Nu vil han sige på forhånd, at det er meningen, at det første interview går i stå.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Læringsmålet</div><div class="worked__said"><p>AI'ens udgave: "De studerende forstår forskellige former for interview."</p><p>Henriks udgave: "De studerende kan høre, at de har stillet et lukket spørgsmål, og stille det igen som et åbent, mens interviewet er i gang."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hans liste over afviste forslag</div><div class="worked__said"><p>"Teori før øvelsen. Nej: De lærer de tre navne og spørger videre på samme måde som før."</p></div></div>
+        <div class="worked__after">
+          <p>I resten af chatten lægger AI'en øvelsen før forklaringen, for nu har den begrundelsen at gå ud fra. Det har den måske ikke i den næste chat, så Henrik kopierer den over i sit dokument med undervisningskontekst.</p>
+          <p>Under planen skriver han: "Jeg har drøftet rækkefølgen med et AI-værktøj, som også pegede på, hvad de studerende kunne misforstå. Øvelsen og læringsmålet er mine egne."</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Prøv det · ca. 50 min i dit eget AI-værktøj</span>
         <p>Tag én enhed, du faktisk snart skal undervise i. Kør de tre designopgaver med AI, og brug alle fem greb ovenfor. Sammenlign resultatet med, hvordan enheden så ud før. Den forskel, du lægger mærke til, er partnerskabets værdi, og hvor du ikke ser nogen forskel, er det også ærlige data.</p>
       </div>
       <div class="check" data-check="reorder">
@@ -210,20 +274,20 @@
         <button type="button" class="opt">Acceptér det. AI'en har set flere studieplaner</button>
         <button type="button" class="opt" data-correct>Forklar, hvorfor det ikke virker for dine studerende</button>
         <button type="button" class="opt">Start en ny chat</button>
-        <p class="check__why">At forklare din begrundelse tilbage lærer AI'en din pædagogik og skærper din egen tænkning. Tavs afvisning spilder øjeblikket. Tavs accept outsourcer dømmekraften.</p>
+        <p class="check__why">Når du forklarer din begrundelse, har AI'en noget at bygge videre på i resten af chatten, og din egen tænkning bliver skarpere. Tavs afvisning spilder øjeblikket. Tavs accept outsourcer dømmekraften.</p>
         <span class="check__award"></span>
       </div>
 
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
-        <li>Kognitivt partnerskab, ikke outsourcede beslutninger.</li>
+        <li>Skriv ned, hvad du afviste, og hvorfor. Det hører hjemme i dit dokument med undervisningskontekst.</li>
         <li>At forklare din begrundelse tilbage er den ene vane, der forbedrer mest.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lektion 04 · ~50 min</span>
+      <span class="lesson__eyebrow">Lektion 04 · ca. 11 min</span>
       <h2>Læringsmaterialer og opgaver</h2>
-      <p>Etableret kontekst gør hver ny arbejdsgang bedre end at starte forfra: På dette tidspunkt kender AI'en dine værdier, dine studerende og din stemme. Arbejdssløjfen er ikke at acceptere eller afvise AI-forslag. Den er at forklare, <em>hvorfor</em> de virker eller ikke virker for netop dine studerende.</p>
+      <p>Sæt dit dokument med undervisningskontekst ind først, så begynder hver ny arbejdsgang med dine værdier, dine studerende og din stemme. Arbejdssløjfen er ikke at acceptere eller afvise AI-forslag. Den er at forklare, <em>hvorfor</em> de virker eller ikke virker for netop dine studerende.</p>
       <h3>Fire arbejdsgange for materiale, hver med setup, refine og final-check</h3>
       <ul>
         <li><strong>Slides.</strong> Udvikl først ét afgørende slide sammen, bliv enige om, hvordan et godt resultat ser ud, og udvid derefter mønstret.</li>
@@ -231,14 +295,49 @@
         <li><strong>Øvelse i undervisningen.</strong> Planlæg beredskabet: hvad sker der, hvis det går for hurtigt eller for langsomt?</li>
         <li><strong>Test.</strong> Bed om plausible distraktorer og en forklaring på, hvorfor hvert forkert svar er forkert. Verificér derefter svarene, tjek for bias, og forudse fejllæsninger.</li>
       </ul>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Der er tolv på Linhs fotohold på aftenskolen, og næste gang handler det om portrætter. Her er den tredje arbejdsgang, øvelsen i undervisningen, fra start til slut.</p>
+        <div class="worked__turn"><div class="worked__who">Setup</div><div class="worked__said"><p>Hun sætter sit dokument med undervisningskontekst ind og skriver: "En øvelse på 45 minutter til en onsdag i november kl. 19.00. Portrætter, to og to, og de bytter halvvejs. Hvad gør jeg, hvis det går for hurtigt eller for langsomt?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">AI'en foreslår</div><div class="worked__said"><p>"Portrætter i vindueslys, 20 minutter til hver. Par, der er hurtigt færdige, kan hjælpe de andre. Kommer I bagud, så se på tre billeder sammen til sidst i stedet for dem alle."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Refine</div><div class="worked__said"><p>"Tre billeder er godt. Vi ser mere, når vi bliver ved det samme lidt længere. Men de hurtige skal ikke hjælpe. De overtager kameraet, og så har den anden ikke taget et billede. Giv dem en sværere udgave af den samme øvelse."</p><p>AI'en: "Samme stol, samme lys. Nu skal halvdelen af ansigtet ligge i skygge."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Final-check</div><div class="worked__said"><p>Hun går aftenen igennem minut for minut og standser ved "vindueslys". Kl. 19.00 i november har det været mørkt i et par timer. Hun retter det til "skrivebordslampe" og beder kontoret om seks.</p></div></div>
+        <div class="worked__after">
+          <p>Klokkeslættet og måneden stod i hendes første besked. AI'en skrev vindueslys alligevel, sandsynligvis fordi så mange tekster om portrætter anbefaler det.</p>
+        </div>
+      </div>
+      <div class="worked">
+        <span class="furniture">Eksempel</span>
+        <p>Den fjerde arbejdsgang, med et enkelt spørgsmål. En AI har skrevet det til den første lektion om medianen, og Esther, der underviser i statistik på en professionshøjskole, går det igennem, før de studerende ser det.</p>
+        <div class="worked__turn"><div class="worked__who">Udkastet</div><div class="worked__said"><p>"Fem personer ventede 10, 30, 5, 8 og 7 minutter. Hvad er den typiske ventetid? A: 8. B: 12. C: 5. D: 30. Rigtigt svar: A, medianen."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Hun regner efter</div><div class="worked__said"><p>I rækkefølge er tallene 5, 7, 8, 10 og 30, så medianen er 8. B er gennemsnittet, 60 delt med 5. C er tallet i midten, hvis man glemmer at sætte dem i rækkefølge. Begge fejl har hun set mange gange.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Den svage distraktor</div><div class="worked__said"><p>"Ingen vælger D. Mine studerende forveksler ikke medianen med det største tal. Nogle af dem tager punktet midt imellem det mindste og det største. Brug det, og skriv, hvorfor det er forkert."</p><p>AI'en: "D: 17,5. Forkert, fordi det kun bruger den korteste og den længste ventetid og ser bort fra de tre andre."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Den sidste gennemlæsning</div><div class="worked__said"><p>"Typisk" kan også betyde gennemsnitlig, så en studerende kunne forsvare B. Hun retter spørgsmålet til "Hvad er medianen af ventetiderne?"</p></div></div>
+        <div class="worked__after">
+          <p>Nu peger hvert forkert svar på én bestemt fejl, og Esther kan se, hvad hun skal gennemgå igen. Et svar, som ingen vælger, ville ikke have fortalt hende noget.</p>
+        </div>
+      </div>
       <h3>Diligence, udvidet til uddannelse</h3>
       <ul>
-        <li>Beskyt følsomme data: kun skolegodkendte værktøjer, og ingen oplysninger, der identificerer studerende, medmindre opgaven kræver det.</li>
+        <li>Beskyt de studerendes oplysninger: Brug kun værktøjer, som din institution har godkendt, og hold alt ude, der viser, hvem en studerende er. Ser en opgave ud til at kræve det, så spørg din institution først.</li>
         <li>Verificér nøjagtighed, og tjek for bias i eksempler og rammesætninger.</li>
         <li>Vær åben om AI's rolle i dine materialer.</li>
         <li>Håndtér akademisk integritet ved at designe vurderinger, der fremmer autentisk læring, når dine studerende også har AI.</li>
       </ul>
+      <p><strong>Et nummer i stedet for navnet er ikke nok.</strong> En underviser vil have en AI til at finde mønstre i 30 eksamensbesvarelser og skriver "Studerende 14", hvor navnet stod. Efter GDPR er besvarelserne stadig personoplysninger, når nogen, der har listen, kan finde ud af, hvem Studerende 14 er. Læs dem selv, og beskriv det, du ser: "Cirka halvdelen bytter om på årsag og virkning i spørgsmål 2." Det er som regel nok til, at en AI kan hjælpe dig med at planlægge den næste undervisningsgang.</p>
+      <p class="src">Kilde: <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/?uri=CELEX:32016R0679">GDPR, forordning (EU) 2016/679</a>, betragtning 26. Tjekket 25. december 2026.</p>
       <div class="callout"><span class="furniture">Den egentlige forandring</span><p>Gevinsten ligger i kvalitet: materialer, der bygger sammenhængende videre på hinanden, ikke kun sparet tid.</p></div>
+      <div class="prac" data-prac="l4" data-kind="write">
+        <span class="furniture">Øvelse</span>
+        <label class="prac__q" for="pw-l4">En opgave på bygningskonstruktøruddannelsen lyder: "Skriv to sider om, hvorfor offentlige bygninger skal være tilgængelige for alle." Alle de studerende har AI. Skriv opgaven om, så de er nødt til at tage ud og undersøge noget.</label>
+        <textarea id="pw-l4" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l4"></textarea>
+        <p class="prac__note" id="pn-l4">Det, du skriver, bliver i denne browser og sendes ikke til nogen. Udelad navne og private oplysninger.</p>
+        <p class="prac__sub" id="ps-l4">Læs din tekst igen. Sæt kryds ved det, der passer.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l4"><li><label><input type="checkbox"> <span>De studerende skal selv se, måle eller vælge noget</span></label></li><li><label><input type="checkbox"> <span>Jeg kan høre i undervisningen, hvordan de er nået frem til deres svar</span></label></li><li><label><input type="checkbox"> <span>Der står, hvad de må bruge AI til</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Vis et godt svar</button><button type="button" class="lbtn" data-prac-clear hidden>Slet</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">Et godt svar</p><p><span class="prac__said">"Vælg en offentlig bygning, du kan komme hen til i denne uge. Gå fra busstoppestedet til skranken, og notér hvert sted, hvor en person i kørestol eller med barnevogn ville få problemer. Vælg et af stederne, mål det op, og foreslå en ændring. I undervisningen får to medstuderende tre minutter til at spørge dig ud om det. Du må bruge AI til sproget. Skriv nederst, hvad du brugte den til."</span></p><p>En AI kan sagtens skrive to sider om tilgængelighed i almindelighed. Den har ikke stået ved den dør med et målebånd, og efter tre minutters spørgsmål kan du som regel mærke, om den studerende har stået der.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Hovedpointer</span><ul>
         <li>Udvikl først ét afgørende element sammen, derefter udvid det aftalte mønster.</li>
         <li>Test-distraktorer skal være plausible, forklarede, verificerede og tjekket for bias.</li>
@@ -252,52 +351,52 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 1</span>I læringssammenhænge lægger denne udgave vægt på AI Fluency som noget, der handler om:</legend>
-            <label class="opt"><input type="radio" name="q1"><span>At automatisere bedømmelse og administration</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>Augmentation: at føje noget til dit arbejde som tænkepartner</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>At erstatte lærebøger med chatbots</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>At opdage studerendes brug af AI</span></label>
-            <p class="q-why">Uddannelse er dér, hvor automatiserede genveje stille kan fjerne selve læringen. Augmentation er den faste standard.</p>
+            <legend><span class="q-n">Spørgsmål 1 af 6</span>Du underviser i akademisk skrivning og vil spare en time om ugen med AI. Hvad af dette ville tage mest fra de studerende?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>At lave en liste over fagudtryk fra de tekster, de læser</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>At skrive afsnit med fejl, som de skal finde og rette</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>At lave hver studerendes løse noter om til en disposition</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>At skrive den ugentlige besked om lokaler, tider og tekster</span></label>
+            <p class="q-why">At komme fra løse noter til en disposition er en stor del af det, de er der for at lære, og her ville AI'en gøre det for dem. Afsnittene med fejl lyder værre, men dér er det stadig de studerende, der finder og retter.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 2</span>Det genbrugelige grundelement, denne udgave bygger først, er:</legend>
-            <label class="opt"><input type="radio" name="q2"><span>En bank med færdige prompts</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>Et dokument med undervisningskontekst: værdier, rammer, studentprofil og metoder</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>En liste over godkendte AI-værktøjer</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>En skabelon til en studieplan</span></label>
-            <p class="q-why">Kontekstdokumentet åbner hver senere arbejdsgang, så AI'en begynder hver session med at kende dit undervisningsrum.</p>
+            <legend><span class="q-n">Spørgsmål 2 af 6</span>Du har skrevet en halv side om dig selv som underviser. Der mangler noget, men du kan ikke se hvad. Hvad beder du AI'en om?</legend>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>"Stil mig ét spørgsmål ad gangen om det, du ikke kan se ud af det her."</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>"Skriv en fuld profil ud fra noterne, så retter jeg det, der er forkert."</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>"Foreslå de undervisningsmetoder, der ville passe bedst til et hold som mit."</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>"Gør noterne klarere, og strukturér dem bedre, men behold alle punkterne."</span></label>
+            <p class="q-why">Det er dig, der ved, hvad der sker i din undervisning, og spørgsmålene får dig til at sige det. En fuld profil ser hurtigere ud, men AI'en fylder hullerne ud med gæt, og et velskrevet gæt er let at overse.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 3</span>Hvilken vane forbedrer AI-samarbejde om kursusdesign mest?</legend>
-            <label class="opt"><input type="radio" name="q3"><span>At acceptere forslag hurtigt for at spare tid</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>At bede om længere output</span></label>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>At forklare din begrundelse tilbage: hvorfor et forslag virker eller ikke virker for dine studerende</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>At bruge flere AI-værktøjer samtidig</span></label>
-            <p class="q-why">Dine forklaringer lærer AI'en din pædagogik og skærper samtidig din egen tænkning.</p>
+            <legend><span class="q-n">Spørgsmål 3 af 6</span>AI'ens plan for en dag i værkstedet sætter fire personer ved hver maskine. Du ved, at det går dårligt på dit hold. AI'en skal også rette de seks andre øvelser i planen og må ikke lave samme fejl der. Hvad skriver du?</legend>
+            <label class="opt"><input type="radio" name="q3"><span>"Sæt to ved hver maskine i den første øvelse, og tjek tiderne igen."</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>"Giv mig tre andre måder at gøre det på med fordele og ulemper ved hver."</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>"Det passer ikke til holdet. Prøv igen, og tænk på niveauet."</span></label>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>"Med fire er der to, der bare kigger på. Her skal alle selv arbejde."</span></label>
+            <p class="q-why">Begrundelsen kan også bruges på de seks andre øvelser. "To ved hver maskine" retter den her, men siger ikke, hvad der var galt med fire, så det samme problem kan dukke op igen i den næste øvelse.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 4</span>En prompt med høj værdi ved lektionsovergange er:</legend>
-            <label class="opt"><input type="radio" name="q4"><span>"Gør det mere engagerende"</span></label>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>"Indtag de studerendes perspektiv: hvad kan forvirre dem her?"</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>"Opsummér denne lektion"</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>"Skriv tre eksempler mere"</span></label>
-            <p class="q-why">At tage perspektiv ved overgange bringer forvirring frem, før de studerende rammer den.</p>
+            <legend><span class="q-n">Spørgsmål 4 af 6</span>I din undervisning om renter går du fra et eksempel med et lån til den generelle formel. Sidste år gik mange i stå dér, og du ved ikke hvorfor. Hvad skriver du først til AI'en?</legend>
+            <label class="opt"><input type="radio" name="q4"><span>"Skriv en bedre overgang mellem eksemplet og formlen."</span></label>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>"Du har lige set eksemplet. Hvad er uklart for dig i det næste trin?"</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>"Giv mig to eksempler mere af samme slags, som jeg kan bruge før formlen, med andre beløb."</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>"Forklar formlen i hverdagssprog og helt uden fagudtryk."</span></label>
+            <p class="q-why">Det spørgsmål leder efter årsagen fra de studerendes side. De tre andre reparerer noget, før du ved, hvad der er i stykker, og flere eksempler hjælper ikke, hvis problemet er et symbol i formlen. AI'ens svar er et gæt, så hold det op mod det, dine egne studerende har spurgt om.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 5</span>For AI-udkast til tests kræver arbejdsgangen:</legend>
-            <label class="opt"><input type="radio" name="q5"><span>At bruge spørgsmålene, som de er genereret, for at forblive upartisk</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>Plausible distraktorer med forklaringer, derefter verificering af svar, tjek for bias og at forudse mulige fejllæsninger</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Kun sandt/falsk-formater</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>At lade de studerende generere deres egne tests</span></label>
-            <p class="q-why">Distraktorer skal være plausible og forklarede, og underviseren kontrollerer dem, før noget når de studerende.</p>
+            <legend><span class="q-n">Spørgsmål 5 af 6</span>En AI har skrevet en test til dit kursus. Du har slået de rigtige svar op, og de holder. Hvad er det vigtigste at tjekke nu?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>Om der er lige mange spørgsmål til hvert kapitel</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>Om forklaringerne viser, hvor man kan læse mere</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>Om de rigtige svar er fordelt jævnt på A, B, C og D</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>Om et af de forkerte svar også kunne forsvares</span></label>
+            <p class="q-why">Hvis ja, risikerer en studerende, der har forstået stoffet, at få en fejl. Det var problemet med ordet "typisk" i lektion 4. Når de rigtige svar er fordelt jævnt på A, B, C og D, er det sværere at gætte ud fra et mønster, men det gør ikke et tvivlsomt spørgsmål rimeligt.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Spørgsmål 6</span>Hvordan behandler denne udgave akademisk integritet?</legend>
-            <label class="opt"><input type="radio" name="q6"><span>Forbyd brug af AI, og håndhæv det med detektionsværktøjer</span></label>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>Design vurderinger, der fremmer autentisk læring, når de studerende også har AI</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Kræv håndskrevne afleveringer</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Ignorer det. Integritet er den studerendes problem</span></label>
-            <p class="q-why">Designsvaret slår kontrolsvaret: byg vurderinger, hvor autentisk læring er den letteste vej.</p>
+            <legend><span class="q-n">Spørgsmål 6 af 6</span>Du har mistanke om, at en AI har skrevet meget af de seneste opgaver, og nu skal du stille den næste. Hvad giver den bedste chance for, at de studerende selv tænker?</legend>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>De forklarer dig to af deres valg, og det tæller med i karakteren</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>Du kører alle opgaverne gennem et detektionsværktøj, før du læser dem</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>Du skriver i opgaven, at AI er forbudt, og hvad der sker, hvis man bruger det</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>Du vælger et emne, der ikke har været stillet før, og beder om flere sider</span></label>
+            <p class="q-why">Det er svært at forklare et valg, man ikke selv har truffet, så opgaven kræver i sig selv, at de tænker. Et forbud er klart, men svært at kontrollere, og detektionsværktøjer kan tage fejl i begge retninger.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Indsend svar</button>
@@ -339,7 +438,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Kreditering.</strong> Tilpasset fra AI Fluency-kursusmaterialet udviklet i samarbejde med Anthropic, CC BY-NC-SA 4.0. Denne tilpasning © 2026 AI Literacy Foundation, delt under samme licens.</p>
+      <p><strong>Kreditering.</strong> Tilpasset fra AI Fluency-kursusmaterialet udviklet i samarbejde med Anthropic, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.da" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. Denne tilpasning © 2026 AI Literacy Foundation, delt under samme licens. Vi har forkortet og omskrevet originalen og tilføjet egne eksempler, øvelser, testspørgsmål og en dansk udgave. Forfatterne bag rammeværket udgiver selv deres materiale på <a href="https://aifluencyframework.org/" style="text-decoration:underline;">aifluencyframework.org</a>.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="../learn.html#editions">← Alle udgaver</a>
         <a class="lbtn lbtn--primary" href="teaching-ai-fluency.html">Trin 3: lær det videre →</a>

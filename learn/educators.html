@@ -25,7 +25,7 @@
   "provider": { "@id": "https://ailiteracyfoundation.eu/#organization" },
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT2H" }
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT1H55M" }
 }
 </script>
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,7 +106,7 @@
       <h1>AI Fluency for Educators</h1>
       <p class="lede">AI as a thinking partner for course design, learning materials, and assessment, while keeping pedagogical values at the center. Why now: students already use AI, employers expect fluency, and educators are uniquely positioned to model what thoughtful engagement looks like.</p>
       <div class="course-hero__meta">
-        <span>4 lessons</span><span>1 knowledge check</span><span>6-question quiz</span><span>~2 hours</span><span class="hl">Certificate + points</span>
+        <span>4 lessons</span><span>1 knowledge check</span><span>6-question quiz</span><span>About 35 min</span><span>+ 1 hour 20 min with your own AI tool</span><span class="hl">Certificate + points</span>
       </div>
       </div>
       <div class="course-ring">
@@ -160,42 +160,106 @@
     
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lesson 01 · ~30 min</span>
+      <span class="lesson__eyebrow">Lesson 01 · about 7 min</span>
       <h2>Introduction, and your teaching vision</h2>
       <p>Everything in this edition rests on one artifact you build first: a written teaching-context document. It becomes the opening move of every AI collaboration you run, so the AI starts each session knowing who you are as a teacher instead of guessing.</p>
-      <div class="exercise"><span class="furniture">Build a shared teaching vision (~30 min)</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>24 adults between 19 and 56, two evenings a week, most of them straight from work, and "I want them to dare to try". That is roughly what Mehmet has noted down about his maths class at an adult education centre (VUC). He gives his notes, half a page in all, to an AI and asks it to interview him.</p>
+        <div class="worked__turn"><div class="worked__who">The AI asks</div><div class="worked__said"><p>"What happens in your classroom when somebody gives a wrong answer out loud?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Mehmet writes</div><div class="worked__said"><p>"I put it on the board without saying that it is wrong. Then I ask how you could arrive at that number. There are usually two or three others who did the same."</p><p>He has taught like that for eleven years. It was not in his notes.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI's draft</div><div class="worked__said"><p>"The students have low motivation and need a lot of encouragement."</p><p>That is a guess. The notes say nothing of the kind.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What he writes instead</div><div class="worked__said"><p>"They have chosen to come here after a full day at work. What they are short of is time, so homework takes 20 minutes at most."</p></div></div>
+        <div class="worked__after">
+          <p>The next day he opens a new chat, pastes in the finished document and asks for ten exercises on fractions. Three of them begin with a wrong answer that the class has to explain. That comes from what he said about the board.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Build a shared teaching vision · about 30 min in your own AI tool</span>
         <p>Two stages. First, reflect on paper: your teaching values, your constraints (time, class size, curriculum requirements), your student profile, and the methods you believe in. Second, hand those notes to an AI and let it interview you: ask it to question you until it could describe your classroom to a stranger. Save the resulting document. You will paste it into every workflow in lessons 3 and 4.</p>
       </div>
+      <div class="prac" data-prac="l1" data-kind="find">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l1">Ivalu runs first-aid courses at workplaces, and this is the first version of her teaching-context document. Mark the three lines that almost any teacher could have written.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l1">
+          <button type="button" class="prac__s">A course is one day, 8:30 to 15:00, with 16 people in a canteen.</button>
+          <button type="button" class="prac__s" data-hit>I use varied methods and adapt them to the group.</button>
+          <button type="button" class="prac__s">I talk for ten minutes at most. Then they are down on the floor, practising.</button>
+          <button type="button" class="prac__s" data-hit>A good atmosphere is important to me.</button>
+          <button type="button" class="prac__s">Some of them have had to do it for real. I ask about that in the break, never in front of the others.</button>
+          <button type="button" class="prac__s" data-hit>The participants are different and have different needs.</button>
+          <button type="button" class="prac__s">When we run short of time, I drop the slides and keep the practice.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Check my choices</button><button type="button" class="lbtn" data-prac-again hidden>Start again</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>Varied methods.</strong> Which ones? The line about ten minutes and the floor says more, because a plan can be built on it.</li><li><strong>A good atmosphere.</strong> What does she do to get one? Asking about the serious cases in the break is part of the answer.</li><li><strong>Different needs.</strong> Who are they? People who work at machines, or people who cannot stand the sight of blood? One line about who usually comes helps more.</li><li>Each of the other lines holds a number, a habit or a choice. Look for the same three things in your own document.</li></ul>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
-        <li>A reusable teaching-context document is the foundation of every good AI collaboration in education.</li>
+        <li>Start each new chat with your teaching-context document. Do not count on the tool to remember it.</li>
         <li>Let the AI interview you; its questions expose what you have not articulated.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lesson 02 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 02 · about 3 min</span>
       <h2>The framework, for teaching</h2>
       <p>The 4Ds are covered in full in <a href="ai-fluency-foundations.html" style="text-decoration:underline;">Framework &amp; Foundations</a>. The education-specific emphasis is this: in learning contexts, AI fluency is about <strong>Augmentation</strong>, adding to your work as a thinking partner, rather than Automation. That distinction matters more in education than almost anywhere else, because the thing being produced is not a document; it is a student's growth, and shortcuts in the production can quietly remove the growth.</p>
       <p>You also start further ahead than you think. Description is close kin to lesson planning: defining outcomes, steps, and success criteria. Discernment is close kin to evaluating student work. These skills transfer directly, just with a new collaborator.</p>
+      <div class="prac" data-prac="l2" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">You teach on a nursing programme, and you consider letting an AI do each of these on its own. What would be lost?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-1">
+          <p class="prac__label" id="pq-l2-1">Put the 40 titles on the reading list in alphabetical order.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Nothing that matters</button><button type="button" class="prac__opt">Your judgement</button><button type="button" class="prac__opt">The students' practice</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Nobody becomes a better nurse by sorting titles. Count that there are still 40. Automation is fine here.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-2">
+          <p class="prac__label" id="pq-l2-2">Write the questions the students are going to ask the patient in a role play.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Nothing that matters</button><button type="button" class="prac__opt">Your judgement</button><button type="button" class="prac__opt" data-right>The students' practice</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Finding the next question is the exercise. With a finished list in their hands, they will probably read it aloud and listen less.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-3">
+          <p class="prac__label" id="pq-l2-3">Choose which two of the ten sessions to drop.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Nothing that matters</button><button type="button" class="prac__opt" data-right>Your judgement</button><button type="button" class="prac__opt">The students' practice</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">You have seen what the students still cannot do when they come back from their placement. The AI can give reasons for and against each session, and then you decide.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-4">
+          <p class="prac__label" id="pq-l2-4">Give the students a short version of the article they were going to summarise.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Nothing that matters</button><button type="button" class="prac__opt">Your judgement</button><button type="button" class="prac__opt" data-right>The students' practice</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It looks like help. But they were going to learn to find what matters in a text, and that is the part that disappears.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
-        <li>In education, Augmentation over Automation is the standing default.</li>
+        <li>Before you hand a task over, ask who would have learned something by doing it.</li>
         <li>Lesson planning and grading are Description and Discernment already in your hands.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lesson 03 · ~50 min</span>
+      <span class="lesson__eyebrow">Lesson 03 · about 6 min</span>
       <h2>Course design and learning outcomes</h2>
       <p>Three design tasks, all run with AI as a genuine cognitive partner: identifying essential content, mapping the learning journey, and articulating objectives. The aim is enhancement, not just efficiency: better teaching, not just faster planning.</p>
       <h3>The moves that make the 50-minute workflow work</h3>
       <ul>
         <li><strong>Open with your teaching-context document</strong> from lesson 1, every time.</li>
-        <li><strong>Always explain your reasoning back to the AI.</strong> When you accept or reject a suggestion, say why. Your explanations teach it your pedagogy and sharpen your own thinking at once.</li>
+        <li><strong>Always explain your reasoning back to the AI.</strong> When you accept or reject a suggestion, say why. It can then build on the way you teach for the rest of the chat, and you get to finish the thought yourself.</li>
         <li><strong>Ask the AI to take the students' perspective</strong> at transition points: "what might confuse students here?" is one of the highest-value prompts in education.</li>
         <li><strong>Document rejected suggestions and why.</strong> The rejects file is your pedagogy made explicit.</li>
         <li><strong>End with a statement about AI's role</strong> in the finished design.</li>
       </ul>
-      <div class="exercise"><span class="furniture">Try it</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>One session of two hours for second-semester students: how to do a research interview. Henrik, who teaches at a university, has pasted in his teaching-context document and asked for a plan.</p>
+        <div class="worked__turn"><div class="worked__who">The AI suggests</div><div class="worked__said"><p>"Begin with 40 minutes on structured, semi-structured and unstructured interviews. Then let the students interview each other in pairs."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Henrik says no</div><div class="worked__said"><p>"The other way round. My students can name the three types and still ask questions you can answer with yes or no. I let them interview first. When it dries up after two minutes, they want to know why, and then I can use the theory."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">From the students' side</div><div class="worked__said"><p>Henrik: "You are one of the students. What might confuse you when we go from the interviews to the theory?"</p><p>The AI: "I would think that I had done the exercise wrong, and that the theory was there to correct me."</p><p>He had not thought of that. Now he will tell them beforehand that the first interview is meant to dry up.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The objective</div><div class="worked__said"><p>The AI's version: "Students understand different forms of interview."</p><p>Henrik's version: "Students can hear that they have asked a closed question, and ask it again as an open one while the interview is running."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">His list of rejected suggestions</div><div class="worked__said"><p>"Theory before the exercise. No: they learn the three names and go on asking the way they did before."</p></div></div>
+        <div class="worked__after">
+          <p>For the rest of the chat the AI puts the exercise before the explanation, because the reason is there to work from. In the next chat it may not be, so Henrik copies it into his teaching-context document.</p>
+          <p>Under the plan he writes: "I discussed the order with an AI tool, which also pointed out what the students might misunderstand. The exercise and the objective are my own."</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Try it · about 50 min in your own AI tool</span>
         <p>Take one unit you will actually teach soon. Run the three design tasks with AI, using all five moves above. Compare the result to how the unit looked before. The difference you notice is the value of the partnership, and where you notice none, that is honest data too.</p>
       </div>
       <div class="check" data-check="reorder">
@@ -205,20 +269,20 @@
         <button type="button" class="opt">Accept it; the AI has seen more curricula</button>
         <button type="button" class="opt" data-correct>Explain why it does not work for your students</button>
         <button type="button" class="opt">Start a new chat</button>
-        <p class="check__why">Explaining your reasoning back teaches the AI your pedagogy and sharpens your own thinking. Silent rejection wastes the moment; silent acceptance outsources the judgment.</p>
+        <p class="check__why">When you explain your reasoning, the AI has something to build on for the rest of the chat, and your own thinking gets sharper. Silent rejection wastes the moment; silent acceptance outsources the judgment.</p>
         <span class="check__award"></span>
       </div>
 
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
-        <li>Cognitive partnership, not outsourced decisions.</li>
+        <li>Write down what you rejected and why. It belongs in your teaching-context document.</li>
         <li>Explaining your reasoning back is the single most improving habit.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lesson 04 · ~50 min</span>
+      <span class="lesson__eyebrow">Lesson 04 · about 11 min</span>
       <h2>Learning materials and assignments</h2>
-      <p>Established context makes each new workflow better than starting fresh: by now the AI knows your values, your students, and your voice. The working loop is not accepting or rejecting AI suggestions; it is explaining <em>why</em> they work or do not work for your specific students.</p>
+      <p>Paste in your teaching-context document first, and each new workflow begins with your values, your students and your voice. The working loop is not accepting or rejecting AI suggestions; it is explaining <em>why</em> they work or do not work for your specific students.</p>
       <h3>Four material workflows, each with setup, refine, and final-check</h3>
       <ul>
         <li><strong>Slide deck.</strong> Develop one crucial slide together first, agree on what good looks like, then extend the pattern.</li>
@@ -226,14 +290,49 @@
         <li><strong>In-class exercise.</strong> Plan the contingencies: what happens if it runs too fast or too slow?</li>
         <li><strong>Quiz.</strong> Ask for plausible distractors and an explanation of why each wrong answer is wrong. Then verify the answers, check for bias, and anticipate misreadings.</li>
       </ul>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Linh's photography class at an evening school has twelve people, and next time it is about portraits. This is the third workflow, the in-class exercise, from beginning to end.</p>
+        <div class="worked__turn"><div class="worked__who">Setup</div><div class="worked__said"><p>She pastes in her teaching-context document and writes: "An exercise of 45 minutes for a Wednesday in November at 19:00. Portraits, in pairs, and they swap halfway. What do I do if it runs too fast or too slow?"</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI suggests</div><div class="worked__said"><p>"Portraits in window light, 20 minutes each. Pairs that finish early can help the others. If you run late, look at three pictures together at the end instead of all of them."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Refine</div><div class="worked__said"><p>"Three pictures is good. We see more when we stay with one for a while. But the quick ones must not help. They take over the camera, and then the other person has not taken a picture. Give them a harder version of the same exercise."</p><p>The AI: "Same chair, same light. Now half of the face has to be in shadow."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Final check</div><div class="worked__said"><p>She goes through the evening minute by minute and stops at "window light". At 19:00 in November it has been dark for a couple of hours. She changes it to "desk lamp" and asks the office for six.</p></div></div>
+        <div class="worked__after">
+          <p>The time and the month were in her first message. The AI wrote window light anyway, probably because so many texts about portraits recommend it.</p>
+        </div>
+      </div>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>The fourth workflow, with a single question. An AI has written it for the first lesson on the median, and Esther, who teaches statistics at a university college, goes through it before her students see it.</p>
+        <div class="worked__turn"><div class="worked__who">The draft</div><div class="worked__said"><p>"Five people waited 10, 30, 5, 8 and 7 minutes. What is the typical waiting time? A: 8. B: 12. C: 5. D: 30. Correct answer: A, the median."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">She does the sums</div><div class="worked__said"><p>In order, the numbers are 5, 7, 8, 10 and 30, so the median is 8. B is the average, 60 divided by 5. C is the number in the middle if you forget to put them in order. She has seen both mistakes many times.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The weak distractor</div><div class="worked__said"><p>"Nobody will pick D. My students do not mix up the median and the largest number. Some of them take the point halfway between the smallest and the largest. Use that, and write why it is wrong."</p><p>The AI: "D: 17.5. Wrong, because it only uses the shortest and the longest wait and ignores the other three."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The last reading</div><div class="worked__said"><p>"Typical" can also mean the average, so a student could defend B. She changes the question to "What is the median waiting time?"</p></div></div>
+        <div class="worked__after">
+          <p>Each wrong answer now points to one particular mistake, and Esther can see what to go over again. An answer that nobody picks would have told her nothing.</p>
+        </div>
+      </div>
       <h3>Diligence, expanded for education</h3>
       <ul>
-        <li>Protect sensitive data: school-approved tools only, and no student-identifying information unless the task needs it.</li>
+        <li>Protect your students' data: use only tools your institution has approved, and keep out anything that shows who a student is. If a task seems to need it, ask your institution first.</li>
         <li>Verify accuracy, and check for bias in examples and framings.</li>
         <li>Be transparent about AI's role in your materials.</li>
         <li>Handle academic integrity by designing assessments that promote authentic learning, given that your students also have AI.</li>
       </ul>
+      <p><strong>A number in place of the name is not enough.</strong> A teacher wants an AI to find patterns in 30 exam papers and writes "Student 14" where the name was. Under the GDPR the papers are still personal data when somebody who has the list can work out who Student 14 is. Read them yourself and describe what you see: "About half mix up cause and effect in question 2." That is usually enough for an AI to help you plan the next lesson.</p>
+      <p class="src">Source: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">the GDPR, Regulation (EU) 2016/679</a>, recital 26. Checked on 25 December 2026.</p>
       <div class="callout"><span class="furniture">The real transformation</span><p>The gain is in quality: materials that build coherently on each other, not just time saved.</p></div>
+      <div class="prac" data-prac="l4" data-kind="write">
+        <span class="furniture">Practice</span>
+        <label class="prac__q" for="pw-l4">An assignment for students of building design says: "Write two pages on why public buildings should be accessible to everyone." All of them have AI. Rewrite the assignment so that they have to go out and look into something.</label>
+        <textarea id="pw-l4" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l4"></textarea>
+        <p class="prac__note" id="pn-l4">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l4">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l4"><li><label><input type="checkbox"> <span>The students have to see, measure or choose something themselves</span></label></li><li><label><input type="checkbox"> <span>I can hear in class how they got to their answer</span></label></li><li><label><input type="checkbox"> <span>It says what they may use AI for</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"Choose a public building you can get to this week. Go from the bus stop to the counter, and note every place where somebody in a wheelchair or with a pram would have trouble. Pick one of the places, measure it and suggest a change. In class, two others get three minutes to ask you about it. You may use AI for the language. Write at the bottom what you used it for."</span></p><p>An AI can easily write two pages about accessibility in general. It has not stood at that door with a tape measure, and after three minutes of questions you can usually tell whether the student has.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>One crucial artifact together first, then extend the agreed pattern.</li>
         <li>Quiz distractors should be plausible, explained, verified, and bias-checked.</li>
@@ -247,52 +346,52 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Question 1</span>In learning contexts, the edition emphasizes AI fluency as being about:</legend>
-            <label class="opt"><input type="radio" name="q1"><span>Automating grading and administration</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>Augmentation: adding to your work as a thinking partner</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Replacing textbooks with chatbots</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Detecting student AI use</span></label>
-            <p class="q-why">Education is where automation shortcuts can quietly remove the learning itself; Augmentation is the standing default.</p>
+            <legend><span class="q-n">Question 1 of 6</span>You teach academic writing and want to save an hour a week with AI. Which of these would take the most away from the students?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>Listing the technical terms in the texts they are reading</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Writing paragraphs with mistakes for them to find and correct</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>Turning the loose notes each student brings into an outline</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>Drafting the weekly message about rooms, times and set texts</span></label>
+            <p class="q-why">Getting from loose notes to an outline is a large part of what they are there to learn, and here the AI would do it for them. The paragraphs with mistakes sound worse, but there the students still do the finding and correcting.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 2</span>The reusable artifact this edition builds first is:</legend>
-            <label class="opt"><input type="radio" name="q2"><span>A bank of ready-made prompts</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>A teaching-context document: values, constraints, student profile, methods</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>A list of approved AI tools</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>A syllabus template</span></label>
-            <p class="q-why">The context document opens every later workflow, so the AI starts each session knowing your classroom.</p>
+            <legend><span class="q-n">Question 2 of 6</span>You have written half a page about yourself as a teacher. Something is missing, but you cannot see what. What do you ask the AI?</legend>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>"Put one question at a time to me about what you cannot tell from this."</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>"Write a full profile from these notes, and I will correct what is wrong."</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>"Suggest the teaching methods that would suit a class like mine best."</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>"Make these notes clearer and better organised, but keep every point."</span></label>
+            <p class="q-why">You are the one who knows what happens in your classroom, and the questions get you to say it. A full profile looks quicker, but the AI fills the gaps with guesses, and a well-written guess is easy to miss.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 3</span>Which habit most improves AI collaboration on course design?</legend>
-            <label class="opt"><input type="radio" name="q3"><span>Accepting suggestions quickly to save time</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Asking for longer outputs</span></label>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>Explaining your reasoning back: why a suggestion works or does not for your students</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Using multiple AI tools simultaneously</span></label>
-            <p class="q-why">Your explanations teach the AI your pedagogy and sharpen your own thinking at the same time.</p>
+            <legend><span class="q-n">Question 3 of 6</span>The AI's plan for a day in the workshop puts four people at each machine. You know that goes badly with your class. The AI is going to revise the other six exercises too, and it should not make the same mistake there. What do you write?</legend>
+            <label class="opt"><input type="radio" name="q3"><span>"Put two at each machine in the first exercise, and check the times."</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>"Give me three other ways to do it, with pros and cons for each of them."</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>"That does not suit this class. Try again, and think about their level."</span></label>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>"With four, two of them only watch. Here everyone has to do the work."</span></label>
+            <p class="q-why">The reason can be used on the other six exercises as well. "Two at each machine" puts this one right, but it does not say what was wrong with four, so the same problem can turn up again in the next exercise.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 4</span>A high-value prompt at lesson transition points is:</legend>
-            <label class="opt"><input type="radio" name="q4"><span>"Make this more engaging"</span></label>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>"Take the students' perspective: what might confuse them here?"</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>"Summarize this lesson"</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>"Write three more examples"</span></label>
-            <p class="q-why">Perspective-taking at transitions surfaces confusion before students hit it.</p>
+            <legend><span class="q-n">Question 4 of 6</span>In your session on interest you go from an example with a loan to the general formula. Last year many students got stuck there, and you do not know why. What do you write to the AI first?</legend>
+            <label class="opt"><input type="radio" name="q4"><span>"Write a better transition between the example and the formula."</span></label>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>"You have just seen the example. What is unclear to you in the next step?"</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>"Give me two more examples of the same kind to use before the formula, with other amounts."</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>"Explain the formula in everyday language, without any technical terms."</span></label>
+            <p class="q-why">This question looks for the cause from the student's side. The other three repair something before you know what is broken, and more examples do not help if the trouble is a symbol in the formula. The AI's answer is a guess, so compare it with what your own students have asked about.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 5</span>For AI-drafted quizzes, the workflow requires:</legend>
-            <label class="opt"><input type="radio" name="q5"><span>Using the questions as generated to stay unbiased</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>Plausible distractors with explanations, then verifying answers, checking bias, and anticipating misreadings</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Only true-or-false formats</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Letting students generate their own quizzes</span></label>
-            <p class="q-why">Distractors must be plausible and explained, and the educator verifies before anything reaches students.</p>
+            <legend><span class="q-n">Question 5 of 6</span>An AI has written a quiz for your course. You have looked up the right answers, and they hold. What is the most important thing to check next?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>Whether there are equally many questions about each chapter</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>Whether the explanations show where to read more</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>Whether the right answers are spread evenly over A, B, C and D</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>Whether any of the wrong answers could be defended as well</span></label>
+            <p class="q-why">If so, a student who has understood the subject can be marked wrong. That was the trouble with the word "typical" in lesson 4. An even spread over A, B, C and D makes it harder to guess from a pattern, but it does not make a doubtful question fair.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 6</span>How does this edition treat academic integrity?</legend>
-            <label class="opt"><input type="radio" name="q6"><span>Ban AI use and enforce with detection tools</span></label>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>Design assessments that promote authentic learning, given that students also have AI</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Require handwritten submissions</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Ignore it; integrity is the student's problem</span></label>
-            <p class="q-why">The design response beats the policing response: build assessments where authentic learning is the path of least resistance.</p>
+            <legend><span class="q-n">Question 6 of 6</span>You suspect that an AI wrote much of the last set of essays, and now you are setting the next one. What gives the best chance that the students do the thinking themselves?</legend>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>They explain two of their choices to you, and it counts in the grade</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>You run all the essays through a detection tool before you read them</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>You write in the assignment that AI is banned, and what happens if it is used</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>You choose a topic that has not been set before, and ask for a longer essay</span></label>
+            <p class="q-why">It is hard to explain a choice you did not make, so the assignment itself asks for the thinking. A ban is clear, but it is hard to check, and detection tools can be wrong in both directions.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Submit answers</button>
@@ -334,7 +433,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in collaboration with Anthropic, CC BY-NC-SA 4.0. This adaptation © 2026 AI Literacy Foundation, shared under the same license.</p>
+      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in collaboration with Anthropic, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. This adaptation © 2026 AI Literacy Foundation, shared under the same license. We shortened and rewrote the original, and added our own examples, practice, quiz questions and Danish edition. The authors of the framework publish their own material at <a href="https://aifluencyframework.org/" style="text-decoration:underline;">aifluencyframework.org</a>.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="../learn.html#editions">← All editions</a>
         <a class="lbtn lbtn--primary" href="teaching-ai-fluency.html">Stage 3: teach it forward →</a>

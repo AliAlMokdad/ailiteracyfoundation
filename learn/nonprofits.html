@@ -25,7 +25,7 @@
   "provider": { "@id": "https://ailiteracyfoundation.eu/#organization" },
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3H" }
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT1H40M" }
 }
 </script>
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,7 +106,7 @@
       <h1>AI Fluency for Nonprofits</h1>
       <p class="lede">There is a gap in the sector between AI enthusiasm and meaningful implementation. This edition closes it with one organizing principle: every AI efficiency gain should ultimately translate to greater impact for the communities you serve.</p>
       <div class="course-hero__meta">
-        <span>9 lessons</span><span>1 knowledge check</span><span>10-question quiz</span><span>~3 hours</span><span class="hl">Certificate + points</span>
+        <span>9 lessons</span><span>1 knowledge check</span><span>10-question quiz</span><span>About 1 hour 5 min</span><span>+ 35 min with your own AI tool</span><span class="hl">Certificate + points</span>
       </div>
       </div>
       <div class="course-ring">
@@ -165,29 +165,65 @@
     
 
     <section class="lesson" id="l1" data-lesson>
-      <span class="lesson__eyebrow">Lesson 01 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 01 · about 6 min</span>
       <h2>Welcome, mission first</h2>
-      <p>Nonprofits face a specific version of the AI question: limited time, limited money, high stakes for the people served, and donors watching how both are spent. The answer is not more enthusiasm; it is fluency anchored to mission.</p>
+      <p>Nonprofits face a specific version of the AI question: limited time, limited money, high stakes for the people served, and donors watching how both are spent. What helps is fluency anchored to mission.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Mogens chairs a driving service for six villages: two cars, 14 volunteer drivers and 180,000 kr. a year. This is the page he opens a chat with.</p>
+        <div class="worked__turn"><div class="worked__who">The mission</div><div class="worked__said"><p>"Nobody in our six villages should have to move because they can no longer drive."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Who it is for</div><div class="worked__said"><p>"About 90 people, most of them over 75. They need to get to the doctor, to the shop and to the card game on Wednesdays."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The limits</div><div class="worked__said"><p>"All the drivers are volunteers. No trips after 22:00. Nothing about a passenger's health goes into a chat."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The last line, first try</div><div class="worked__said"><p>"If AI could help me with the monthly letters and the report to the municipality, I would save five hours."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The last line, second try</div><div class="worked__said"><p>Amira from the board reads it and asks what the five hours are for. Mogens thinks about it and writes: "If AI could help me with the monthly letters and the report to the municipality, I would spend more time ringing the people who have stopped booking trips."</p></div></div>
+        <div class="worked__after">
+          <p>The five hours were right, but they said nothing about the passengers. In half a year the board can see whether anybody has had a call.</p>
+        </div>
+      </div>
       <div class="exercise"><span class="furniture">The organizational context document</span>
         <p>Write the document you will open every AI collaboration with: your mission, vision, and values first, then who you serve, your programs, and your constraints. Close with the sentence: "If AI could help me ___, I would spend more time ___," aimed at higher-impact, human-centered work. That sentence keeps efficiency honest.</p>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Efficiency is only a win if it converts to impact for the people you serve.</li>
-        <li>Mission, vision, and values open the context document, not tooling.</li>
+        <li>Begin the context document with mission, vision, and values, and leave the tools for later.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l2" data-lesson>
-      <span class="lesson__eyebrow">Lesson 02 · ~15 min</span>
+      <span class="lesson__eyebrow">Lesson 02 · about 6 min</span>
       <h2>The framework, for mission work</h2>
       <p>The 4Ds in full live in <a href="ai-fluency-foundations.html" style="text-decoration:underline;">Framework &amp; Foundations</a>. Each competency has three subcomponents (Delegation: problem, platform, task; Description and Discernment: product, process, performance; Diligence: creation, transparency, deployment), and each shows up daily in nonprofit work: delegating grant research, describing your program to a model, discerning a funder-facing draft, disclosing AI's role in a report.</p>
       <div class="exercise"><span class="furniture">The mapping question with a sting</span>
         <p>Map your current AI use, or intended use, to the competencies. Then answer honestly: is the one you gravitate to where you most need to develop, or are you avoiding a harder competency that would unlock more progress?</p>
       </div>
+      <div class="prac" data-prac="l2" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Something went wrong each time. Which competency was missing?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-1">
+          <p class="prac__label" id="pq-l2-1">The invitation to the youth evening sounded like a letter from a bank. Nobody had told the AI that the readers are 14 years old.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Delegation</button><button type="button" class="prac__opt" data-right>Description</button><button type="button" class="prac__opt">Discernment</button><button type="button" class="prac__opt">Diligence</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The AI never learned who the text was for. That belongs to Description, and one more sentence would probably have changed the tone.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-2">
+          <p class="prac__label" id="pq-l2-2">The annual report ended with "written by the board". An AI had drafted two of the sections, and the fund heard it from somebody else.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Delegation</button><button type="button" class="prac__opt">Description</button><button type="button" class="prac__opt">Discernment</button><button type="button" class="prac__opt" data-right>Diligence</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The text may be both good and correct. What was missing is transparency, which is part of Diligence: one line about what the AI had done.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-3">
+          <p class="prac__label" id="pq-l2-3">The speech at the volunteers' party was written by an AI. The chair had worked beside them for eleven years and had plenty to say himself.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>Delegation</button><button type="button" class="prac__opt">Description</button><button type="button" class="prac__opt">Discernment</button><button type="button" class="prac__opt">Diligence</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Delegation begins with who should do the job. This one he should have kept.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l2-4">
+          <p class="prac__label" id="pq-l2-4">The AI suggested closing the Thursday team. It had counted the weeks when the hall was shut as weeks without participants, and nobody asked how it had reached the suggestion.</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">Delegation</button><button type="button" class="prac__opt">Description</button><button type="button" class="prac__opt" data-right>Discernment</button><button type="button" class="prac__opt">Diligence</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">This is Discernment of the process. A question about how it got there could have brought the closed weeks to light.</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="lesson" id="l3" data-lesson>
-      <span class="lesson__eyebrow">Lesson 03 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 03 · about 8 min</span>
       <h2>Researching with AI</h2>
       <p>Picture an executive director, Maria, expanding a housing nonprofit from one city to another. She needs policy differences, funding landscapes, and compliance requirements, a research load that used to take weeks.</p>
       <h3>The research prompt recipe</h3>
@@ -197,8 +233,30 @@
         <li>What you need to know: beneficiary impact, funding, compliance, advocacy angles.</li>
         <li>Timeframe and geography, explicitly.</li>
       </ol>
-      <div class="exercise"><span class="furniture">The discernment drill</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>All four parts of the recipe go into the message Maria writes about the new town.</p>
+        <div class="worked__turn"><div class="worked__who">Maria writes</div><div class="worked__said"><p>"We run shared housing for young people between 18 and 25 and want to open a house in Vesterkøbing. What is the municipality planning for youth housing from 2027 to 2030, which pools can we apply to, and which rules apply to a house like ours? Give the source for each point. Use only what the municipality itself has published since 2025."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Three sentences from the answer</div><div class="worked__said"><p>"Vesterkøbing will build 60 homes for young people by 2029 (housing plan, page 12). The municipality's pool for social projects covers the rent in the first year (the pool's own page). Neighbours are positive about new housing projects."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Two claims she looks up</div><div class="worked__said"><p>The 60 homes: page 12 says "up to 60 homes, if the council sets money aside for them". The condition had disappeared.</p><p>The rent: the pool's own page says the same as the AI.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What is missing</div><div class="worked__said"><p>The sources are all the municipality's own, because that is what she asked for. No young person and no neighbour has been heard, and the sentence about the neighbours has no source.</p></div></div>
+        <div class="worked__after">
+          <p>In her notes Maria changes "will build 60" to "may build up to 60". Then she rings the chair of a tenants' board in the town before she makes a budget.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">The discernment drill · about 15 min in your own AI tool</span>
         <p>On any AI research output: flag at least two claims for verification before use, note which community perspectives are missing from the answer, and mark anything that smells stale or too general. Stretch: ask the AI to track down the original source of one claim, then compare how accurately the claim represented it.</p>
+      </div>
+      <div class="prac" data-prac="l3" data-kind="write">
+        <span class="furniture">Practice</span>
+        <label class="prac__q" for="pw-l3">A rowing club wants to find out where it can apply for money for a ramp, so that wheelchair users can get down to the boats. Write the research request to an AI with all four parts of the recipe.</label>
+        <textarea id="pw-l3" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l3"></textarea>
+        <p class="prac__note" id="pn-l3">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l3">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l3"><li><label><input type="checkbox"> <span>It says what the club wants an answer to</span></label></li><li><label><input type="checkbox"> <span>It says who the club is and who the ramp is for</span></label></li><li><label><input type="checkbox"> <span>It says what the club needs to know about each pool</span></label></li><li><label><input type="checkbox"> <span>It gives a place and a period</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"Which funds and municipal pools can a rowing club in Vesterkøbing apply to for a ramp down to the jetty? We have 110 members and a new team for wheelchair users, and today two people have to lift them down to the boats. For each pool I need the purpose, the largest amount, the deadline and whether we have to pay a share ourselves. Only pools with a deadline in 2027. Give a link to each one."</span></p><p>The deadline and the club's own share decide whether it can apply at all. Look those two up yourself before anybody makes plans.</p></div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Context in the prompt is what turns generic research into your research.</li>
@@ -207,9 +265,9 @@
     </section>
 
     <section class="lesson" id="l4" data-lesson>
-      <span class="lesson__eyebrow">Lesson 04 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 04 · about 5 min</span>
       <h2>Writing with AI</h2>
-      <p>Now picture James, running an environmental justice organization, with an emergency grant deadline 48 hours away. AI can get a credible draft on the table in an hour. What makes it fundable is everything he adds afterward.</p>
+      <p>Now picture James, who chairs a small environmental association, with an emergency grant deadline 48 hours away. AI can get a credible draft on the table in an hour. What makes it fundable is everything he adds afterward.</p>
       <h3>The authentic-voice toolkit</h3>
       <ul>
         <li>Upload past successful proposals, with confidential figures and personal details removed, so the AI writes toward your proven voice.</li>
@@ -225,6 +283,17 @@
         <li>What is missing that only you know?</li>
       </ul>
       <p>Own the final result. If it goes out under your organization's name, you stand behind every word.</p>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Half a page about the stream project is what James needs first. He gives the AI his notes: four Saturdays, 31 residents from the housing estate, two trailers of rubbish, and three residents who now plan the route.</p>
+        <div class="worked__turn"><div class="worked__who">The AI's draft</div><div class="worked__said"><p>"The residents of this disadvantaged estate have little knowledge of nature and few opportunities. Thanks to our efforts, 85% of them have changed their habits."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What he strikes out</div><div class="worked__said"><p>"Disadvantaged", "little knowledge" and "few opportunities". None of it is in his notes, and the residents may well read the application themselves.</p><p>The 85%. Nobody has measured anybody's habits.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What he writes</div><div class="worked__said"><p>"On four Saturdays, 31 residents have cleared the stream behind the estate and filled two trailers with rubbish. Three of them now plan the route. We are applying for 38,000 kr. for waders, tools and a shed, so that the group no longer has to borrow."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What he admits</div><div class="worked__said"><p>"We do not know yet whether the water has become cleaner. We will take samples in May."</p></div></div>
+        <div class="worked__after">
+          <p>Now the residents are described by what they have done, and James can show where each number comes from.</p>
+        </div>
+      </div>
       <div class="check" data-check="deficit">
         <span class="furniture">Check yourself</span>
         <p class="check__q">Your AI grant draft describes the community as “trapped in cycles of dependency”. What is the catch?</p>
@@ -243,7 +312,7 @@
     </section>
 
     <section class="lesson" id="l5" data-lesson>
-      <span class="lesson__eyebrow">Lesson 05 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 05 · about 10 min</span>
       <h2>Privacy and data</h2>
       <p>A new privacy consideration arrived with AI: training. Patterns from data you share could influence a model's future outputs, depending on the tool and plan. Different tools have different rules; match your tool to your task, and read the terms before sensitive material goes anywhere.</p>
       <ul>
@@ -251,33 +320,83 @@
         <li><strong>Work backwards from your actual goal</strong> to determine what data is truly necessary. Pattern analysis rarely needs personally identifying information at all.</li>
         <li>If something goes wrong: delete the conversation, request deletion from the platform, follow your organization's protocols. A provider without deletion and training controls is a warning sign in itself.</li>
       </ul>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>64 children signed up for a scout group's summer camp. Next year Vibeke wants to offer what the different ages actually choose, and she would like an AI to look for the pattern.</p>
+        <div class="worked__turn"><div class="worked__who">The list has</div><div class="worked__said"><p>Name, date of birth, address, parents' phone number, medicine and allergies, choice of activity, paid or not.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The question needs</div><div class="worked__said"><p>Age and activity. The other five columns go out, and the date of birth becomes an age group.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Her first idea</div><div class="worked__said"><p>One line per child, with a number instead of the name, and the key in a folder at home. But data where names are replaced by codes is still personal data when somebody holding the key can work out who it is.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What she pastes in</div><div class="worked__said"><p>She counts in her own spreadsheet and gives the AI only the result: "Age 8 to 10: climbing 8, canoeing 11, cooking 17. Age 11 to 13: climbing 14, canoeing 9, cooking 5. What is the difference between the two groups?"</p></div></div>
+        <div class="worked__after">
+          <p>Six numbers, and they add up to 64. They are enough to show that the youngest prefer cooking and the oldest prefer climbing. No child's line has left her computer.</p>
+        </div>
+        <p class="src">Source: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">the GDPR, Regulation (EU) 2016/679</a>, recital 26. Checked on 25 December 2026.</p>
+      </div>
       <div class="exercise"><span class="furniture">Try it</span>
         <p>Take a donor spreadsheet, a participant survey, or a grant report. Annotate it two ways: which fields are personally identifying, and which are analytically necessary for the task you have in mind. Note the worst case if each identifying field leaked. Then choose the tool tier and the verification steps that match.</p>
       </div>
+      <div class="prac" data-prac="l5" data-kind="find">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l5">A handball club asked former members why they stopped. Nobody had to give a name, and the answers are about to go into an AI tool. Mark the three that still point to one person.</p>
+        <div class="prac__text" role="group" aria-labelledby="pq-l5">
+          <button type="button" class="prac__s">The changing room is cold, and the showers take forever to get warm.</button>
+          <button type="button" class="prac__s" data-hit>As the only man on the Tuesday team, I always felt a bit in the way.</button>
+          <button type="button" class="prac__s">Training at 17:00 is too early when you work shifts.</button>
+          <button type="button" class="prac__s" data-hit>I have not been back since my knee operation in March, when Bent took over my team.</button>
+          <button type="button" class="prac__s">Everybody seems to know each other already.</button>
+          <button type="button" class="prac__s" data-hit>Nobody said hello any more after I stepped down as treasurer.</button>
+          <button type="button" class="prac__s">The fee comes in January, together with all the other bills.</button>
+        </div>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-check hidden>Check my choices</button><button type="button" class="lbtn" data-prac-again hidden>Start again</button></div>
+        <p class="prac__status" role="status"></p>
+        <ul class="prac__list"><li><strong>The only man on the Tuesday team.</strong> The whole club knows who that is. "One member felt left out of the team" says the same.</li><li><strong>The knee operation.</strong> A health problem, a month and another person's name in one sentence. "Stopped after an injury" is enough.</li><li><strong>The treasurer.</strong> The club has one at a time, so the post works like a name.</li><li>The other four could have been written by many people, and the AI can use them as they are.</li></ul>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Training is a privacy consideration now; read the tool's terms first.</li>
-        <li>Work backwards from the goal; most analysis needs no PII.</li>
+        <li>Work backwards from the goal; most analysis can be done without personal details.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l6" data-lesson>
-      <span class="lesson__eyebrow">Lesson 06 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 06 · about 5 min</span>
       <h2>Data analysis, validated</h2>
-      <p>Meet Rio, analyzing program data at a veterans' services organization. The method that makes AI analysis trustworthy is simple and transferable:</p>
+      <p>Meet Rio, analyzing program data at an association that teaches adults to swim. The method that makes AI analysis trustworthy is simple and transferable:</p>
       <div class="callout"><span class="furniture">The validation method</span><p>Test AI against data you already understand. Before trusting AI with new analysis, validate it on past data where you know the correct results. Build a set of validated approaches, documented, and reuse them. Validation builds confidence, but it does not eliminate responsibility.</p></div>
-      <div class="exercise"><span class="furniture">Low-stakes practice</span>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Before the AI is allowed to count this year's figures, Rio gives it last year's. The answer is already printed in the annual report: 94 signed up, 72 finished.</p>
+        <div class="worked__turn"><div class="worked__who">Last year's table</div><div class="worked__said"><div class="table-scroll" tabindex="0" role="region" aria-label="Last year's swimming teams"><table><tr><th scope="col">Team</th><th scope="col">Signed up</th><th scope="col">Finished</th></tr><tr><td>Spring, Monday</td><td>24</td><td>19</td></tr><tr><td>Spring, Thursday</td><td>22</td><td>15</td></tr><tr><td>Spring in all</td><td>46</td><td>34</td></tr><tr><td>Autumn, Monday</td><td>27</td><td>21</td></tr><tr><td>Autumn, Thursday</td><td>21</td><td>17</td></tr></table></div></div></div>
+        <div class="worked__turn"><div class="worked__who">The AI answers</div><div class="worked__said"><p>"140 people signed up and 106 finished. That is 76%."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Rio compares</div><div class="worked__said"><p>140 is 46 too many, and 46 is the line "Spring in all". The AI has counted the spring teams twice.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Second attempt</div><div class="worked__said"><p>Rio deletes the line and asks again: 94 signed up, 72 finished, 77%. That matches the report.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The note for next time</div><div class="worked__said"><p>"Take out lines with subtotals first. Then ask how many teams it has counted. For last year the answer is four."</p></div></div>
+        <div class="worked__after">
+          <p>The share was almost right the first time, 76% against 77%. Without the two totals beside it, the mistake would have been easy to miss. When this year's list has been counted, Rio still adds up one column in a spreadsheet.</p>
+        </div>
+      </div>
+      <div class="exercise"><span class="furniture">Low-stakes practice · about 20 min in your own AI tool</span>
         <p>Start with your own public communications: ask AI to analyze what themes and language perform best across your newsletters and posts. No sensitive data involved, and the patterns are directly usable. Stretch: audit your messaging against your stated mission and values, and build a messaging guide from the gaps it finds.</p>
+      </div>
+      <div class="prac" data-prac="l6" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l6">The method passed the test on last year's list. This year, for the first time, some people have changed teams halfway and are on the list twice. What do you do before you use the AI's total?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l6">
+          <button type="button" class="prac__opt">Use the method as it is, since it has been tested and written down</button>
+          <button type="button" class="prac__opt">Let the AI count twice, and use the total if it is the same both times</button>
+          <button type="button" class="prac__opt" data-right>Count the people on two teams that somebody has moved between, and see if the AI gets the same number</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It was tested on a list without anybody who had changed teams. The test says nothing about how the AI counts them.</p><p class="prac__why">It can count the same people double both times. Two equal answers do not show that either of them is right.</p><p class="prac__why">Now you have a known answer for the new situation as well. If the numbers differ, you have found the problem on two small teams, before it is in the annual report.</p></div>
+        </div>
       </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>Validate on known answers before trusting new analysis.</li>
-        <li>Documented, validated approaches beat one-off trust every time.</li>
+        <li>Write down the approaches that passed the test, so that the next person can use them too.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l7" data-lesson>
-      <span class="lesson__eyebrow">Lesson 07 · ~20 min</span>
+      <span class="lesson__eyebrow">Lesson 07 · about 6 min</span>
       <h2>Workflow automation</h2>
-      <p>Emily runs events at a community foundation, and the gala inbox is drowning her. Before building an AI email responder, she asks the question that defines this whole lesson:</p>
+      <p>Emily runs the yearly harvest party in a village association, and the party's inbox is drowning her. Before building an AI email responder, she asks the question that defines this whole lesson:</p>
       <div class="callout"><span class="furniture">The key sentence</span><p>Task delegation means asking "should AI do this?", not just "can AI do this?"</p></div>
       <h3>The method</h3>
       <ol>
@@ -285,7 +404,50 @@
         <li><strong>Sort into three buckets:</strong> AI can handle (documented, standardized); AI assists, human decides; human should handle (high-stakes, emotional, complex judgment).</li>
         <li><strong>Test with real past emails</strong>, names and identifying details removed, not invented ones. The gaps you find in your instructions are normal and necessary; that is the description improving.</li>
       </ol>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>Last year's harvest party brought 120 emails. Emily reads them all and sorts them herself before she writes a single instruction.</p>
+        <div class="worked__turn"><div class="worked__who">AI can handle</div><div class="worked__said"><p>72 emails about the time, the price, the parking and refunds.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">AI assists, human decides</div><div class="worked__said"><p>33 emails from people who want something arranged: a table for a large group, a stall, a slot on the stage.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Human should handle</div><div class="worked__said"><p>15 emails about a quarrel, an illness, or music that kept a neighbour awake.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The test</div><div class="worked__said"><p>She takes ten old emails from the first bucket, removes names and private details and lets the AI answer. One of them says: "We cannot come after all. Can we have the money back for two tickets?"</p><p>The AI answers: "Of course. You will have the money within five days."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The gap</div><div class="worked__said"><p>Her instructions say nothing about refunds. The rule is in the treasurer's head: money back until 1 September, and only the treasurer pays out.</p></div></div>
+        <div class="worked__after">
+          <p>Emily writes the rule down and moves refunds to the second bucket, where the AI makes a draft and the treasurer decides. Nobody was promised any money, because the email was a year old.</p>
+        </div>
+      </div>
       <p>All three diligences apply to automation: be intentional about what you automate, review outputs before they go out (especially early), and be honest about AI's role, especially if something goes wrong.</p>
+      <p><strong>When an AI answers people directly.</strong> A rule in the EU's AI Act, Article 50(1), has applied since 2 August 2026: a system made to talk directly with people must be built so that they are told it is an AI, unless that is obvious. Ask the supplier how their tool does it, and read one of the replies as if you were the guest.</p>
+      <p class="src">Source: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regulation (EU) 2024/1689</a>, Article 50(1). Checked on 25 December 2026.</p>
+      <div class="prac" data-prac="l7" data-kind="sort">
+        <span class="furniture">Practice</span>
+        <p class="prac__q">Five emails about this year's party. Which bucket does each one go in?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l7-1">
+          <p class="prac__label" id="pq-l7-1">"We are 14 from the tennis club. Can we sit together, and close to the stage?"</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">AI can handle</button><button type="button" class="prac__opt" data-right>AI assists, human decides</button><button type="button" class="prac__opt">Human should handle</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The AI can write a draft. Emily has the seating plan and knows who else has asked for the stage.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l7-2">
+          <p class="prac__label" id="pq-l7-2">"When do the doors open, and can we park at the school?"</p>
+          <div class="prac__opts"><button type="button" class="prac__opt" data-right>AI can handle</button><button type="button" class="prac__opt">AI assists, human decides</button><button type="button" class="prac__opt">Human should handle</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">Both answers are on the poster, and they are the same for everybody.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l7-3">
+          <p class="prac__label" id="pq-l7-3">"My husband died in August. We came every year. I do not know if I can face coming alone."</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">AI can handle</button><button type="button" class="prac__opt">AI assists, human decides</button><button type="button" class="prac__opt" data-right>Human should handle</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">She is not asking about tickets. Somebody from the association should ring her.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l7-4">
+          <p class="prac__label" id="pq-l7-4">"We are a band of three and would like to play. What do you pay?"</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">AI can handle</button><button type="button" class="prac__opt" data-right>AI assists, human decides</button><button type="button" class="prac__opt">Human should handle</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">The AI can write a friendly draft that asks for a recording. Whether there will be a band, and at what price, is for the association to decide.</p></div>
+        </div>
+        <div class="prac__group" role="group" aria-labelledby="pq-l7-5">
+          <p class="prac__label" id="pq-l7-5">"Last year your man at the door laughed at my son's stammer. Will he be there again?"</p>
+          <div class="prac__opts"><button type="button" class="prac__opt">AI can handle</button><button type="button" class="prac__opt">AI assists, human decides</button><button type="button" class="prac__opt" data-right>Human should handle</button></div>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">It looks like a question with a yes or a no. Somebody has been hurt, and a person has to find out what happened and answer for it.</p></div>
+        </div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
         <li>"Should AI do this?" governs every automation decision.</li>
         <li>Three buckets: handle, assist, human. Test on real history, de-identified.</li>
@@ -293,7 +455,7 @@
     </section>
 
     <section class="lesson" id="l8" data-lesson>
-      <span class="lesson__eyebrow">Lesson 08 · ~25 min</span>
+      <span class="lesson__eyebrow">Lesson 08 · about 9 min</span>
       <h2>The organizational AI policy</h2>
       <p>"Human in the loop" means something specific in mission work: you decide what problems AI helps solve, you evaluate value alignment, and you maintain the relationships and real-world impact that define nonprofit work. Augmentation and Automation are different modes, not degrees of one thing: in Augmentation you and the AI think through the work together and you stay inside the decision; in Automation the AI runs the task and you check what comes out. Both are legitimate. Whichever you are in, one governance test is worth running quarterly: can we explain what the AI is doing? If not, rework the process until you can.</p>
       <p>At its best, AI cuts through noise so you can focus on the handwritten card, the site visit, the conversation. At worst, it automates that human touch away. Set cultural norms about what happens with saved time.</p>
@@ -307,16 +469,48 @@
         <li><strong>Values alignment.</strong> Mission first; the dignity of the people served; and the cases where you will not use AI even when it would be more efficient.</li>
         <li><strong>Compile and maintain.</strong> Draft it with AI's help, review it as a team, and set revisit dates.</li>
       </ol>
+      <div class="worked">
+        <span class="furniture">Example</span>
+        <p>A youth club run by volunteers has one line about AI in its house rules. At a meeting in November the board tries it out on real cases.</p>
+        <div class="worked__turn"><div class="worked__who">The old line</div><div class="worked__said"><p>"AI must be used responsibly and with respect for data protection."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">Three cases</div><div class="worked__said"><p>May I use the chatbot on my own phone for the poster? May I let an AI tidy up my notes from a talk with one of the young people? Who do I ask?</p><p>Five board members give five different answers, and all of them think they are following the line.</p></div></div>
+        <div class="worked__turn"><div class="worked__who">The new line</div><div class="worked__said"><p>"Use the AI tool the board has approved for posters, invitations and shopping lists. What a young person has told us stays out of AI tools, also without a name and also when it would save time. If you are in doubt, ask the deputy chair before you begin. The board looks at this line again in March."</p></div></div>
+        <div class="worked__turn"><div class="worked__who">What it covers</div><div class="worked__said"><p>Four of the seven parts: which tool (platform awareness), which tasks and who decides (task delegation), what the club leaves out even when AI is quicker (values alignment), and a date for looking at it again (compile and maintain).</p></div></div>
+        <div class="worked__after">
+          <p>The new line is longer, and it answers all three questions.</p>
+        </div>
+      </div>
+      <div class="prac" data-prac="l8" data-kind="write">
+        <span class="furniture">Practice</span>
+        <label class="prac__q" for="pw-l8">Write one line for your own association's policy: a task that a person does every time, or information that stays out of AI tools.</label>
+        <textarea id="pw-l8" rows="5" maxlength="2000" autocomplete="off" aria-describedby="pn-l8"></textarea>
+        <p class="prac__note" id="pn-l8">What you write stays in this browser and is not sent to anyone. Leave out names and private details.</p>
+        <p class="prac__sub" id="ps-l8">Read your text again. Tick what is true.</p>
+        <ul class="prac__ticks" aria-labelledby="ps-l8"><li><label><input type="checkbox"> <span>It names a task or a kind of information from our own work</span></label></li><li><label><input type="checkbox"> <span>A new volunteer can follow it without asking what it means</span></label></li><li><label><input type="checkbox"> <span>It says who to ask when in doubt</span></label></li></ul>
+        <div class="prac__act"><button type="button" class="lbtn" data-prac-show hidden>Show one good answer</button><button type="button" class="lbtn" data-prac-clear hidden>Clear</button></div>
+        <p class="prac__status" role="status"></p>
+        <div class="prac__model"><p class="prac__sub">One good answer</p><p><span class="prac__said">"When a volunteer stops, somebody from the board rings to say thank you, also in busy weeks when an AI could write a nice letter. Ask the chair if you do not know who rings."</span></p><p>"Also in busy weeks" is the useful part. That is when somebody will be tempted.</p></div>
+      </div>
       <div class="takeaways"><span class="furniture">Key takeaways</span><ul>
-        <li>The dependency test: can we explain what the AI is doing?</li>
+        <li>Ask every quarter: can we explain what the AI is doing?</li>
         <li>Seven parts, and part six includes when not to use AI at all.</li>
       </ul></div>
     </section>
 
     <section class="lesson" id="l9" data-lesson>
-      <span class="lesson__eyebrow">Lesson 09 · ~10 min</span>
+      <span class="lesson__eyebrow">Lesson 09 · about 2 min</span>
       <h2>Next steps</h2>
-      <p>Pick one real task this week: a grant application, a donor report, program data. Run it through the loops. The framework is a loop, not a line.</p>
+      <p>Pick one real task this week: a grant application, a donor report, program data. Run it through the loops. If the result is not good enough, go back a step and try again.</p>
+      <div class="prac" data-prac="l9" data-kind="choose">
+        <span class="furniture">Practice</span>
+        <p class="prac__q" id="pq-l9">Three tasks are waiting. Which one do you take through the loops first?</p>
+        <div class="prac__group" role="group" aria-labelledby="pq-l9">
+          <button type="button" class="prac__opt">The application that is due tomorrow, because that is where you can save the most time</button>
+          <button type="button" class="prac__opt" data-right>The invitation to a work day in five weeks, because you have written it yourself three times</button>
+          <button type="button" class="prac__opt">The reply to a member who has left in anger, because nobody else wants to write it</button>
+          <div class="prac__out" role="status"><span class="prac__say"></span><p class="prac__why">There is no time to find mistakes and correct them. You end up sending whatever comes out.</p><p class="prac__why">You know what a good one looks like, and there is time for a second and a third round. If the AI's version is worse than yours, you have lost half an hour.</p><p class="prac__why">It needs a person who knows what happened. That the reply is unpleasant to write does not make it a good place to practise.</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="lesson lesson--quiz" id="quiz" data-lesson>
@@ -326,84 +520,84 @@
       <div class="quiz">
         <form novalidate>
           <fieldset>
-            <legend><span class="q-n">Question 1</span>The organizing principle of nonprofit AI use in this course is:</legend>
-            <label class="opt"><input type="radio" name="q1"><span>Adopt AI faster than peer organizations</span></label>
-            <label class="opt"><input type="radio" name="q1" data-correct><span>Every efficiency gain should translate to greater impact for the communities served</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Cut staff costs through automation</span></label>
-            <label class="opt"><input type="radio" name="q1"><span>Use AI only for fundraising</span></label>
-            <p class="q-why">Mission-centered thinking: efficiency is only a win when it converts to impact.</p>
+            <legend><span class="q-n">Question 1 of 10</span>A visiting service for older people now writes its minutes and letters with AI and saves six hours a month. After a year the board looks back. What would this course count as the gain?</legend>
+            <label class="opt"><input type="radio" name="q1"><span>The six hours, because they have been measured every month</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>The minutes, because they are more thorough than before</span></label>
+            <label class="opt"><input type="radio" name="q1" data-correct><span>Two more older people get a visit every week</span></label>
+            <label class="opt"><input type="radio" name="q1"><span>The whole board has got used to working with AI</span></label>
+            <p class="q-why">Saved time becomes a gain when it turns into something for the people the service exists for. The six hours are tempting because they can be measured, but they could just as well have gone into more paperwork.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 2</span>The question that governs workflow automation is:</legend>
-            <label class="opt"><input type="radio" name="q2"><span>"Can AI do this?"</span></label>
-            <label class="opt"><input type="radio" name="q2" data-correct><span>"Should AI do this?"</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>"How fast can AI do this?"</span></label>
-            <label class="opt"><input type="radio" name="q2"><span>"What does it cost?"</span></label>
-            <p class="q-why">Capability is not permission. High-stakes, emotional, and judgment-heavy work stays human even where AI could technically do it.</p>
+            <legend><span class="q-n">Question 2 of 10</span>You want to start free exercise classes for people with little money. An AI has found out what five municipalities do, with the municipalities' own pages from this year as sources. You have looked up the two most important claims, and both hold. What do you look for next?</legend>
+            <label class="opt"><input type="radio" name="q2" data-correct><span>What people who might come to the classes say themselves</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>Figures from more municipalities, so that the basis is broader</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>An answer from a second AI that can confirm the first one</span></label>
+            <label class="opt"><input type="radio" name="q2"><span>A shorter version that the board has time to read</span></label>
+            <p class="q-why">All the sources are the municipalities' own, so you only know how it looks from the town hall. More municipalities would give you more of the same view.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 3</span>How do you build justified confidence in AI data analysis?</legend>
-            <label class="opt"><input type="radio" name="q3"><span>Use the newest model available</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Run the analysis twice and compare</span></label>
-            <label class="opt"><input type="radio" name="q3" data-correct><span>Test it first against past data where you already know the correct results</span></label>
-            <label class="opt"><input type="radio" name="q3"><span>Have a board member review the output</span></label>
-            <p class="q-why">Validate on known answers, document what works, then apply to new data. Confidence without validation is just hope.</p>
+            <legend><span class="q-n">Question 3 of 10</span>An AI is going to write the first draft of your newsletter, and it should sound like your association. Names and private details have been taken out of everything you have. What helps the AI most?</legend>
+            <label class="opt"><input type="radio" name="q3"><span>A list of ten words for the tone you want, with the most important first</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>The newsletter of a larger association that is known for good writing</span></label>
+            <label class="opt"><input type="radio" name="q3"><span>The association's rules, where the purpose is described in full</span></label>
+            <label class="opt"><input type="radio" name="q3" data-correct><span>Three of your own newsletters that members have praised</span></label>
+            <p class="q-why">The AI can pick up the tone from examples of your own writing. Ten words such as "warm" and "direct" fit thousands of associations, and the larger association's newsletter shows it somebody else's voice.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 4</span>Before sharing sensitive data with any AI tool, you should:</legend>
-            <label class="opt"><input type="radio" name="q4" data-correct><span>Review the tool's terms on retention and training</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>Compress the file first</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>Ask the AI whether it is safe</span></label>
-            <label class="opt"><input type="radio" name="q4"><span>Share only outside office hours</span></label>
-            <p class="q-why">Different tools have different rules; the terms decide what may be retained or used for training. Match tool to task.</p>
+            <legend><span class="q-n">Question 4 of 10</span>You are applying for money for a boat workshop for young people without a job. Your lists show who comes, who teaches and who is waiting. Nothing else has been measured. Which sentence goes into the application?</legend>
+            <label class="opt"><input type="radio" name="q4"><span>"The young people have given up on themselves, and the workshop is their last chance."</span></label>
+            <label class="opt"><input type="radio" name="q4" data-correct><span>"Eight of the young people now teach the others, and eleven are on the waiting list."</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>"After three months in the workshop, 87% of the young people feel better about life."</span></label>
+            <label class="opt"><input type="radio" name="q4"><span>"With enough support, even young people from this group can learn to repair a boat."</span></label>
+            <p class="q-why">It shows what the young people do, and your lists can back up both numbers. The 87% sounds stronger, but nobody has asked them. The other two describe the young people by what they are thought to lack.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 5</span>The best way to get AI writing in your organization's voice is:</legend>
-            <label class="opt"><input type="radio" name="q5"><span>Describe your voice in adjectives</span></label>
-            <label class="opt"><input type="radio" name="q5" data-correct><span>Upload past successful work as examples, with confidential details removed</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Use formal language settings</span></label>
-            <label class="opt"><input type="radio" name="q5"><span>Write the first paragraph yourself</span></label>
-            <p class="q-why">A real example of your proven writing, stripped of confidential details, beats any description of it.</p>
+            <legend><span class="q-n">Question 5 of 10</span>The volunteers at a helpline want to know at which times of day most people call, so that they can plan the shifts. Each line in the call log has the time, the caller's first name, the postcode and a short note. What goes into the AI tool?</legend>
+            <label class="opt"><input type="radio" name="q5"><span>The whole log, with the first names deleted</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>The whole log, with a number in place of each name</span></label>
+            <label class="opt"><input type="radio" name="q5" data-correct><span>The column with the times, and nothing else</span></label>
+            <label class="opt"><input type="radio" name="q5"><span>The times and the notes, so that the AI can explain the pattern</span></label>
+            <p class="q-why">The question is about times, so the times are all it needs. A number in place of the name looks safe, but the postcode and the note can still show who called.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 6</span>Which discernment catch is specifically flagged for grant drafts?</legend>
-            <label class="opt"><input type="radio" name="q6"><span>Passive voice</span></label>
-            <label class="opt"><input type="radio" name="q6" data-correct><span>Deficit-based framing about the communities you serve</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Sentences over 20 words</span></label>
-            <label class="opt"><input type="radio" name="q6"><span>Missing page numbers</span></label>
-            <p class="q-why">Generic AI text often frames communities by their deficits. Catching and rewriting that framing is a sector-specific discernment skill.</p>
+            <legend><span class="q-n">Question 6 of 10</span>Your sports club has a free AI tool. The board wants to use it on the members' suggestions for the new clubhouse, without names. What tells you most about what happens to the suggestions afterwards?</legend>
+            <label class="opt"><input type="radio" name="q6"><span>What the tool answers when you ask whether it keeps your text</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>What other clubs say about their experience with the tool</span></label>
+            <label class="opt"><input type="radio" name="q6"><span>Whether there is a padlock in the browser's address bar</span></label>
+            <label class="opt"><input type="radio" name="q6" data-correct><span>What the terms say about storage, deletion and training</span></label>
+            <p class="q-why">The terms say what the supplier may do with the text. Asking the tool is tempting, but a language model can give a confident answer about its own storage and be wrong. The padlock is only about the connection.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 7</span>Most pattern analysis of organizational data:</legend>
-            <label class="opt"><input type="radio" name="q7"><span>Requires full personal records to be accurate</span></label>
-            <label class="opt"><input type="radio" name="q7" data-correct><span>Rarely needs personally identifying information at all</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Should include donor bank details for completeness</span></label>
-            <label class="opt"><input type="radio" name="q7"><span>Cannot be done with AI</span></label>
-            <p class="q-why">Work backwards from the goal: patterns live in the aggregate, not in the names.</p>
+            <legend><span class="q-n">Question 7 of 10</span>An association wants an AI to count how many people came to each activity this year. What is the best reason to trust the count?</legend>
+            <label class="opt"><input type="radio" name="q7"><span>It reaches the same totals when you ask a second time</span></label>
+            <label class="opt"><input type="radio" name="q7" data-correct><span>From last year's lists it reached the totals in the annual report</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>It explains each step of the count, and the steps make sense</span></label>
+            <label class="opt"><input type="radio" name="q7"><span>The treasurer looks at the totals and finds them reasonable</span></label>
+            <p class="q-why">Last year's totals are known, so there is something to measure the AI against. Two equal answers can be wrong in the same way, and a clear explanation can come with a wrong count.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 8</span>The healthy-dependency test for an AI-assisted process is:</legend>
-            <label class="opt"><input type="radio" name="q8"><span>Does it save at least five hours a week?</span></label>
-            <label class="opt"><input type="radio" name="q8" data-correct><span>Can we explain what the AI is doing?</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Has it run for six months without complaints?</span></label>
-            <label class="opt"><input type="radio" name="q8"><span>Was it approved by the board?</span></label>
-            <p class="q-why">A process nobody can explain cannot be governed, reported on, or defended to a funder. This is a governance test, not a test of whether the work counts as Augmentation.</p>
+            <legend><span class="q-n">Question 8 of 10</span>A grief group gets more emails than the volunteers can answer. In a test with 20 old emails, without names and private details, an AI wrote 18 correct answers. What does the group settle first?</legend>
+            <label class="opt"><input type="radio" name="q8" data-correct><span>Whether people in grief should get their answer from an AI</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>How to change the instructions so that all 20 are correct</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>How many hours the volunteers would save in a normal week</span></label>
+            <label class="opt"><input type="radio" name="q8"><span>Whether the AI can be made to write in a warmer tone</span></label>
+            <p class="q-why">The test shows what the AI can do. Whether it should do it is a separate question, and the other three only matter if the answer is yes. Better instructions are the tempting next step after 18 of 20.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 9</span>Which belongs in the "human should handle" bucket of an automation sort?</legend>
-            <label class="opt"><input type="radio" name="q9"><span>Sending venue directions to gala guests</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Confirming ticket receipt</span></label>
-            <label class="opt"><input type="radio" name="q9" data-correct><span>Responding to a distressed beneficiary's message</span></label>
-            <label class="opt"><input type="radio" name="q9"><span>Formatting the seating list</span></label>
-            <p class="q-why">High-stakes, emotional, judgment-heavy communication stays human. Standardized, documented tasks are the automation candidates.</p>
+            <legend><span class="q-n">Question 9 of 10</span>For two years an AI has suggested how the hours in the sports hall are shared between the teams, and the board has followed it. Now a team asks why it has to train at 21:00, and nobody on the board can say. What does the board do?</legend>
+            <label class="opt"><input type="radio" name="q9"><span>Asks the AI to write a reply with the reasons for 21:00</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>Keeps the plan, since nobody has complained until now</span></label>
+            <label class="opt"><input type="radio" name="q9" data-correct><span>Changes the process so that the board can give the reasons itself</span></label>
+            <label class="opt"><input type="radio" name="q9"><span>Takes a vote on the plan, so that it is formally approved</span></label>
+            <p class="q-why">When the people responsible cannot explain what the AI is doing, the process has to be reworked until they can. The AI's own reply is tempting, but it can contain reasons that sound right and had nothing to do with the plan.</p>
           </fieldset>
           <fieldset>
-            <legend><span class="q-n">Question 10</span>Part six of the organizational AI policy (values alignment) includes:</legend>
-            <label class="opt"><input type="radio" name="q10"><span>Server hosting preferences</span></label>
-            <label class="opt"><input type="radio" name="q10" data-correct><span>The cases where you will not use AI even when it would be more efficient</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>Approved font choices for AI documents</span></label>
-            <label class="opt"><input type="radio" name="q10"><span>A ban on all generative tools</span></label>
-            <p class="q-why">Mission first, dignity of the people served, and named cases where efficiency loses to values.</p>
+            <legend><span class="q-n">Question 10 of 10</span>Here are four lines from an association's AI policy. Which one belongs in part six, values alignment?</legend>
+            <label class="opt"><input type="radio" name="q10" data-correct><span>"We write condolence letters ourselves, although an AI could do it faster."</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>"The deputy chair keeps the list of approved tools and their terms up to date."</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>"Two people read an application before it is sent."</span></label>
+            <label class="opt"><input type="radio" name="q10"><span>"Our reports say which sections an AI has helped to write."</span></label>
+            <p class="q-why">Part six holds the cases where you choose not to use AI, even though it would be quicker. The line about the reports also sounds like a value, but it is about what readers are told, and that is part five, transparency.</p>
           </fieldset>
           <div class="quiz-actions">
             <button type="submit" class="lbtn lbtn--primary">Submit answers</button>
@@ -445,7 +639,7 @@
     </section>
 
     <div class="course-colophon">
-      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in partnership between Anthropic and GivingTuesday, CC BY-NC-SA 4.0. This adaptation © 2026 AI Literacy Foundation, shared under the same license.</p>
+      <p><strong>Attribution.</strong> Adapted from the AI Fluency courseware developed in partnership between Anthropic and GivingTuesday, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a>. This adaptation © 2026 AI Literacy Foundation, shared under the same license. We shortened and rewrote the original, moved the examples to Denmark and Europe, and added examples, exercises and quiz questions.</p>
       <div class="course-nav-next">
         <a class="lbtn" href="../learn.html#editions">← All editions</a>
         <a class="lbtn lbtn--primary" href="teaching-ai-fluency.html">Stage 3: teach it forward →</a>
